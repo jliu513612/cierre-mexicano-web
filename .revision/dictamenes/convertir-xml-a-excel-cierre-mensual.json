@@ -1,0 +1,34 @@
+{
+ "slug": "convertir-xml-a-excel-cierre-mensual",
+ "huella": "508bce707179e4409909bcf9299dee959f22d0657a7e76b49d1534aa56ce0ce5",
+ "fecha": "2026-11-27",
+ "puntajes": [
+  56,
+  72
+ ],
+ "puntaje": 64.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   93,
+   96,
+   96,
+   94,
+   95,
+   96
+  ],
+  "maquina": [
+   12,
+   10,
+   15,
+   12
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 2,
+ "leves_pendientes": [
+  "Dice «el complemento» en lugar de «el CFDI con complemento para recepción de pagos» al referir Total en cero y omisión de MetodoPago/FormaPago (RMF 2.7.1.32).",
+  "Inconsistencia leve de destinatario en «conviene revisar con el contador del cliente» frente al resto del texto dirigido al contador."
+ ]
+}
