@@ -1,50 +1,42 @@
 {
  "slug": "cuanto-me-retienen-si-facturo-a-persona-moral",
- "huella": "57e5aab98050047b9121fbe6ba0c9c68be7a10735474ee42d67018b26db6237a",
- "fecha": "2026-11-25",
+ "huella": "987f51ec6f56cd2ce63e9ac8caa285077a679c9dbf5eabe02c90924415a24060",
+ "fecha": "2026-12-01",
  "puntajes": [
-  68,
-  62
+  73,
+  65
  ],
- "puntaje": 65.0,
+ "puntaje": 69.0,
  "a_ciegas_con_anclas": true,
  "anclas": {
   "humanos": [
+   90,
+   94,
+   96,
+   97,
    93,
    95,
-   94,
+   91,
+   92,
    95,
+   96,
    93,
    92
   ],
   "maquina": [
    12,
-   20,
-   12,
+   10,
+   36,
+   6,
+   8,
    22
   ]
  },
  "graves": 0,
  "medios": 0,
- "leves": 3,
- "calificacion": "aprobado, por mejorar (60-70)",
- "ronda": 2,
- "rondas_previas": [
-  {
-   "ronda": 1,
-   "puntajes": [
-    91,
-    60
-   ],
-   "graves": 0,
-   "medios": 1,
-   "leves": 4
-  }
- ],
+ "leves": 2,
  "leves_pendientes": [
-  "Entero del IVA retenido: precisar «en su defecto» antes de «a más tardar el día 17 del mes siguiente» (liva-1-a).",
-  "Enlace Relacionado DIOT: acotar «retenciones y traslados de IVA» (liva-32-viii).",
-  "CTA pie de plantilla: recordar que cierre-mensual aplica a los regímenes 601, 626, 612 y 606."
- ],
- "estilo": "Dos revisores ciegos con anclas validas (>=80 humanos, <=40 maquinas): 68 y 62 (promedio 65.0 >= 60). Desbloquedo tras mediciones SerpApi de 2026-11-25."
+  "Plazo del dia 17 para entero de ISR en honorarios y rentas ilustrado en ejemplo pero no repetido en prosa",
+  "meta.json funciones declara descarga-sat y omite datos-locales"
+ ]
 }

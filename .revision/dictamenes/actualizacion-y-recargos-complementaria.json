@@ -1,37 +1,41 @@
 {
  "slug": "actualizacion-y-recargos-complementaria",
- "huella": "3aaf6e482cf82764c1a0213063c9293e870e7079a1675e19c08add9f849b4850",
- "fecha": "2026-10-20",
+ "huella": "e1bf73b11690575e7ce02bb3d6f229d55b5745a130711427591e98142954a501",
+ "fecha": "2026-12-01",
  "puntajes": [
-  58,
-  70
+  82,
+  81
  ],
- "puntaje": 64.0,
+ "puntaje": 81.5,
  "a_ciegas_con_anclas": true,
  "anclas": {
   "humanos": [
+   95,
+   96,
+   96,
+   96,
    88,
-   88,
+   96,
+   97,
+   96,
+   98,
+   96,
    90,
-   90,
-   80,
-   85
+   95
   ],
   "maquina": [
-   15,
-   18,
    10,
-   12
+   20,
+   10,
+   10,
+   18,
+   8
   ]
  },
  "graves": 0,
  "medios": 0,
- "leves": 2,
- "calificacion": "aprobado, por mejorar (60-70)",
+ "leves": 1,
  "leves_pendientes": [
-  "El 1.38 % de la LIF 2026 art. 11 es la tasa de prorroga; el texto lo presenta como tasa mensual general (la derivacion a 2.07 % por mora si esta cubierta). En respuesta, cuerpo y primera FAQ.",
-  "Frase de presentacion del programa que agrega construir.py (fuera del articulo) no acota los regimenes del calculo."
- ],
- "nota": "La description atribuia el 2.07 % a «CFF 17-A y 21»; corregida a «CFF 21 y LIF 2026» despues de la revision. La description no entra en la huella (verificado: misma huella que la pagina revisada).",
- "estilo": "Los dos revisores: ritmo parejo, titulo de efecto «La trampa de los meses», remates con «conviene» y el rotulo «cifras inventadas, incluidos los indices»."
+  "Ejemplo usa 15 de agosto de 2026 (sabado); no afecta INPC ni los 5 meses de recargos"
+ ]
 }
