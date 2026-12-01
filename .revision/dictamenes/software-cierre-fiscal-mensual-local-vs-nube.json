@@ -1,0 +1,47 @@
+{
+  "slug": "software-cierre-fiscal-mensual-local-vs-nube",
+  "huella": "fd8249c9ee2f2ea118c614d70bc5f8d436b1283bc0fcd7e511dcb703ddf4a137",
+  "fecha": "2026-12-01",
+  "puntajes": [
+    84,
+    92
+  ],
+  "puntaje": 88.0,
+  "a_ciegas_con_anclas": true,
+  "anclas": {
+    "humanos": [
+      91,
+      93,
+      97,
+      96,
+      95,
+      87,
+      97,
+      96,
+      95,
+      95,
+      96,
+      90
+    ],
+    "maquina": [
+      10,
+      28,
+      8,
+      6,
+      35,
+      10
+    ]
+  },
+  "graves": 0,
+  "medios": 0,
+  "leves": 7,
+  "leves_pendientes": [
+    "Aclarar que Soporte del calculo lleva el desglose por folio fiscal y Fundamentos del calculo los parametros legales",
+    "Explicitar conexion directa al SAT y taxcerteza.mx en la frase de comunicaciones",
+    "Precisar condiciones de prueba de 30 dias en equipos sin licencia previa en el CTA",
+    "Acotar formatos bancarios soportados y exclusion de RIF en el resumen del producto",
+    "Citar limites de 500 XML y 5,000 renglones en el recuadro de herramientas gratuitas",
+    "Precisar que art. 27 fr. III LISR rige para PM y combustibles no tienen umbral de $2,000",
+    "Citar listado del SAT ademas del DOF en el escenario de ejemplo"
+  ]
+}
