@@ -102,7 +102,7 @@
 
     var hayAlertas = (r.avisos && r.avisos.length) || (r.efos && r.efos.length);
     caja.className = 'res ' + (r.valido ? (hayAlertas ? 'warn' : 'ok') : 'bad');
-    caja.appendChild(el('span', 'etq', r.valido ? (hayAlertas ? 'Formato válido con avisos' : 'Listo para el SAT (54 campos)') : 'Con errores por corregir'));
+    caja.appendChild(el('span', 'etq', r.valido ? (hayAlertas ? 'Formato válido con avisos' : 'Formato válido (54 campos)') : 'Con errores por corregir'));
     caja.appendChild(el('h3', '', r.valido
       ? (r.renglones + (r.renglones === 1 ? ' renglón validado' : ' renglones validados') + ' con el layout oficial de 54 campos')
       : (r.errores.length + (r.errores.length === 1 ? ' error encontrado' : ' errores encontrados') + ' en ' + r.renglones + (r.renglones === 1 ? ' renglón' : ' renglones'))));

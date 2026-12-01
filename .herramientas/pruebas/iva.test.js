@@ -137,8 +137,23 @@ test('iva: la pagina (estimar) da lo mismo que el programa en todos los casos', 
     assert.equal(r.ok, true);
     assert.equal(r.cerrado, false, `caso ${i}`);
     for (const k of CAMPOS) assert.equal(r.resultado[k], caso.salida[k], `caso ${i} ${k}`);
-    assert.equal(r.ppd_sin_cobrar.length, caso.salida.pendiente_causado.length);
+    // Las PPD cubiertas por completo con un REP en el mismo lote no aparecen como pendientes de complemento
+    assert.ok(r.ppd_sin_cobrar.length <= caso.salida.pendiente_causado.length);
+    assert.ok(r.ppd_sin_pagar.length <= caso.salida.pendiente_acreditable.length);
   });
+});
+
+test('iva: estimar excluye PPD liquidadas por REP en el mismo lote y marca pagos parciales', () => {
+  const fs = require('fs');
+  const EJ = JSON.parse(fs.readFileSync(path.join(RAIZ, 'herramientas', 'diagnostico-del-mes', 'ejemplo.json'), 'utf8'));
+  const r = IVA.estimar(EJ.archivos, EJ.rfc, EJ.periodo, null);
+  assert.equal(r.ok, true);
+  // recibida-01.xml (D606D258...) fue liquidada por pago-02.xml (saldo_insoluto = 0): no debe aparecer como pendiente
+  assert.equal(r.ppd_sin_pagar.length, 0);
+  // emitida-03.xml (ED3A7052...) tiene pago parcial en pago-01.xml (saldo_insoluto = 3739.00): aparece como parcial
+  assert.equal(r.ppd_sin_cobrar.length, 1);
+  assert.equal(r.ppd_sin_cobrar[0].parcial, true);
+  assert.equal(r.ppd_sin_cobrar[0].saldo_insoluto, '3739.00');
 });
 
 test('iva: lo que no se soporta deja la estimacion SIN cifra y lo enumera (falla cerrado)', () => {

@@ -76,7 +76,8 @@
         [['UUID', r.uuid || 'sin UUID'], ['Emisor', (r.rfcEmisor || 'sin RFC') + (r.nombreEmisor ? ' · ' + r.nombreEmisor : '')],
           ['Receptor', (r.rfcReceptor || 'sin RFC') + (r.nombreReceptor ? ' · ' + r.nombreReceptor : '')],
           ['Total', r.total ? '$' + miles(r.total) + (r.moneda ? ' ' + r.moneda : '') : 'sin total'],
-          ['Tipo y fecha', (r.tipo || '¿?') + ' · ' + (r.fecha ? r.fecha.replace('T', ' ') : 'sin fecha') + (r.version ? ' · versión ' + r.version : '')]
+          ['Tipo y fecha', (r.tipo || '¿?') + ' · ' + (r.fecha ? r.fecha.replace('T', ' ') : 'sin fecha') + (r.version ? ' · versión ' + r.version : '')],
+          ['Timbrado', r.fechaTimbrado ? r.fechaTimbrado.replace('T', ' ') : 'sin fecha de timbrado']
         ].forEach(function (d) { dl.appendChild(el('dt', '', d[0])); dl.appendChild(el('dd', '', d[1])); });
         li.appendChild(dl);
         if (r.faltan.length) li.appendChild(el('p', 'fac-falta', 'Le falta: ' + r.faltan.join(', ') + '.'));

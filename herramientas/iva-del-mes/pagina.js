@@ -125,8 +125,12 @@
         var t = 'El emisor ' + a.rfc + ' aparece en la lista 69-B como ' + sit.toLowerCase() + (fecha ? ' (DOF ' + larga(fecha) + ')' : '') + '.';
         res.appendChild(el('p', a.rojo ? 'aviso' : 'neutro-69b', a.rojo ? t + ' El IVA de sus facturas podría no ser acreditable; revisa con tu contador.' : t));
       });
-      lista('PPD emitidas sin cobrar en el mes (su IVA no se paga todavía)', r.ppd_sin_cobrar.map(function (x) { return x.contraparte + ', ' + larga(x.fecha) + ': total ' + miles(x.total) + ', IVA ' + miles(x.iva); }));
-      lista('PPD recibidas sin pagar en el mes (su IVA no se acredita todavía)', r.ppd_sin_pagar.map(function (x) { return x.contraparte + ', ' + larga(x.fecha) + ': total ' + miles(x.total) + ', IVA ' + miles(x.iva); }));
+      function textoPpd(x) {
+        return x.contraparte + ', ' + larga(x.fecha) + ': total ' + miles(x.total) + ', IVA ' + miles(x.iva) +
+          (x.parcial && x.saldo_insoluto ? ' (pago parcial; saldo pendiente ' + miles(x.saldo_insoluto) + ')' : '');
+      }
+      lista('PPD emitidas sin cobrar o con saldo pendiente en el mes (el saldo pendiente aún no causa IVA)', r.ppd_sin_cobrar.map(textoPpd));
+      lista('PPD recibidas sin pagar o con saldo pendiente en el mes (el saldo pendiente aún no se acredita)', r.ppd_sin_pagar.map(textoPpd));
       lista('Comprobantes y pagos que no suman o que dejan la cifra sin determinar', Object.keys(e.exclusiones).map(function (k) { return e.exclusiones[k] + ' ' + (EXCL[k] || k); }));
       clase = sinDet ? 'NO_DETERMINADO' : (e.tipo === 'a_cargo' ? 'A_CARGO' : e.tipo === 'a_favor' ? 'A_FAVOR' : 'NEUTRO');
     }

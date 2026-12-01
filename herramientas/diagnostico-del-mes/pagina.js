@@ -146,20 +146,25 @@
         : 'Nada que revisar en este punto con estos archivos. Que un RFC no aparezca significa que no está en el listado a esa fecha.',
       'fund-69b', 'Listado 69-B del SAT con información al ' + larga(d.fecha_listado) + (d.estado_listado === 'NO_SE_PUDO_ACTUALIZAR' ? ' (la última actualización falló).' : '.'));
 
-    // (3) facturas PPD sin complemento de pago
+    // (3) facturas PPD sin complemento de pago o con saldo pendiente
     var b3, n = d.rep ? d.rep.emitidas.length + d.rep.recibidas.length : 0;
+    function fichaPpd(x) {
+      return ficha(x) + (x.parcial && x.saldo_insoluto ? ' — pago parcial; saldo pendiente ' + miles(x.saldo_insoluto) : '');
+    }
     if (!d.rep) {
       b3 = bloque('bad', 'Sin revisar', 'Facturas PPD sin complemento: sin revisar con estos archivos');
       b3.appendChild(el('p', '', 'La revisión necesita los mismos archivos que el IVA del mes; arriba se dice cuáles faltan.'));
     } else {
-      b3 = bloque(n ? 'warn' : 'ok', n ? 'Sin complemento' : 'Completas',
-        n ? (n === 1 ? '1 factura PPD sin complemento de pago entre tus XML' : n + ' facturas PPD sin complemento de pago entre tus XML')
-          : 'Las facturas PPD del mes tienen su complemento de pago entre tus XML');
-      lista(b3, 'Emitidas por ti', d.rep.emitidas.map(ficha));
-      lista(b3, 'Recibidas de proveedores', d.rep.recibidas.map(ficha));
+      var hayParcial = d.rep.emitidas.concat(d.rep.recibidas).some(function (x) { return x.parcial; });
+      var sufijo = hayParcial ? 'sin complemento completo entre tus XML' : 'sin complemento de pago entre tus XML';
+      b3 = bloque(n ? 'warn' : 'ok', n ? (hayParcial ? 'Saldo pendiente' : 'Sin complemento') : 'Completas',
+        n ? (n === 1 ? '1 factura PPD ' + sufijo : n + ' facturas PPD ' + sufijo)
+          : 'Las facturas PPD del mes tienen su complemento de pago completo entre tus XML');
+      lista(b3, 'Emitidas por ti', d.rep.emitidas.map(fichaPpd));
+      lista(b3, 'Recibidas de proveedores', d.rep.recibidas.map(fichaPpd));
     }
-    explicar(b3, 'Una factura en parcialidades o con pago posterior (PPD) lleva un complemento de pago por cada pago. Sin su complemento, la estimación del IVA no cuenta esa factura: no suma su IVA cobrado ni su IVA acreditable.',
-      'Si ya cobraste o pagaste alguna de estas facturas, revisa que exista su complemento de pago y súbelo con los demás XML; la fecha límite para emitirlo está en la calculadora del complemento de pago. Si todavía no se cobra o no se paga, su IVA cuenta en el mes en que se cobre o se pague.',
+    explicar(b3, 'Una factura en parcialidades o con pago posterior (PPD) lleva un complemento de pago por cada pago. La estimación del IVA solo suma los montos amparados por los complementos de pago incluidos; el saldo sin complemento no se suma todavía.',
+      'Si ya cobraste o pagaste el saldo pendiente de alguna de estas facturas, revisa que exista su complemento de pago y súbelo con los demás XML; la fecha límite para emitirlo está en la calculadora del complemento de pago. Si todavía no se cobra o no se paga, su IVA cuenta en el mes en que se cobre o se pague.',
       'fund-rep', 'Revisado con los XML que subiste.');
 
     // lo que quedo fuera, siempre a la vista: no desaparece nada

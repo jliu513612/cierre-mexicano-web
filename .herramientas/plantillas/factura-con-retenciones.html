@@ -21,9 +21,9 @@ R: La persona moral retiene dos terceras partes del IVA trasladado y el 10 % del
 P: ¿Y si le facturo a una persona física?
 R: Estas retenciones las hace la persona moral. Si quien te paga es una persona física, la página no calcula retención.
 P: ¿Cuánto se retiene en un flete?
-R: En el autotransporte terrestre de bienes, la persona moral que recibe el servicio retiene el 4 % del valor de la contraprestación como IVA (Ley del IVA, artículo 1o.-A, fracción II; Reglamento de la Ley del IVA, artículo 3, fracción II). No hay retención de ISR por este concepto en esta herramienta.
+R: En el autotransporte terrestre de bienes, la persona moral que recibe el servicio retiene el 4 % del valor de la contraprestación como IVA (Ley del IVA, artículo 1o.-A, fracción II; Reglamento de la Ley del IVA, artículo 3, fracción II). Si el transportista es persona física en el RESICO (régimen 626), además aplica la retención del 1.25 % de ISR prevista en el artículo 113-J de la Ley del ISR (esta herramienta no suma esa retención de ISR en la opción de flete).
 P: ¿Por qué el IVA retenido sale 1,066.67 y no 1,066.66?
-R: Por el redondeo a centavos. La página usa la misma tasa y el mismo redondeo que el programa: 66.6667 % del IVA y redondeo al centavo par cuando el tercer decimal es exactamente 5.
+R: Porque dos terceras partes de $1,600 son 1,066.6666… (y con la tasa del 66.6667 % que usa el programa, 1,066.6672), que al redondear a centavos sube a 1,066.67 en lugar de truncarse a 1,066.66. Cuando el tercer decimal es exactamente 5, la página redondea al centavo par.
 @@CUERPO
 [[MIGAS]]
 <header class="cab">
@@ -101,7 +101,7 @@ R: Por el redondeo a centavos. La página usa la misma tasa y el mismo redondeo 
       <h3>No hace</h3>
       <ul>
         <li>No decide si tu operación es honorario, arrendamiento o flete: eso lo eliges tú.</li>
-        <li>No cubre otras retenciones (comisiones, plataformas digitales, residentes en el extranjero, IEPS, impuestos locales).</li>
+        <li>No cubre otras retenciones (comisiones, plataformas digitales, residentes en el extranjero, IEPS, impuestos locales ni el 1.25 % de ISR del artículo 113-J cuando un flete lo presta una persona física en RESICO).</li>
         <li>No calcula retenciones si la factura no trae IVA.</li>
         <li>No calcula retenciones sobre facturas con IVA del 8 % en región fronteriza (la base se calcula dividiendo el IVA trasladado entre 16 %).</li>
         <li>No calcula el pago provisional del emisor.</li>

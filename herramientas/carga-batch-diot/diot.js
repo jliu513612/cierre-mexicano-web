@@ -280,7 +280,7 @@
           continue;
         }
         if (raw.indexOf('.') >= 0 || raw.indexOf(',') >= 0) {
-          errores.push({ linea: numLinea, campo: campoNum, mensaje: 'Campo ' + campoNum + ' ("' + raw + '") lleva decimales o comas; el layout del SAT exige pesos enteros sin centavos (redondeo art. 20 CFF).' });
+          errores.push({ linea: numLinea, campo: campoNum, mensaje: 'Campo ' + campoNum + ' ("' + raw + '") lleva decimales o comas; el layout del SAT exige pesos enteros sin centavos (esta herramienta redondea con el art. 20 del CFF).' });
           errLinea = true;
           nums[campoNum] = 0n;
         } else if (!/^\d+$/.test(raw)) {
@@ -446,7 +446,9 @@
     base_8_sur: 'base_8_sur',
     iva_8_sur: 'iva_8_sur',
     base_imp_16: 'base_imp_16',
+    importacion_16: 'base_imp_16',
     iva_imp_16: 'iva_imp_16',
+    iva_importacion_16: 'iva_imp_16',
     base_0: 'base_0',
     tasa_0: 'base_0',
     exento: 'exento',
@@ -592,7 +594,9 @@
       var ret = leerMonto(obtener(f, 'iva_retenido'), numLinea, 'IVA retenido', erroresPrevios);
       var noObj = leerMonto(obtener(f, 'no_objeto'), numLinea, 'No objeto', erroresPrevios);
 
-      /* Orden exacto de los 54 campos (Instructivo SAT enero 2025 / generador_diot.py 1.0.52). */
+      /* Orden exacto de los 54 campos (Instructivo SAT enero 2025).
+         Campos numericos opcionales/condicionados sin monto quedan vacios (||) para alinear con §§3.2-3.5. */
+      function opt(v) { return (!v || v === '0') ? '' : v; }
       var campos = [
         tt, op, campo3,
         tt === '05' ? idFiscal : '',
@@ -600,14 +604,14 @@
         tt === '05' ? pais : '',
         (tt === '05' && pais === PAIS_OTRO) ? juris : '',
         /* 8-17: valor de actos o actividades */
-        b8, d8, b8s, '0', b16, d16, bImp, '0', '0', '0',
+        opt(b8), opt(d8), opt(b8s), '', opt(b16), opt(d16), opt(bImp), '', '', '',
         /* 18-27: IVA acreditable */
-        i8, '0', i8s, '0', i16, '0', iImp, '0', '0', '0',
+        opt(i8), '', opt(i8s), '', opt(i16), '', opt(iImp), '', '', '',
         /* 28-47: IVA no acreditable (20 campos) */
-        '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
-        '0', '0', '0', '0', '0', '0', '0', '0', '0', '0',
+        '', '', '', '', '', '', '', '', '', '',
+        '', '', '', '', '', '', '', '', '', '',
         /* 48-54: retenido, importacion exenta, exentos, tasa 0%, no objeto, manifiesto */
-        ret, '0', ex, b0, noObj, '0', manif,
+        opt(ret), '', opt(ex), opt(b0), opt(noObj), '', manif,
       ];
       lineasTxt.push(campos.join('|'));
     }
@@ -631,21 +635,21 @@
   }
 
   function plantillaCsv() {
-    var encabezado = 'RFC,Tipo tercero,Tipo operacion,Base 16%,Devoluciones 16%,IVA acreditable 16%,Base 8%,IVA acreditable 8%,Base 0%,Exento,IVA retenido,Manifiesto,ID fiscal extranjero,Nombre extranjero,Pais,Jurisdiccion';
+    var encabezado = 'RFC,Tipo tercero,Tipo operacion,Base 16%,Devoluciones 16%,IVA acreditable 16%,Importacion 16%,IVA importacion 16%,Base 8%,IVA acreditable 8%,Base 0%,Exento,IVA retenido,Manifiesto,ID fiscal extranjero,Nombre extranjero,Pais,Jurisdiccion';
     var ejemplos = [
-      'R&S811221KR6,04,85,10000,1000,1440,0,0,0,0,100,01,,,,',
-      'XAXX010101000,15,87,2000,0,320,0,0,0,0,0,01,,,,',
-      ',05,03,0,0,0,0,0,0,0,0,01,US123456,PROVEEDOR EXTRANJERO INC,USA,',
+      'A&B010101AA1,04,85,10000,1000,1440,0,0,0,0,0,0,100,01,,,,',
+      'XAXX010101000,15,87,2000,0,320,0,0,0,0,0,0,0,01,,,,',
+      ',05,07,0,0,0,10000,1600,0,0,0,0,0,01,US123456,FOREIGN INC,USA,',
     ];
     return [encabezado].concat(ejemplos).join('\r\n') + '\r\n';
   }
 
   function ejemploTabla() {
     return [
-      'RFC\tTipo tercero\tTipo operacion\tBase 16%\tDevoluciones 16%\tIVA acreditable 16%\tBase 8%\tIVA acreditable 8%\tBase 0%\tExento\tIVA retenido\tManifiesto\tID fiscal extranjero\tNombre extranjero\tPais\tJurisdiccion',
-      'R&S811221KR6\t04\t85\t10000.50\t1000\t1440\t0\t0\t0\t0\t100\t01\t\t\t\t',
-      'XAXX010101000\t15\t87\t2000\t0\t320\t0\t0\t0\t0\t0\t01\t\t\t\t',
-      '\t05\t03\t0\t0\t0\t0\t0\t0\t0\t0\t01\tUS123456\tPROVEEDOR EXTRANJERO INC\tUSA\t',
+      'RFC\tTipo tercero\tTipo operacion\tBase 16%\tDevoluciones 16%\tIVA acreditable 16%\tImportacion 16%\tIVA importacion 16%\tBase 8%\tIVA acreditable 8%\tBase 0%\tExento\tIVA retenido\tManifiesto\tID fiscal extranjero\tNombre extranjero\tPais\tJurisdiccion',
+      'A&B010101AA1\t04\t85\t10000.50\t1000\t1440\t0\t0\t0\t0\t0\t0\t100\t01\t\t\t\t',
+      'XAXX010101000\t15\t87\t2000\t0\t320\t0\t0\t0\t0\t0\t0\t0\t01\t\t\t\t',
+      '\t05\t07\t0\t0\t0\t10000\t1600\t0\t0\t0\t0\t0\t01\tUS123456\tFOREIGN INC\tUSA\t',
     ].join('\n');
   }
 

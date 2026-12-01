@@ -633,9 +633,43 @@
     out.resultado = calcular(cfdis.map(function (x) { return x.c; }), periodo);
     var porUuid = {};
     cfdis.forEach(function (x) { porUuid[String(x.c.uuid).toUpperCase()] = x; });
-    function ficha(u) { var x = porUuid[String(u).toUpperCase()]; return { uuid: u, nombre: x.nombre, contraparte: x.contraparte, fecha: x.fecha, total: Dm.texto(Dm.centavos(x.total)), iva: Dm.texto(Dm.centavos(x.iva)) }; }
-    out.ppd_sin_cobrar = out.resultado.pendiente_causado.map(ficha);
-    out.ppd_sin_pagar = out.resultado.pendiente_acreditable.map(ficha);
+    var repPorOrig = {};
+    cfdis.forEach(function (x) {
+      if (!x.c.es_complemento_pago || !x.c.complemento_pago || !x.c.complemento_pago.documentos_relacionados) return;
+      x.c.complemento_pago.documentos_relacionados.forEach(function (dr) {
+        var uo = String(dr.uuid_original || '').trim().toUpperCase();
+        if (!uo) return;
+        var st = repPorOrig[uo] || (repPorOrig[uo] = { pagado: CERO, minSaldo: null, saldada: false });
+        var imp = num(dr.imp_pagado);
+        if (imp !== null && cmp(imp, CERO) > 0) st.pagado = sum(st.pagado, imp);
+        var sal = num(dr.imp_saldo_insoluto);
+        if (sal !== null) {
+          if (st.minSaldo === null || cmp(sal, st.minSaldo) < 0) st.minSaldo = sal;
+          if (cmp(sal, CERO) <= 0) st.saldada = true;
+        }
+      });
+    });
+    function pendientePpd(u) {
+      var k = String(u).toUpperCase();
+      var x = porUuid[k];
+      var st = repPorOrig[k];
+      if (st) {
+        if (st.saldada || (cmp(x.total, CERO) > 0 && cmp(st.pagado, x.total) >= 0)) return null;
+        return {
+          uuid: u, nombre: x.nombre, contraparte: x.contraparte, fecha: x.fecha,
+          total: Dm.texto(Dm.centavos(x.total)), iva: Dm.texto(Dm.centavos(x.iva)),
+          parcial: true,
+          saldo_insoluto: st.minSaldo !== null ? Dm.texto(Dm.centavos(st.minSaldo)) : Dm.texto(Dm.centavos(res(x.total, st.pagado)))
+        };
+      }
+      return {
+        uuid: u, nombre: x.nombre, contraparte: x.contraparte, fecha: x.fecha,
+        total: Dm.texto(Dm.centavos(x.total)), iva: Dm.texto(Dm.centavos(x.iva)),
+        parcial: false, saldo_insoluto: null
+      };
+    }
+    out.ppd_sin_cobrar = out.resultado.pendiente_causado.map(pendientePpd).filter(Boolean);
+    out.ppd_sin_pagar = out.resultado.pendiente_acreditable.map(pendientePpd).filter(Boolean);
     return out;
   }
 

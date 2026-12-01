@@ -518,8 +518,8 @@ async function main() {
     exige(bloques.length === 3, `tres resultados (${bloques.length})`);
     exige(bloques[0].h === 'IVA a cargo: ' + miles(caso.salida.iva_neto), `IVA: la cifra del programa («${bloques[0].h}», programa ${caso.salida.iva_neto})`);
     exige(/Ningún proveedor/.test(bloques[1].h) && /información al \d+ de [a-z]+ de \d{4}/.test(bloques[1].t), `69-B: sin coincidencias y con la fecha del listado («${bloques[1].h}»)`);
-    const nPpd = caso.salida.pendiente_causado.length + caso.salida.pendiente_acreditable.length;
-    exige(bloques[2].h.startsWith(nPpd + (nPpd === 1 ? ' factura PPD' : ' facturas PPD')), `PPD sin complemento: ${nPpd} («${bloques[2].h}»)`);
+    // En el ejemplo, recibida-01.xml ya viene liquidada por pago-02.xml (saldo 0) y emitida-03.xml tiene pago parcial ($3,739.00 pendientes)
+    exige(bloques[2].h.startsWith('1 factura PPD') && bloques[2].t.includes('$3,739.00'), `PPD con saldo pendiente: 1 («${bloques[2].h}»)`);
     exige(bloques.every(b => /Qué significa/.test(b.t) && /Qué revisar/.test(b.t) && /Fundamento/.test(b.t) && /Revisada el/.test(b.t)), 'cada resultado: que significa, que revisar, fundamento con fecha');
     exige(!/\b(debes|tienes que|corrige|presenta|declara)\b/i.test(bloques.map(b => b.t).join(' ')), 'sin imperativos que decidan por el contador');
     exige(!!(await js("document.querySelector('#res-diag .cta a[href=\"/descargar/ir/descargar\"]')")), 'la llamada a la accion va al final, por la ruta que cuenta el clic');
