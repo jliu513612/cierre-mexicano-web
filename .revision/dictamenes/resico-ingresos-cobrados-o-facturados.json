@@ -1,42 +1,41 @@
 {
- "slug": "resico-ingresos-cobrados-o-facturados",
- "huella": "4b3cca97f6ae7af4572dac3692ab8a13a2280733273dd4a356ebaa19366f7be9",
- "fecha": "2026-12-01",
- "puntajes": [
-  67,
-  60
- ],
- "puntaje": 63.5,
- "a_ciegas_con_anclas": true,
- "anclas": {
-  "humanos": [
-   90,
-   94,
-   96,
-   97,
-   93,
-   95,
-   91,
-   92,
-   95,
-   96,
-   93,
-   92
+  "slug": "resico-ingresos-cobrados-o-facturados",
+  "huella": "53eb466a7b1996034b38a6c470091f22149691fc974bf8e4669af6728b65118c",
+  "fecha": "2026-12-01",
+  "puntajes": [
+    77,
+    91
   ],
-  "maquina": [
-   12,
-   10,
-   36,
-   6,
-   8,
-   22
+  "puntaje": 84.0,
+  "a_ciegas_con_anclas": true,
+  "anclas": {
+    "humanos": [
+      90,
+      94,
+      96,
+      97,
+      93,
+      95,
+      91,
+      92,
+      95,
+      96,
+      93,
+      92
+    ],
+    "maquina": [
+      12,
+      10,
+      36,
+      6,
+      8,
+      22
+    ]
+  },
+  "graves": 0,
+  "medios": 0,
+  "leves": 1,
+  "leves_pendientes": [
+    "Cuerpo abrevia hojas de Excel como Fundamentos y Soporte"
   ]
- },
- "graves": 0,
- "medios": 0,
- "leves": 2,
- "leves_pendientes": [
-  "Fundamento legal fusiona cita de decreto y reforma 113-E en una entrada",
-  "Cuerpo abrevia hojas de Excel como Fundamentos y Soporte"
- ]
 }
