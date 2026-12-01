@@ -1,34 +1,42 @@
 {
  "slug": "convertir-xml-a-excel-cierre-mensual",
- "huella": "508bce707179e4409909bcf9299dee959f22d0657a7e76b49d1534aa56ce0ce5",
- "fecha": "2026-11-27",
+ "huella": "fe08f4c46f08ebcb409bc50f4cf3e015decc4f0bed0ec201c87c840f7bf6e53b",
+ "fecha": "2026-12-01",
  "puntajes": [
-  56,
+  70,
   72
  ],
- "puntaje": 64.0,
+ "puntaje": 71.0,
  "a_ciegas_con_anclas": true,
  "anclas": {
   "humanos": [
-   93,
-   96,
-   96,
+   90,
    94,
+   96,
+   97,
+   93,
    95,
-   96
+   91,
+   92,
+   95,
+   96,
+   93,
+   92
   ],
   "maquina": [
    12,
    10,
-   15,
-   12
+   36,
+   6,
+   8,
+   22
   ]
  },
  "graves": 0,
  "medios": 0,
  "leves": 2,
  "leves_pendientes": [
-  "Dice «el complemento» en lugar de «el CFDI con complemento para recepción de pagos» al referir Total en cero y omisión de MetodoPago/FormaPago (RMF 2.7.1.32).",
-  "Inconsistencia leve de destinatario en «conviene revisar con el contador del cliente» frente al resto del texto dirigido al contador."
+  "Respuesta inicial agrupa complemento de pago junto con regla 2.7.1.39; cuerpo separa 2.7.1.32 y 2.7.1.39",
+  "Pueden detallarse recogida de paquetes pendientes al arranque en el bloque del programa"
  ]
 }
