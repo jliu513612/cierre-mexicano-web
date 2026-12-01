@@ -1,32 +1,42 @@
 {
-  "slug": "resico-ingresos-cobrados-o-facturados",
-  "huella": "d89232cfbe73264719900a0ea289e8af3a37d0635750c48d1f1ce4100d3e8581",
-  "fecha": "2026-11-07",
-  "puntajes": [
-    85,
-    85
+ "slug": "resico-ingresos-cobrados-o-facturados",
+ "huella": "4b3cca97f6ae7af4572dac3692ab8a13a2280733273dd4a356ebaa19366f7be9",
+ "fecha": "2026-12-01",
+ "puntajes": [
+  67,
+  60
+ ],
+ "puntaje": 63.5,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   90,
+   94,
+   96,
+   97,
+   93,
+   95,
+   91,
+   92,
+   95,
+   96,
+   93,
+   92
   ],
-  "puntaje": 85.0,
-  "a_ciegas_con_anclas": true,
-  "anclas": {
-    "humanos": [
-      96,
-      96,
-      91,
-      93,
-      93,
-      94
-    ],
-    "maquina": [
-      12,
-      25,
-      32,
-      35
-    ]
-  },
-  "graves": 0,
-  "medios": 0,
-  "leves": 0,
-  "leves_pendientes": [],
-  "nota": "Revisión independiente nueva del texto final; dos lecturas anónimas calibradas y una revisión de contenido. No prueba de autoría."
+  "maquina": [
+   12,
+   10,
+   36,
+   6,
+   8,
+   22
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 2,
+ "leves_pendientes": [
+  "Fundamento legal fusiona cita de decreto y reforma 113-E en una entrada",
+  "Cuerpo abrevia hojas de Excel como Fundamentos y Soporte"
+ ]
 }
