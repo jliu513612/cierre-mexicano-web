@@ -7,6 +7,7 @@ No necesita el repo del programa: solo lee .herramientas/datos/uma.json (que esc
 Una sola fuente por cosa: la barra y el pie salen de plantillas/base.html; las preguntas frecuentes visibles y
 el FAQPage de los datos estructurados salen del mismo bloque @@FAQ; los numeros de la UMA salen de datos/uma.json.
 """
+from decimal import Decimal
 import html
 import json
 import re
@@ -70,9 +71,11 @@ def variables_uma():
         f'    <li>INEGI, valores de la UMA {v["anio"]}: <a href="{html.escape(v["url"])}" rel="noopener">Diario Oficial de la '
         f'Federación del {fecha_larga(v["dof"])}</a>. Vigentes del {fecha_larga(v["desde"])} al {fecha_larga(v["hasta"])}.</li>'
         for v in reversed(d["valores"]))
+    treinta = (Decimal(u["diario"]) * 30).quantize(Decimal("0.01"))
     return d, {
         "UMA_ANIO": str(u["anio"]), "UMA_DIARIO": pesos(u["diario"]), "UMA_MENSUAL": pesos(u["mensual"]),
-        "UMA_ANUAL": pesos(u["anual"]), "UMA_DESDE": fecha_larga(u["desde"]), "UMA_HASTA": fecha_larga(u["hasta"]),
+        "UMA_ANUAL": pesos(u["anual"]), "UMA_TREINTA": pesos(f"{treinta:.2f}"),
+        "UMA_DESDE": fecha_larga(u["desde"]), "UMA_HASTA": fecha_larga(u["hasta"]),
         "UMA_DOF": fecha_larga(u["dof"]), "UMA_URL": html.escape(u["url"]), "UMA_VERIFICADO": fecha_larga(d["verificado"]),
         "UMA_PRIMER_DESDE": fecha_larga(d["valores"][0]["desde"]), "UMA_LEY_URL": html.escape(d["ley"]["url"]),
         "UMA_TABLA": "\n".join(filas), "UMA_FUENTES": fuentes,

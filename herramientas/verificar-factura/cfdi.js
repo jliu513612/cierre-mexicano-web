@@ -74,6 +74,16 @@
     return null;
   }
 
+  function buscarTfd(el) {
+    for (var k = 0; k < el.hijos.length; k++) {
+      if (el.hijos[k].local === 'Complemento') {
+        var t = hijo(el.hijos[k], 'TimbreFiscalDigital');
+        if (t) return t;
+      }
+    }
+    return null;
+  }
+
   /* El total con 6 decimales, como lo arma el programa (representacion_impresa: Decimal(total) con :.6f).
      Texto exacto, sin pasar por numeros de coma flotante. */
   function totalSeisDecimales(t) {
@@ -110,7 +120,7 @@
     r.version = at.Version || '';
     if (r.version !== '4.0' && r.version !== '3.3') r.faltan.push('version 3.3 o 4.0');
     var em = hijo(el, 'Emisor'), rec = hijo(el, 'Receptor');
-    var comp = hijo(el, 'Complemento'), tfd = comp ? hijo(comp, 'TimbreFiscalDigital') : null;
+    var tfd = buscarTfd(el);
     r.rfcEmisor = em ? (em.attrs.Rfc || '') : '';
     r.nombreEmisor = em ? (em.attrs.Nombre || '') : '';
     r.rfcReceptor = rec ? (rec.attrs.Rfc || '') : '';

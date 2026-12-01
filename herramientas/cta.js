@@ -37,7 +37,7 @@
     'xml-a-excel': ['Aquí pasaste tus XML a una tabla de Excel.',
       'El programa descarga del SAT los CFDI de cada cliente y exporta la memoria de cálculo mensual a Excel con detalle por folio fiscal.'],   // [descarga-sat, cierre-mensual]
     'aguinaldo': ['Aquí calculaste el aguinaldo y su parte exenta.',
-      'El programa trae la UMA, el salario mínimo, las tarifas y el subsidio con su fuente en el DOF y su vigencia.'],   // [parametros]
+      'El programa incluye la UMA, el salario mínimo, las tarifas y el subsidio con su fuente en el DOF y su vigencia.'],   // [parametros]
   };
 
   // Condiciones de la prueba integrada de 1.0.48, MEDIDAS en el programa (license_gate.PRUEBA_DIAS = 30; entra sola al

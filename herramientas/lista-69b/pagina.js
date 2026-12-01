@@ -46,8 +46,10 @@
     cab.appendChild(p);
   }
 
+  var MAX_BYTES = 2 * 1024 * 1024;
   function leerXmls(archivos) {
     return Promise.all(Array.prototype.slice.call(archivos || [], 0, 500).map(function (f) {
+      if (f.size > MAX_BYTES) return Promise.resolve(null);
       return (f.text ? f.text() : Promise.resolve('')).then(function (t) { return C ? C.analizar(t) : null; }, function () { return null; });
     })).then(function (rs) {
       return rs.filter(function (r) { return r && r.rfcEmisor; }).map(function (r) { return r.rfcEmisor; });
@@ -63,7 +65,7 @@
       ? hallados.length + ' de ' + consulta.length + (hallados.length === 1 ? ' RFC aparece' : ' RFC aparecen') + ' en el listado 69-B'
       : (consulta.length === 1 ? 'El RFC no aparece en el listado 69-B' : 'Ninguno de los ' + consulta.length + ' RFC aparece en el listado 69-B')));
     res.appendChild(el('p', '', 'Cotejado contra el listado del SAT con información al ' + larga(datos.fecha_info) + '. Que un RFC no aparezca significa que no está en ese listado a esa fecha.'));
-    if (desdeXml) res.appendChild(el('p', '', 'RFC de emisores tomados de ' + desdeXml + (desdeXml === 1 ? ' XML.' : ' XML.')));
+    if (desdeXml) res.appendChild(el('p', '', 'RFC de emisores tomados de ' + desdeXml + ' XML.'));
     if (invalidos.length) res.appendChild(el('p', '', 'No tienen forma de RFC y no se consultaron: ' + invalidos.slice(0, 10).join(', ') + (invalidos.length > 10 ? '…' : '') + '.'));
     if (recortados) res.appendChild(el('p', '', 'Se consultaron los primeros ' + L.MAX_RFC + ' RFC; ' + recortados + ' quedaron fuera.'));
     var lista = el('ul', 'facturas');

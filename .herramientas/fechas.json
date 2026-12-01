@@ -20,8 +20,8 @@
   "huella": "3c4c3cfd827647a0086e9b3e76c019691a1875bcfdae7122ceb61bb96cf6c774"
  },
  "/herramientas/factura-con-retenciones/": {
-  "fecha": "2026-11-27",
-  "huella": "a2c27a90c7652c7266788d46e0ce2f1bb65a0425b3a17a3a6bb951d577384576"
+  "fecha": "2026-11-30",
+  "huella": "e8a9e2b9b4f613746ce54842fb71f386bd36ff101145e015d0fb3e0d85b51c76"
  },
  "/herramientas/iva-del-mes/": {
   "fecha": "2026-11-27",
@@ -48,7 +48,7 @@
   "huella": "e61d515c3689c570adbd7dbe4aab772bb196356d3371b8a39229bd018faa332f"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-11-27",
-  "huella": "10d2d3bf8922252e38eeab7c574b9fb19cbff44750887a9977a21da297c6feda"
+  "fecha": "2026-11-30",
+  "huella": "f7021a422e2afcb5a8e78e94184e200c4866114cf25a64640d19509cf9509e0d"
  }
 }
