@@ -1,12 +1,12 @@
 {
   "slug": "lista-negra-sat-efos-69b",
-  "huella": "87545ab76f971675df08089d09aa36fc5083448c32a7f84ada8bd412e13eb92e",
-  "fecha": "2026-11-07",
+  "huella": "825cc0aa1aabab837c88e9fef153a895d6c491119757376fc3aaff5ca277906b",
+  "fecha": "2026-12-01",
   "puntajes": [
-    76,
-    84
+    84,
+    94
   ],
-  "puntaje": 80.0,
+  "puntaje": 89.0,
   "a_ciegas_con_anclas": true,
   "anclas": {
     "humanos": [
@@ -26,7 +26,8 @@
   },
   "graves": 0,
   "medios": 0,
-  "leves": 0,
-  "leves_pendientes": [],
-  "nota": "Revisión independiente nueva del texto final; dos lecturas anónimas calibradas y una revisión de contenido. No prueba de autoría."
+  "leves": 1,
+  "leves_pendientes": [
+    "El recuadro menciona arrastrar XML; diagnostico-del-mes tiene arrastre y lista-69b usa selector de archivos"
+  ]
 }

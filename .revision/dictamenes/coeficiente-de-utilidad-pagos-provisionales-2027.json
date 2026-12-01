@@ -1,43 +1,43 @@
 {
- "slug": "coeficiente-de-utilidad-pagos-provisionales-2027",
- "huella": "0165ed815b84ecfceb9b0e52e0c0c74ab6de8522617540207b8f1199eb5220a8",
- "fecha": "2026-12-01",
- "puntajes": [
-  64,
-  56
- ],
- "puntaje": 60.0,
- "a_ciegas_con_anclas": true,
- "anclas": {
-  "humanos": [
-   90,
-   94,
-   96,
-   97,
-   93,
-   95,
-   91,
-   92,
-   95,
-   96,
-   93,
-   92
+  "slug": "coeficiente-de-utilidad-pagos-provisionales-2027",
+  "huella": "2d1b42fc1feda9a0344550bb0e41aecac622ef3a5f57559fb4bf4dbe14852c82",
+  "fecha": "2026-12-01",
+  "puntajes": [
+    78,
+    93
   ],
-  "maquina": [
-   12,
-   10,
-   36,
-   6,
-   8,
-   22
+  "puntaje": 85.5,
+  "a_ciegas_con_anclas": true,
+  "anclas": {
+    "humanos": [
+      90,
+      94,
+      96,
+      97,
+      93,
+      95,
+      91,
+      92,
+      95,
+      96,
+      93,
+      92
+    ],
+    "maquina": [
+      12,
+      10,
+      36,
+      6,
+      8,
+      22
+    ]
+  },
+  "graves": 0,
+  "medios": 0,
+  "leves": 3,
+  "leves_pendientes": [
+    "Apartado 2027 puede detallar umbral 0.9667 y tope 0.5000 de perdidas en provisionales",
+    "JSON-LD cita 3 entradas agrupando el Transitorio Unico del Decreto DOF 13-11-2026",
+    "Seccion de Tax Certeza no menciona aun el estado de los factores transitorios 2027"
   ]
- },
- "graves": 0,
- "medios": 0,
- "leves": 3,
- "leves_pendientes": [
-  "Apartado 2027 puede detallar umbral 0.9667 y tope 0.5000 de perdidas en provisionales",
-  "JSON-LD cita 3 entradas agrupando el Transitorio Unico del Decreto DOF 13-11-2026",
-  "Seccion de Tax Certeza no menciona aun el estado de los factores transitorios 2027"
- ]
 }
