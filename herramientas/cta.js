@@ -38,6 +38,8 @@
       'El programa descarga del SAT los CFDI de cada cliente y exporta la memoria de cálculo mensual a Excel con detalle por folio fiscal.'],   // [descarga-sat, cierre-mensual]
     'aguinaldo': ['Aquí calculaste el aguinaldo y su parte exenta.',
       'El programa incluye la UMA, el salario mínimo, las tarifas y el subsidio con su fuente en el DOF y su vigencia.'],   // [parametros]
+    'carga-batch-diot': ['Aquí preparaste o revisaste una carga batch DIOT.',
+      'El programa arma la DIOT de 54 campos desde tus CFDI recibidos con vista previa por proveedor, desglose por UUID y exportación a TXT.'],   // [cierre-mensual]
   };
 
   // Condiciones de la prueba integrada de 1.0.48, MEDIDAS en el programa (license_gate.PRUEBA_DIAS = 30; entra sola al

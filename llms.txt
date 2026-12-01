@@ -33,6 +33,7 @@
 - [Revisar facturas del mes con tus XML: IVA, lista 69-B y complementos de pago](https://taxcerteza.mx/herramientas/diagnostico-del-mes/): Revisar facturas del mes en tu navegador: arrastra tus XML y obtén el IVA estimado, emisores en lista 69-B y PPD sin REP, sin subir archivos.
 - [Convertir XML a Excel (CFDI del SAT): varios archivos en tu navegador](https://taxcerteza.mx/herramientas/xml-a-excel/): Para convertir XML a Excel sin subir tus facturas, arrastra hasta 500 CFDI del SAT en tu navegador y descarga un CSV listo con UUID, RFC e IVA.
 - [Calcular aguinaldo 2026: proporcional y exento de ISR](https://taxcerteza.mx/herramientas/aguinaldo/): Para calcular aguinaldo 2026 en México: estima el monto completo o proporcional (LFT art. 87) y cuánto queda exento hasta 30 UMA (LISR art. 93).
+- [Carga batch DIOT 2026 (54 campos): generar y validar TXT sin macros](https://taxcerteza.mx/herramientas/carga-batch-diot/): Carga batch DIOT 2026 (54 campos) para la nueva plataforma del SAT: valida tu TXT o convierte Excel/CSV a TXT en tu navegador, sin macros ni subir datos.
 
 ## Sitio
 

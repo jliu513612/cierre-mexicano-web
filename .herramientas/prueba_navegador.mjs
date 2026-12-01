@@ -403,6 +403,22 @@ async function main() {
     await p.cerrar();
   }
 
+  console.log('U. carga batch DIOT: genera TXT de 54 campos en el navegador y nada sale');
+  recibidos.length = 0;
+  {
+    const usosAntes = usos.length;
+    p = await abrir('/herramientas/carga-batch-diot/');
+    await p.pulsa('#btn-diot-ejemplo');
+    await p.pulsa('#f-diot-gen button[type=submit]');
+    const x = await esperaTexto(p, '#res-diot-gen', t => t.includes('3 renglones validados'));
+    for (let i = 0; i < 60 && usos.length === usosAntes; i++) await espera(50);
+    exige(x.includes('Descargar carga batch DIOT (.txt)') && x.includes('$12,000'), `diot 54 campos: genera 3 renglones y total base 16 % $12,000 (${x.slice(0, 140)})`);
+    exige(usos.slice(usosAntes).some(u => JSON.parse(u.cuerpo).herramienta === 'carga-batch-diot'), 'diot cuenta su uso');
+    exige(usos.slice(usosAntes).every(u => !u.cuerpo.includes('R&S811221KR6') && !u.cuerpo.includes('US123456')), 'diot no envia RFC ni importes');
+    exige((await p.violaciones()) === '' && p.excepciones() === 0, 'diot: cero violaciones de la politica ni errores');
+    await p.cerrar();
+  }
+
   console.log('L. IVA del mes: XML en el navegador, el 69-B del propio sitio y nada mas');
   recibidos.length = 0;
   {
@@ -754,7 +770,7 @@ async function main() {
   recibidos.length = 0;
   const articulo = '/blog/' + fs.readdirSync(path.join(RAIZ, 'blog')).filter(d => fs.existsSync(path.join(RAIZ, 'blog', d, 'index.html')))[0] + '/';
   for (const [ruta, pasos] of [
-    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/aguinaldo/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
+    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/aguinaldo/', null], ['/herramientas/carga-batch-diot/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
     ['/herramientas/validar-rfc/', async q => { await q.teclea('#rfc', 'EKU9003173C9'); await q.pulsa('#f-rfc button[type=submit]'); await q.pulsa('#res-rfc .op-botones button:nth-child(1)'); }],
     ['/herramientas/valor-uma/', async q => { await q.teclea('#cantidad', '25'); await q.pulsa('#f-uma button[type=submit]'); await q.pulsa('#res-uma .op-botones button:nth-child(1)'); }],
     ['/herramientas/complemento-de-pago/', async q => { await q.pon('#fecha-pago', '2026-03-17'); await q.pulsa('#f-plazo button[type=submit]'); await q.pulsa('#res-plazo .op-botones button:nth-child(1)'); }],
