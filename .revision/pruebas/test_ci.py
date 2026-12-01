@@ -139,6 +139,57 @@ try:
     print("rama al dia que cambia el texto de resico:")
     c, out, _, _ = corre(origen, "fresca_contenido", tmp, "d")
     exige(c == 1 and f"{SLUG}: el dictamen es de otra version del texto" in out, f"NO PASA: dictamen de otra version (codigo {c})")
+
+    print("candados de fuente legal primaria, vigencia y rutas locales:")
+    import os
+    import revisar as rev_mod  # noqa: E402
+    t_rev = tmp / "fuentes"
+    t_rev.mkdir()
+    base_rev = t_rev / "base"
+    shutil.copytree(AQUI, base_rev, ignore=shutil.ignore_patterns("__pycache__", "pruebas"))
+    meta_dir = t_rev / "blog" / SLUG
+    meta_dir.mkdir(parents=True)
+    limpia_html = real.replace("<!--redes: fragmento unico, E:/tmp/kb_ayuda/redes/hacer_fragmento.py-->", "")
+    html_p = meta_dir / "index.html"
+    html_p.write_text(limpia_html, encoding="utf-8")
+    meta_ok = json.loads((RAIZ / f"blog/{SLUG}/meta.json").read_text(encoding="utf-8"))
+    os.environ["REVISION_BASE"] = str(base_rev)
+    os.environ["REVISION_META"] = str(t_rev / "blog")
+
+    # 1) Norma superada/derogada se bloquea
+    meta_sup = dict(meta_ok, hechos=meta_ok["hechos"] + ["reforma-2027-estado"])
+    (meta_dir / "meta.json").write_text(json.dumps(meta_sup), encoding="utf-8")
+    _, f_sup = rev_mod.revisar(str(html_p))
+    exige(any("norma no vigente" in x for x in f_sup), f"bloquea norma superada/derogada ({f_sup})")
+
+    # 2) Hecho sin URL primaria oficial se bloquea
+    h_mod = json.loads((base_rev / "hechos.json").read_text(encoding="utf-8"))
+    h_mod["hechos"]["prueba-no-oficial"] = {
+        "cita": "Blog tercero", "etiqueta": "Blog", "cifras": [], "estado": "aprobado",
+        "estatus_norma": "vigente", "vigencia": "2026", "url": "https://ejemplo-blog.com/diot",
+        "fecha_verificacion": "2026-12-01"
+    }
+    h_mod["hechos"]["prueba-vencida"] = {
+        "cita": "CFF 12", "etiqueta": "CFF 12", "cifras": [], "estado": "aprobado",
+        "estatus_norma": "vigente", "vigencia": "2026", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+        "fecha_verificacion": "2025-01-01"
+    }
+    (base_rev / "hechos.json").write_text(json.dumps(h_mod), encoding="utf-8")
+    (meta_dir / "meta.json").write_text(json.dumps(dict(meta_ok, hechos=meta_ok["hechos"] + ["prueba-no-oficial"])), encoding="utf-8")
+    _, f_url = rev_mod.revisar(str(html_p))
+    exige(any("sin fuente legal primaria oficial" in x for x in f_url), f"bloquea URL no oficial ({f_url})")
+
+    # 3) Hecho con verificacion vencida (> 180 dias) se bloquea
+    (meta_dir / "meta.json").write_text(json.dumps(dict(meta_ok, hechos=meta_ok["hechos"] + ["prueba-vencida"])), encoding="utf-8")
+    _, f_ven = rev_mod.revisar(str(html_p))
+    exige(any("verificacion vencida" in x for x in f_ven), f"bloquea verificacion vencida ({f_ven})")
+
+    # 4) Ruta local filtrada en HTML se bloquea
+    (meta_dir / "meta.json").write_text(json.dumps(meta_ok), encoding="utf-8")
+    html_p.write_text(real, encoding="utf-8")
+    _, f_loc = rev_mod.revisar(str(html_p))
+    exige(any("ruta local de desarrollo" in x for x in f_loc), f"bloquea ruta local en HTML ({f_loc})")
+
     if fallos:
         print(out)
 finally:
