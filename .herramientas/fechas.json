@@ -1,7 +1,7 @@
 {
  "/herramientas/": {
-  "fecha": "2026-11-30",
-  "huella": "0aa452149a46b2f0cf072222b1b60f8f35f632f7dab87e90925d9f7eef4a60de"
+  "fecha": "2026-12-01",
+  "huella": "7cdbaa95608a0ed1cd47848a88050176840f1597eb6a744cec4e73e537e64e17"
  },
  "/herramientas/aguinaldo/": {
   "fecha": "2026-11-30",
@@ -10,6 +10,10 @@
  "/herramientas/calendario-dia-17/": {
   "fecha": "2026-11-27",
   "huella": "b74ef220bb62c8c882f91cf1db11851a685d216fa4981ffc32102f31a334f631"
+ },
+ "/herramientas/carga-batch-diot/": {
+  "fecha": "2026-12-01",
+  "huella": "014a9d64ccd702c632dfe3816b89a44b0672c666e913c26c56a298c3f39dea9a"
  },
  "/herramientas/complemento-de-pago/": {
   "fecha": "2026-11-27",
@@ -32,8 +36,8 @@
   "huella": "543a8d9ef276eeb938bbb07617b90fd4a1be35a529d65ce591011ad5ee527d49"
  },
  "/herramientas/tipo-de-cambio/": {
-  "fecha": "2026-11-30",
-  "huella": "6ba680dcfbeb08d8111ac5d53ad7a08038bf9805fb5eb9a9fd81c2e9ccbc3afa"
+  "fecha": "2026-12-01",
+  "huella": "45f8c8675081dbdfdc6870433fbe747ce237888cec6c1b6c2b64ea1cedca297c"
  },
  "/herramientas/validar-rfc/": {
   "fecha": "2026-11-27",
@@ -48,7 +52,7 @@
   "huella": "e61d515c3689c570adbd7dbe4aab772bb196356d3371b8a39229bd018faa332f"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-11-30",
-  "huella": "f7021a422e2afcb5a8e78e94184e200c4866114cf25a64640d19509cf9509e0d"
+  "fecha": "2026-12-01",
+  "huella": "5a144a7e38e58e8c3dca290bd634582ca5d93724efcf6c07b4789464185a4f52"
  }
 }

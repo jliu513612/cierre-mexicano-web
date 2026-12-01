@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carga batch DIOT 2026 (54 campos): generar y validar TXT sin macros | Tax Certeza</title>
+<meta name="description" content="Carga batch DIOT 2026 (54 campos) para la nueva plataforma del SAT: valida tu TXT o convierte Excel/CSV a TXT en tu navegador, sin macros ni subir datos.">
+<link rel="canonical" href="https://taxcerteza.mx/herramientas/carga-batch-diot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carga batch DIOT 2026 (54 campos): generar y validar TXT sin macros | Tax Certeza">
+<meta property="og:description" content="Carga batch DIOT 2026 (54 campos) para la nueva plataforma del SAT: valida tu TXT o convierte Excel/CSV a TXT en tu navegador, sin macros ni subir datos.">
+<meta property="og:url" content="https://taxcerteza.mx/herramientas/carga-batch-diot/">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Tax Certeza">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/herramientas/herramientas.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Carga batch DIOT (54 campos)", "url": "https://taxcerteza.mx/herramientas/carga-batch-diot/", "description": "Carga batch DIOT 2026 (54 campos) para la nueva plataforma del SAT: valida tu TXT o convierte Excel/CSV a TXT en tu navegador, sin macros ni subir datos.", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "browserRequirements": "Requiere JavaScript", "inLanguage": "es-MX", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Tax Certeza", "url": "https://taxcerteza.mx", "logo": "https://taxcerteza.mx/apple-touch-icon.png"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos campos exige la carga batch DIOT en la nueva plataforma del SAT?", "acceptedAnswer": {"@type": "Answer", "text": "Desde 2025 la plataforma del SAT exige exactamente 54 campos separados por el carácter pipe (|) por cada renglón, en UTF-8 y con importes en pesos enteros sin decimales. El formato anterior de 22 campos ya no se acepta."}}, {"@type": "Question", "name": "¿Cómo se redondean los centavos en la carga batch DIOT?", "acceptedAnswer": {"@type": "Answer", "text": "El instructivo del SAT aplica el artículo 20, décimo párrafo del Código Fiscal de la Federación: cantidades de 1 a 50 centavos bajan a la unidad inmediata anterior (por ejemplo, 100.50 queda en 100) y de 51 a 99 centavos suben a la siguiente (100.51 queda en 101)."}}, {"@type": "Question", "name": "¿Mis datos de proveedores o archivos TXT salen de mi computadora?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tanto la generación desde Excel o CSV como la validación del archivo TXT y el cotejo contra la lista 69-B ocurren por completo dentro de tu navegador, sin macros de Excel y sin subir archivos a ningún servidor."}}, {"@type": "Question", "name": "¿Por qué el SAT rechaza un renglón de proveedor extranjero en la DIOT?", "acceptedAnswer": {"@type": "Answer", "text": "Para el tipo de tercero 05 (extranjero) el layout oficial exige número de identificación fiscal (campo 4), nombre del extranjero (campo 5) y clave de país de 3 letras (campo 6; si usas ZZZ, también el campo 7). Además, el campo 3 no lleva el RFC genérico XEXX010101000 y el tipo de operación válido para extranjero es 02, 03 o 07."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://taxcerteza.mx/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://taxcerteza.mx/herramientas/"}, {"@type": "ListItem", "position": 3, "name": "Carga batch DIOT", "item": "https://taxcerteza.mx/herramientas/carga-batch-diot/"}]}]}</script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/logo-tax-certeza.svg" alt="Tax Certeza" width="194" height="36"></a>
+    <div class="nav-links">
+      <a href="/#como">Cómo funciona</a>
+      <a href="/#funciones">Funciones</a>
+      <a href="/blog/">Recursos</a>
+      <a href="/herramientas/">Herramientas</a>
+      <a href="/ayuda/">Ayuda</a>
+      <a class="btn btn-primary nav-cta" href="/descargar/ir/descargar" rel="nofollow">Descargar</a>
+      <!--menu-movil: fragmento unico, E:/tmp/kb_ayuda/menu/hacer_menu.py--><details class="menu-movil"><summary aria-label="Menú" title="Menú"><svg class="abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><div class="menu-movil-panel"><a href="/herramientas/">Herramientas</a><a href="/blog/">Blog</a><a href="/ayuda/">Ayuda</a></div></details><!--/menu-movil-->
+    </div>
+  </div>
+</nav>
+
+<main id="contenido">
+<div class="h-wrap">
+<nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li><li><a href="/herramientas/">Herramientas</a></li><li aria-current="page">Carga batch DIOT</li></ol></nav>
+<header class="cab">
+  <h1>Carga batch DIOT 2026: generar y validar TXT de 54 campos</h1>
+  <p class="lead">Prepara y revisa tu carga batch DIOT de 54 campos para la plataforma del SAT directo en tu navegador, sin macros bloqueadas de Excel y sin subir información a ningún servidor.</p>
+</header>
+
+<section class="tool" aria-labelledby="t-diot-gen">
+  <h2 id="t-diot-gen">1. Generar carga batch DIOT (.txt) desde Excel o CSV</h2>
+  <form id="f-diot-gen" novalidate>
+    <div class="acciones">
+      <button class="btn btn-ghost" type="button" id="btn-diot-plantilla">Descargar plantilla Excel (.csv)</button>
+      <button class="btn btn-ghost" type="button" id="btn-diot-ejemplo">Cargar ejemplo</button>
+    </div>
+    <div class="campo">
+      <label for="diot-csv">O selecciona un archivo CSV con tus proveedores</label>
+      <div class="selector">
+        <input type="file" id="diot-csv" name="diot-csv" class="oculto-accesible" accept=".csv,text/csv,text/plain" aria-describedby="diot-csv-estado">
+        <label for="diot-csv" class="btn btn-ghost sel-boton">Seleccionar archivo CSV</label>
+        <span class="sel-estado" id="diot-csv-estado" aria-live="polite">Ningún archivo seleccionado</span>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="diot-tabla">Pega tu tabla desde Excel (con encabezados) o edita los renglones</label>
+      <textarea id="diot-tabla" name="diot-tabla" rows="6" placeholder="RFC	Base 16%	IVA acreditable 16%	IVA retenido&#10;R&amp;S811221KR6	10000.50	1600	100"></textarea>
+      <p class="ayuda">Acepta columnas copiadas de Excel (tabuladores) o separadas por coma. Redondea centavos con el art. 20 del CFF (.50 baja, .51 sube) y completa los 54 campos del layout oficial.</p>
+    </div>
+    <div class="acciones">
+      <button class="btn btn-primary" type="submit">Generar carga batch (.txt)</button>
+    </div>
+  </form>
+  <div class="res" id="res-diot-gen" role="status" aria-live="polite"></div>
+  <noscript><p class="aviso">Esta herramienta necesita JavaScript para generar y validar la carga batch DIOT en tu navegador.</p></noscript>
+</section>
+
+<section class="tool" aria-labelledby="t-diot-val">
+  <h2 id="t-diot-val">2. Validar un archivo carga batch DIOT (.txt) existente</h2>
+  <form id="f-diot-val" novalidate>
+    <div class="campo">
+      <label for="diot-txt" id="l-diot-txt">Archivo TXT de carga batch DIOT (54 campos)</label>
+      <div class="soltar" id="soltar-diot-txt">
+        <p>Arrastra aquí tu archivo .txt o</p>
+        <div class="selector">
+          <input type="file" id="diot-txt" name="diot-txt" class="oculto-accesible" accept=".txt,text/plain" aria-describedby="diot-txt-estado diot-txt-ayuda">
+          <label for="diot-txt" class="btn btn-ghost sel-boton">Seleccionar archivo TXT</label>
+          <span class="sel-estado" id="diot-txt-estado" aria-live="polite">Ningún archivo seleccionado</span>
+        </div>
+      </div>
+      <p class="ayuda" id="diot-txt-ayuda">Hasta 5,000 renglones (máximo 2 MB). Revisa los 54 campos, catálogo de operación por tipo de tercero, extranjeros, devoluciones y lista 69-B.</p>
+    </div>
+  </form>
+  <div class="res" id="res-diot-val" role="status" aria-live="polite"></div>
+  <p class="privado"><b>Tus datos no salen de tu equipo.</b> La generación del archivo, la validación y el cotejo contra el listado 69-B se realizan en tu navegador; esta página no guarda RFC ni importes. Si opinas sobre el resultado, se envía solo tu voto, el tipo de resultado y el comentario que escribas.</p>
+  <p class="ayuda">Más herramientas para el cierre del mes: <a href="/herramientas/xml-a-excel/">convertir XML a Excel</a>, <a href="/herramientas/iva-del-mes/">IVA del mes</a>, <a href="/herramientas/lista-69b/">lista 69-B (EFOS)</a> y <a href="/herramientas/calendario-dia-17/">calendario del día 17</a>.</p>
+</section>
+
+<section class="txt">
+  <h2>Qué hace y qué no</h2>
+  <div class="dos">
+    <div>
+      <h3>Sí hace</h3>
+      <ul>
+        <li>Convierte tablas pegadas de Excel o archivos CSV al archivo TXT de carga batch DIOT con los 54 campos del layout oficial (sin macros bloqueadas).</li>
+        <li>Redondea importes a pesos enteros aplicando la regla del artículo 20, décimo párrafo del CFF (1 a 50 centavos baja; 51 a 99 sube).</li>
+        <li>Valida archivos TXT existentes renglón por renglón: número exacto de campos, catálogo bidimensional de operación por tercero (04, 05 y 15), requisitos de extranjero, devoluciones, campo 54 y cruces con la lista 69-B.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>No hace</h3>
+      <ul>
+        <li>No envía ni presenta la DIOT ante el portal del SAT.</li>
+        <li>No sustituye la conciliación bancaria ni determina por su cuenta qué facturas PPD se pagaron en el mes.</li>
+        <li>No genera el formato antiguo de 22 campos para ejercicios anteriores a 2025.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Reglas clave del layout oficial de 54 campos</h2>
+  <ol>
+    <li><strong>Catálogo por tipo de tercero:</strong> el proveedor nacional (04) admite operación 02, 03, 06, 08 u 85; el extranjero (05) admite 02, 03 o 07; el global (15) usa únicamente operación 87 y RFC XAXX010101000.</li>
+    <li><strong>Proveedores extranjeros (05):</strong> llevan número de identificación fiscal (campo 4), nombre (campo 5) y clave de país de 3 letras (campo 6); el campo 7 solo se llena con país ZZZ. El RFC genérico XEXX010101000 no va en el campo 3.</li>
+    <li><strong>Pesos enteros y devoluciones:</strong> los campos 8 a 53 llevan enteros no negativos de hasta 14 dígitos sin decimales, y cada devolución no rebasa su valor de actos correspondiente.</li>
+    <li><strong>Manifiesto (campo 54):</strong> cierra cada renglón con 01 (Sí) o 02 (No).</li>
+  </ol>
+
+  <h2>Límites</h2>
+  <p>Esta herramienta valida estructura, catálogos, coherencia básica y listado público 69-B conforme al layout de 54 campos vigente desde 2025 (RMF 2026, regla 4.5.1). Confirma en el portal del SAT el ejercicio a presentar y revisa con tu contador los casos de prorrateo, importaciones y notas de crédito.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuántos campos exige la carga batch DIOT en la nueva plataforma del SAT?</summary>
+<p>Desde 2025 la plataforma del SAT exige exactamente 54 campos separados por el carácter pipe (|) por cada renglón, en UTF-8 y con importes en pesos enteros sin decimales. El formato anterior de 22 campos ya no se acepta.</p></details>
+<details><summary>¿Cómo se redondean los centavos en la carga batch DIOT?</summary>
+<p>El instructivo del SAT aplica el artículo 20, décimo párrafo del Código Fiscal de la Federación: cantidades de 1 a 50 centavos bajan a la unidad inmediata anterior (por ejemplo, 100.50 queda en 100) y de 51 a 99 centavos suben a la siguiente (100.51 queda en 101).</p></details>
+<details><summary>¿Mis datos de proveedores o archivos TXT salen de mi computadora?</summary>
+<p>No. Tanto la generación desde Excel o CSV como la validación del archivo TXT y el cotejo contra la lista 69-B ocurren por completo dentro de tu navegador, sin macros de Excel y sin subir archivos a ningún servidor.</p></details>
+<details><summary>¿Por qué el SAT rechaza un renglón de proveedor extranjero en la DIOT?</summary>
+<p>Para el tipo de tercero 05 (extranjero) el layout oficial exige número de identificación fiscal (campo 4), nombre del extranjero (campo 5) y clave de país de 3 letras (campo 6; si usas ZZZ, también el campo 7). Además, el campo 3 no lleva el RFC genérico XEXX010101000 y el tipo de operación válido para extranjero es 02, 03 o 07.</p></details>
+
+  <h2>Relacionado</h2>
+  <p>Para repasar qué se informa y cuándo vence esta declaración, lee <a href="/blog/diot-como-se-calcula-y-se-presenta/">DIOT: cómo se arma, qué se informa y cuándo se presenta</a> o consulta el <a href="/herramientas/calendario-dia-17/">calendario del día 17 y DIOT</a>.</p>
+
+  <div class="programa">
+    <h2>En el programa</h2>
+    <p>Tax Certeza genera la DIOT de 54 campos desde tus CFDI recibidos en tu computadora Windows, con vista previa por proveedor, desglose factura por factura (UUID), ajustes con historial y exportación del archivo TXT listo para el SAT y hoja de trabajo.</p>
+    <p class="cta-acciones"><a class="btn btn-primary" href="/descargar/ir/descargar" rel="nofollow">Descargar y probar</a> <a class="cta-video" href="/descargar/ir/video" rel="nofollow">Ver el video de 3 minutos</a></p>
+    <p class="cta-condiciones">Pruébalo 30 días gratis, sin registro. Tus datos se quedan en tu equipo.</p>
+  </div>
+
+  <div class="pie-herramienta">
+    <h2>Fundamento y revisión</h2>
+    <ul>
+      <li><a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf" rel="noopener">Resolución Miscelánea Fiscal para 2026, regla 4.5.1</a>: revisada el 19 de octubre de 2026.</li>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf" rel="noopener">Código Fiscal de la Federación, artículo 20</a>: revisada el 6 de julio de 2026.</li>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf" rel="noopener">Código Fiscal de la Federación, artículo 69-B</a>: revisada el 6 de julio de 2026.</li>
+    </ul>
+    <p>Es una herramienta informativa, no un servicio oficial del SAT. Revisa con tu contador tu caso concreto.</p>
+    <p>Sin registro: no pide cuenta ni datos de contacto, y esta página no guarda lo que escribes o subes. Al obtener un resultado solo se cuenta que se usó la herramienta y, si procesó varios elementos (archivos, RFC o días), cuántos. Si pulsas Descargar, WhatsApp o el video, se cuenta el clic con esta página como origen. Si opinas, se guardan tu voto y tu comentario.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="enl">
+      <a href="/descargar/ir/whatsapp" rel="nofollow">WhatsApp: +52 81 2583 4137</a><br>
+      <a href="mailto:support@taxcerteza.mx">support@taxcerteza.mx</a><br>
+      <a href="/ayuda/">Centro de ayuda</a>
+      <!--redes: fragmento unico, E:/tmp/kb_ayuda/redes/hacer_fragmento.py--><div class="redes" role="list" aria-label="Tax Certeza en redes sociales"><span role="listitem"><a href="https://www.facebook.com/profile.php?id=61595089575092" target="_blank" rel="noopener" aria-label="Tax Certeza en Facebook" title="Tax Certeza en Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></span><span role="listitem"><a href="https://x.com/TaxCerteza" target="_blank" rel="noopener" aria-label="Tax Certeza en X" title="Tax Certeza en X"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span><span role="listitem"><a href="https://www.youtube.com/@TaxCerteza" target="_blank" rel="noopener" aria-label="Tax Certeza en YouTube" title="Tax Certeza en YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></span></div><!--/redes-->
+    </div>
+    <div class="nota">
+      <b>Nota:</b> Tax Certeza funciona en Windows. Se prueba 30 días gratis y sin registro; para seguir usándolo después, se activa con una licencia por equipo.
+      El software no sustituye el criterio profesional del contador.
+    </div>
+  </div>
+</footer>
+<form name="opinion-herramientas" method="POST" data-netlify="true" netlify-honeypot="sitio" hidden aria-hidden="true"><input type="hidden" name="herramienta"><input type="hidden" name="clase"><input type="hidden" name="voto"><input type="hidden" name="motivo"><input type="hidden" name="fecha"><input type="hidden" name="sitio"></form>
+<script src="/herramientas/selector-archivos.js" defer></script>
+<script src="/herramientas/carga-batch-diot/diot.js" defer></script>
+<script src="/herramientas/opinion.js" defer></script>
+<script src="/herramientas/uso.js" defer></script>
+<script src="/herramientas/cta.js" defer></script>
+<script src="/herramientas/carga-batch-diot/pagina.js" defer></script>
+</body>
+</html>

@@ -12,7 +12,8 @@
   "diagnostico-del-mes": ["liva-1-b", "liva-5", "cff-69-b", "cff-29-a", "rmf-2026-2-7-1-32"],
   "tipo-de-cambio": ["cff-20", "cnbv-dias-inhabiles-2024", "cnbv-dias-inhabiles-2025", "cnbv-dias-inhabiles-2026"],
   "xml-a-excel": ["cff-29-a"],
-  "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"]
+  "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"],
+  "carga-batch-diot": ["rmf-2026-4-5-1", "cff-20", "cff-69-b"]
  },
  "citas": {
   "cff-12": "Código Fiscal de la Federación, artículo 12",

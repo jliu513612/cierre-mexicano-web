@@ -79,7 +79,7 @@ const SABOTAJES = [
   ['usos: el servidor guarda lo que llega aparte de herramienta y n', path.join(RAIZ, 'netlify', 'lib', 'descargas.mjs'), "  const e = { tipo: 'uso', ts, contexto, herramienta: c.herramienta, n, pais: pais || null, bot: esBot(ua, metodo), interno: !!interno };", "  const e = Object.assign({}, c, { tipo: 'uso', ts, contexto, herramienta: c.herramienta, n, pais: pais || null, bot: esBot(ua, metodo), interno: !!interno });"],
   ['usos: una herramienta sin su evento', H('factura-con-retenciones/pagina.js'), "    if (window.TCUso) window.TCUso.registrar('factura-con-retenciones');\n", '', 'nav'],
   ['usos: doble conteo (sin dedupe)', H('uso.js'), '    if (antes !== undefined && ahora - antes < VENTANA_MS) return false;\n', '', 'nav'],
-  ['usos: el servidor no conoce una herramienta publicada', path.join(RAIZ, 'netlify', 'lib', 'herramientas.mjs'), "'xml-a-excel', 'aguinaldo'];", "'xml-a-excel'];"],
+  ['usos: el servidor no conoce una herramienta publicada', path.join(RAIZ, 'netlify', 'lib', 'herramientas.mjs'), "'aguinaldo', 'carga-batch-diot'];", "'aguinaldo'];"],
   // --- Tipo de cambio
   ['tc: la publicacion que aplica es la del mismo dia (C en vez de C-1)', H('tipo-de-cambio/tc.js'), 'var pub = habilOAnterior(c - 1); exigir(pub, c - 1); return pub;', 'var pub = habilOAnterior(c); exigir(pub, c); return pub;'],
   ['tc: lo determinado es la publicacion misma (un dia habil de menos)', H('tipo-de-cambio/tc.js'), 'var pub = publicacionQueAplica(c), det = habilAnterior(pub);', 'var pub = publicacionQueAplica(c), det = pub;'],
@@ -241,6 +241,10 @@ const SABOTAJES = [
   // --- Aguinaldo
   ['aguinaldo: el tope exento deja de usar 30 UMA', H('aguinaldo/aguinaldo.js'), 'var UMAS_EXENTAS = 30;', 'var UMAS_EXENTAS = 15;'],
   ['aguinaldo: acepta salario negativo o cero', H('aguinaldo/aguinaldo.js'), 'if (!isFinite(sal) || sal <= 0 || sal > 100000000) return { ok: false, motivo: \'SALARIO\' };', ''],
+  // --- Carga batch DIOT (54 campos)
+  ['diot: .50 sube en vez de bajar (art. 20 decimo parrafo CFF)', H('carga-batch-diot/diot.js'), 'return (frac > mitad ? entero + 1n : entero).toString();', 'return (frac >= mitad ? entero + 1n : entero).toString();'],
+  ['diot: el catalogo acepta 07 para proveedor nacional 04', H('carga-batch-diot/diot.js'), "'04': ['02', '03', '06', '08', '85'],", "'04': ['02', '03', '06', '07', '08', '85'],"],
+  ['diot: genera TXT aun cuando hay errores (falla abierto)', H('carga-batch-diot/diot.js'), 'txt: valido ? txtGenerado : null,', 'txt: txtGenerado,'],
 ];
 
 function pruebas(nav) {
