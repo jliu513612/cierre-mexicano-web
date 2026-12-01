@@ -8,7 +8,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-29-a": {
    "cita": "CFF, artículo 29-A",
@@ -18,7 +20,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-69-b": {
    "cita": "CFF, artículo 69-B",
@@ -34,7 +38,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-84-iv-d": {
    "cita": "CFF, artículo 84, fracción IV, inciso d)",
@@ -48,7 +54,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-1": {
    "cita": "Ley del IVA, artículo 1o.",
@@ -59,7 +67,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-1-b": {
    "cita": "Ley del IVA, artículo 1o.-B",
@@ -69,7 +79,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-5-iii": {
    "cita": "Ley del IVA, artículo 5o., fracción III",
@@ -79,7 +91,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-32-viii": {
    "cita": "Ley del IVA, artículo 32, fracción VIII",
@@ -90,7 +104,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "rmf-2026-2.7.1.32": {
    "cita": "RMF 2026, regla 2.7.1.32",
@@ -102,7 +118,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Publicada en el DOF el 28-12-2025, ejercicio 2026",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf"
+   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "rmf-2026-2.7.1.39": {
    "cita": "RMF 2026, regla 2.7.1.39",
@@ -113,7 +131,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Publicada en el DOF el 28-12-2025, ejercicio 2026",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf"
+   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "rmf-2026-4.5.1": {
    "cita": "RMF 2026, regla 4.5.1",
@@ -124,20 +144,33 @@
    ],
    "estado": "aprobado",
    "vigencia": "Publicada en el DOF el 28-12-2025, ejercicio 2026",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf"
+   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "diot-54-campos": {
-   "cita": "Formato de carga de la DIOT",
-   "etiqueta": "Formato de carga de la DIOT (portal del SAT)",
+   "cita": "SAT, Instructivo para el armado del archivo de carga masiva de la DIOT (enero de 2025)",
+   "etiqueta": "SAT, Instructivo de carga masiva DIOT (54 campos 2025+, 23 campos 2024 y anteriores)",
    "cifras": [
-    "54"
+    "54",
+    "23",
+    "04",
+    "05",
+    "15",
+    "02",
+    "03",
+    "06",
+    "07",
+    "08",
+    "85",
+    "87",
+    "01"
    ],
-   "estado": "pendiente_fuente",
-   "vigencia": "Sin documento oficial cotejado",
-   "url": "",
-   "tolerado_en": [
-    "diot-como-se-calcula-y-se-presenta"
-   ]
+   "estado": "aprobado",
+   "vigencia": "Instructivo oficial del SAT, enero de 2025 (27 páginas, ejercicios 2025 en adelante; §4 de 23 campos para 2024 y anteriores)",
+   "url": "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176417476&ssbinary=true",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "sat-descarga-masiva-servicio": {
    "cita": "Servicio de descarga masiva del SAT",
@@ -148,7 +181,9 @@
    "url": "",
    "tolerado_en": [
     "descarga-masiva-cfdi-sat"
-   ]
+   ],
+   "estatus_norma": "pendiente_fuente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-27-iii": {
    "cita": "Ley del ISR, artículo 27, fracción III",
@@ -160,7 +195,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 01-04-2024",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "rmf-2026-2.7.1.37": {
    "cita": "RMF 2026, regla 2.7.1.37",
@@ -172,7 +209,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Publicada en el DOF el 28-12-2025. Ejercicio 2026",
-   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf"
+   "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-207": {
    "cita": "Ley del ISR, artículo 207",
@@ -182,7 +221,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 01-04-2024; artículo adicionado DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-113-e": {
    "cita": "Ley del ISR, artículo 113-E",
@@ -192,8 +233,10 @@
     "17"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente, última reforma DOF 01-04-2024 (Sección IV adicionada DOF 12-11-2021; tasas y límites sin reforma posterior)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "vigencia": "Texto vigente en 2026 (límite $3.5 millones; reforma publicada DOF 13-11-2026 eleva el límite a $5 millones a partir del 01-01-2027)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-14": {
    "cita": "Ley del ISR, artículo 14",
@@ -203,8 +246,10 @@
     "17"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 01-04-2024",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 01-04-2024",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-17-a": {
    "cita": "CFF, artículo 17-A",
@@ -214,8 +259,10 @@
     "17-A"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-21": {
    "cita": "CFF, artículo 21",
@@ -226,12 +273,14 @@
     "67"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 09-04-2026",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 09-04-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lif-2026-11": {
    "cita": "Ley de Ingresos de la Federación 2026, artículo 11",
-   "etiqueta": "Ley de Ingresos de la Federación 2026, artículo 11",
+   "etiqueta": "Ley de Ingresos de la Federación 2026, artículo 11, fracción I (tasa de recargos por prórroga 1.38 % mensual)",
    "cifras": [
     "1.38",
     "1.42",
@@ -245,8 +294,10 @@
     "50"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente a partir del 01-01-2026 , Nueva Ley DOF 07-11-2025",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2026.pdf"
+   "vigencia": "Texto vigente a partir del 01-01-2026, Nueva Ley DOF 07-11-2025",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2026.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-24": {
    "cita": "Ley del IVA, artículo 24",
@@ -255,8 +306,10 @@
     "24"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-26": {
    "cita": "Ley del IVA, artículo 26",
@@ -266,8 +319,10 @@
     "26"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-27": {
    "cita": "Ley del IVA, artículo 27",
@@ -277,8 +332,10 @@
     "27"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-5-d": {
    "cita": "Ley del IVA, artículo 5o.-D",
@@ -289,8 +346,10 @@
     "5o.-D"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente , última reforma publicada DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "vigencia": "Texto vigente, última reforma publicada DOF 12-11-2021",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-5": {
    "cita": "Ley del IVA, artículo 5o., fracciones I a IV",
@@ -301,7 +360,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 12-11-2021",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-9": {
    "cita": "Ley del ISR, artículo 9",
@@ -312,7 +373,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 01-04-2024",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-105": {
    "cita": "Ley del ISR, artículo 105",
@@ -325,7 +388,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 01-04-2024",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-12": {
    "cita": "CFF, artículo 12",
@@ -342,8 +407,10 @@
     "2.7.1.32"
    ],
    "estado": "aprobado",
-   "vigencia": "Texto vigente, última reforma DOF 09-04-2026 (quinto y último párrafos reformado y adicionado DOF 12-11-2021)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "vigencia": "Texto vigente, última reforma DOF 09-04-2026 (párrafo 1 menciona 1o. de diciembre cada 6 años; constitucionalmente art. 83 CPEUM la transmisión del Poder Ejecutivo es el 1o. de octubre)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-11": {
    "cita": "Ley del IVA, artículo 11",
@@ -353,7 +420,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (artículo reformado DOF 30-12-2002)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-17": {
    "cita": "Ley del IVA, artículo 17",
@@ -364,7 +433,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (artículo reformado DOF 30-12-2002; segundo párrafo reformado DOF 09-12-2019)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-22": {
    "cita": "Ley del IVA, artículo 22",
@@ -374,7 +445,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (artículo reformado DOF 30-12-2002)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "rliva-3": {
    "cita": "Reglamento de la Ley del IVA, artículo 3",
@@ -386,7 +459,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma DOF 25-09-2014",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LIVA_250914.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LIVA_250914.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-106-retencion": {
    "cita": "Ley del ISR, artículo 106",
@@ -399,7 +474,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 01-04-2024 (párrafo de retención reformado DOF 09-12-2019; párrafo del CFDI de la persona física reformado DOF 12-11-2021)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-116-retencion": {
    "cita": "Ley del ISR, artículo 116",
@@ -411,7 +488,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 01-04-2024 (párrafo de retención reformado DOF 09-12-2019)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "lisr-113-j": {
    "cita": "Ley del ISR, artículo 113-J",
@@ -424,7 +503,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 01-04-2024 (artículo adicionado DOF 12-11-2021)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-1-a": {
    "cita": "Ley del IVA, artículo 1o.-A",
@@ -435,7 +516,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (artículo adicionado DOF 31-12-1998; párrafo de entero reformado DOF 11-12-2013)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-28": {
    "cita": "Ley del IVA, artículo 28",
@@ -445,7 +528,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (párrafo de acreditamiento reformado DOF 07-06-2005)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "liva-4": {
    "cita": "Ley del IVA, artículo 4o.",
@@ -455,7 +540,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma de la ley DOF 12-11-2021 (artículo reformado por última vez DOF 07-06-2005; el párrafo del 15-D del CFF, fuera de esta entrada, adicionado DOF 23-04-2021)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "cff-20": {
    "cita": "Código Fiscal de la Federación, artículo 20, tercer párrafo",
@@ -465,7 +552,9 @@
    ],
    "estado": "aprobado",
    "vigencia": "Texto vigente, última reforma del Código DOF 09-04-2026 (el tercer párrafo no lleva nota de reforma en el texto compilado)",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+   "estatus_norma": "vigente",
+   "fecha_verificacion": "2026-12-01"
   },
   "reforma-2027-estado": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027 (Gaceta Parlamentaria, 8 de septiembre de 2026, anexo E) y su tramite legislativo",
@@ -484,9 +573,12 @@
     "5",
     "6"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en tramite: aprobada por la Camara de Diputados (13-10-2026) y por comisiones del Senado (21-10-2026); sin votacion del Pleno del Senado ni publicacion en el DOF al 22-10-2026",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-limite-deducciones": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículos 78-A y 78-B propuestos",
@@ -500,9 +592,12 @@
     "96.67",
     "99"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-perdidas": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículos 78-C y 78-D propuestos y artículo segundo transitorio, fracción II",
@@ -514,9 +609,12 @@
     "50",
     "14"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-exclusiones": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículo 78-E propuesto",
@@ -525,9 +623,12 @@
     "78-E",
     "182"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-pagos-provisionales": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículo segundo transitorio, fracción I",
@@ -541,9 +642,12 @@
     "0.5000",
     "2027"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-grupos": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículo primero (deroga el Capítulo VI del Título II) y artículo segundo transitorio, fracción V",
@@ -556,9 +660,12 @@
     "1",
     "2027"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
   },
   "reforma-2027-resico": {
    "cita": "Iniciativa de reforma a la Ley del ISR para 2027, artículos 113-E y 206 propuestos",
@@ -567,9 +674,135 @@
     "113-E",
     "206"
    ],
-   "estado": "aprobado",
+   "estado": "superado",
    "vigencia": "Iniciativa en trámite al 22 de octubre de 2026 (ver el estado legislativo); el texto aprobado por la Cámara de Diputados el 13 de octubre de 2026 mantiene estas reglas y cifras",
-   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf"
+   "url": "https://gaceta.diputados.gob.mx/PDF/66/2026/sep/20260908-E.pdf",
+   "estatus_norma": "superado",
+   "fecha_verificacion": "2026-12-01",
+   "sustituido_por": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026"
+  },
+  "dof-2026-11-13-lisr-decreto": {
+   "cita": "Decreto de reforma a la Ley del ISR (DOF 13-11-2026), Artículo Único Transitorio",
+   "etiqueta": "Reforma a la Ley del ISR 2027: decreto publicado en el DOF el 13-11-2026 (en vigor 01-01-2027)",
+   "cifras": [
+    "2026",
+    "2027",
+    "13",
+    "11",
+    "1",
+    "01"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Decreto publicado en el DOF el 13-11-2026; entra en vigor el 01-01-2027 (Transitorio Único)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-78a-78b": {
+   "cita": "Ley del ISR, artículos 78-A y 78-B (adicionados DOF 13-11-2026)",
+   "etiqueta": "LISR artículos 78-A y 78-B (límite de deducciones para PM con ingresos mayores a $50 millones)",
+   "cifras": [
+    "78-A",
+    "78-B",
+    "50",
+    "0.9667",
+    "0.9900",
+    "96.67",
+    "99"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Adicionados por Decreto DOF 13-11-2026; en vigor el 01-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-78c-78d": {
+   "cita": "Ley del ISR, artículos 78-C y 78-D y Artículo Segundo Transitorio, fracción II (DOF 13-11-2026)",
+   "etiqueta": "LISR artículos 78-C y 78-D (límite en pérdidas fiscales y plazo de 20 ejercicios)",
+   "cifras": [
+    "78-C",
+    "78-D",
+    "0.5000",
+    "50",
+    "14",
+    "20"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Adicionados por Decreto DOF 13-11-2026; en vigor el 01-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-78e-78f": {
+   "cita": "Ley del ISR, artículos 78-E (fracciones I a IX) y 78-F (adicionados DOF 13-11-2026)",
+   "etiqueta": "LISR artículos 78-E y 78-F (exclusiones del límite de deducciones y facultades del SAT)",
+   "cifras": [
+    "78-E",
+    "78-F",
+    "182",
+    "121",
+    "5",
+    "76"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Adicionados por Decreto DOF 13-11-2026 (incluye fracciones III depósito fiscal automotriz y IX expendio/distribución de gasolinas y diésel); en vigor el 01-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-provisionales": {
+   "cita": "Decreto de reforma a la Ley del ISR (DOF 13-11-2026), Artículo Segundo Transitorio, fracción I",
+   "etiqueta": "Transitorio de pagos provisionales 2027 (factores 1.0658 y 2.6162 sobre coeficiente de utilidad)",
+   "cifras": [
+    "14",
+    "50",
+    "1.0658",
+    "2.6162",
+    "0.9667",
+    "0.5000",
+    "2027",
+    "78-E"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Decreto DOF 13-11-2026; aplicable a pagos provisionales del ejercicio fiscal 2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-grupos": {
+   "cita": "Decreto de reforma a la Ley del ISR (DOF 13-11-2026), Artículo Primero (deroga Cap. VI Tít. II) y Artículo Segundo Transitorio, fracción V",
+   "etiqueta": "Derogación del régimen opcional para grupos de sociedades (desintegración 01-01-2027 y pago diferido al 31-12-2027)",
+   "cifras": [
+    "59",
+    "71",
+    "31",
+    "2026",
+    "1",
+    "2027"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Decreto DOF 13-11-2026; en vigor el 01-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "dof-2026-11-13-lisr-resico": {
+   "cita": "Ley del ISR, artículos 113-E y 206 (reformados DOF 13-11-2026)",
+   "etiqueta": "RESICO 2027: nuevos límites de ingresos ($5 millones personas físicas y $50 millones personas morales)",
+   "cifras": [
+    "113-E",
+    "206",
+    "5",
+    "50",
+    "3.5",
+    "35",
+    "2027"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente_proximo",
+   "vigencia": "Reformados por Decreto DOF 13-11-2026; en vigor el 01-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
   }
  }
 }

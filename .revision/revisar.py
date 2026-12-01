@@ -4,6 +4,7 @@ Uso: python revisar.py <index.html> [<index.html> ...]
 Sale con codigo 1 si algun articulo no pasa. Los umbrales son PROVISIONALES:
 falta calibrarlos contra articulos escritos por personas (ver PLAN.md, seccion d).
 """
+import datetime
 import html
 import json
 import re
@@ -14,6 +15,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 GENERALES = {"0", "2026"}
+ESTATUS_VIGENTES = {"vigente", "vigente_proximo"}
+RE_DOMINIO_PRIMARIO = re.compile(
+    r"^https://(?:www\.)?(?:sat\.gob\.mx|dof\.gob\.mx|diputados\.gob\.mx|gob\.mx|banxico\.org\.mx|inegi\.org\.mx)/.+"
+)
+RE_RUTA_LOCAL = re.compile(r"(?:[A-Za-z]:/(?:tmp|Users)/|<!--\s*redes:\s*fragmento unico,\s*[A-Za-z]:/)")
 
 MULETILLAS = [
     "en el mundo actual", "es importante destacar", "cabe destacar", "cabe mencionar", "sin lugar a dudas",
@@ -54,6 +60,9 @@ def puertas_de_base(slug, art, fallos, m):
     meta = json.loads(meta_p.read_text(encoding="utf-8"))
     hechos = json.loads((dir_base / "hechos.json").read_text(encoding="utf-8"))["hechos"]
     fun = json.loads((dir_base / "funciones.json").read_text(encoding="utf-8"))
+    reglas_p = dir_base / "reglas.json"
+    max_dias = json.loads(reglas_p.read_text(encoding="utf-8")).get("vigencia_verificacion_dias", 180) if reglas_p.exists() else 180
+    hoy = datetime.date.today()
     permitidas = set(GENERALES)
     for h in meta.get("hechos", []):
         x = hechos.get(h)
@@ -62,6 +71,19 @@ def puertas_de_base(slug, art, fallos, m):
             continue
         if x["estado"] != "aprobado" and slug not in x.get("tolerado_en", []):
             fallos.append(f"hecho no aprobado: {h} ({x['estado']})")
+        est_norma = x.get("estatus_norma")
+        if est_norma not in ESTATUS_VIGENTES:
+            fallos.append(f"hecho con norma no vigente o sin estatus ({est_norma}): {h}")
+        url_fuente = (x.get("url") or "").strip()
+        if not RE_DOMINIO_PRIMARIO.match(url_fuente):
+            fallos.append(f"hecho sin fuente legal primaria oficial: {h} ({url_fuente or 'vacia'})")
+        f_ver = (x.get("fecha_verificacion") or "").strip()
+        try:
+            d_ver = datetime.date.fromisoformat(f_ver)
+            if (hoy - d_ver).days > max_dias:
+                fallos.append(f"hecho con verificacion vencida ({f_ver}, limite {max_dias} dias): {h}")
+        except ValueError:
+            fallos.append(f"hecho sin fecha_verificacion valida: {h}")
         permitidas |= {c.rstrip(".") for c in x["cifras"]}
     if not meta.get("hechos"):
         fallos.append("el articulo no declara ningun hecho de la base")
@@ -167,8 +189,10 @@ def revisar(ruta, solo_estilo=False):
         fallos.append(f"citas sin fundamento listado: {faltan}")
     m["citas"] = len(citas)
     for u in set(re.findall(r'href="(https?://[^"]+)"', art.split('class="cta"')[0])):
-        if not re.match(r"https://((www\.)?(sat\.gob\.mx|dof\.gob\.mx|diputados\.gob\.mx)|gaceta\.diputados\.gob\.mx)/.+", u):
+        if not RE_DOMINIO_PRIMARIO.match(u):
             fallos.append(f"enlace externo no oficial o a una portada sin documento: {u}")
+    if RE_RUTA_LOCAL.search(s):
+        fallos.append("ruta local de desarrollo filtrada en el HTML")
     if not solo_estilo:
         puertas_de_base(Path(ruta).resolve().parent.name, art, fallos, m)
     return m, fallos
