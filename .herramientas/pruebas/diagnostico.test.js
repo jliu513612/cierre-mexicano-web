@@ -110,7 +110,9 @@ test('diagnostico: los datos de ejemplo son inventados y no senalan a nadie del 
   const rfcs = new Set(EJ.archivos.flatMap(a => { const m = IVA.leer(a.texto).m; return [m.emisor_rfc, m.receptor_rfc]; }));
   for (const r of rfcs) assert.equal(L.consultar(REAL, r).aparece, false, `${r} no esta en el listado real`);
   const d = DG.diagnosticar(EJ.archivos, EJ.rfc, EJ.periodo, REAL);
-  assert.ok(d.iva && d.rep.emitidas.length + d.rep.recibidas.length > 0, 'el ejemplo ensena una cifra y PPD sin complemento');
+  assert.ok(d.iva && d.rep.emitidas.length === 1 && d.rep.recibidas.length === 0, 'el ejemplo omite PPD pagada completa y muestra la parcial');
+  assert.equal(d.rep.emitidas[0].parcial, true);
+  assert.equal(d.rep.emitidas[0].saldo_insoluto, '3739.00');
   assert.equal(DG.deducir(EJ.archivos).rfc, EJ.rfc);
   assert.equal(DG.deducir(EJ.archivos).periodo, EJ.periodo);
 });

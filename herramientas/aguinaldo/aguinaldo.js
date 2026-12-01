@@ -1,5 +1,5 @@
 /* Calculadora de aguinaldo en Mexico: monto bruto (completo o proporcional, LFT art. 87), parte exenta hasta 30 UMA
-   (LISR art. 93, fr. XIV y Ley para Determinar el Valor de la UMA) y excedente gravado (fr. XV).
+   (LISR art. 93, fr. XIV y Decreto constitucional de desindexacion del salario minimo, DOF 27-01-2016) y excedente gravado (fr. XV).
    Logica pura sin DOM para que corra igual en el navegador y en pruebas de Node. */
 (function (raiz, fabrica) {
   if (typeof module === 'object' && module.exports) module.exports = fabrica();
