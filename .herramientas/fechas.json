@@ -1,7 +1,11 @@
 {
  "/herramientas/": {
-  "fecha": "2026-11-27",
-  "huella": "384ddd2bb0ddb3e64a6424d72b47359029d0bb2eb293b8a0e26aefddd605b2cb"
+  "fecha": "2026-11-30",
+  "huella": "0aa452149a46b2f0cf072222b1b60f8f35f632f7dab87e90925d9f7eef4a60de"
+ },
+ "/herramientas/aguinaldo/": {
+  "fecha": "2026-11-30",
+  "huella": "496c694faf2df85cf7b36d60cab796b4d514b16e6f1816f57e6130a6d09a1c06"
  },
  "/herramientas/calendario-dia-17/": {
   "fecha": "2026-11-27",

@@ -1,0 +1,113 @@
+@@TITULO
+Calcular aguinaldo {{UMA_ANIO}}: proporcional y exento de ISR | Tax Certeza
+@@TITULO_CORTO
+Calculadora de aguinaldo
+@@NOMBRE_LISTA
+calculadora de aguinaldo
+@@MIGA
+Calcular aguinaldo
+@@DESCRIPCION
+Para calcular aguinaldo {{UMA_ANIO}} en México: estima el monto completo o proporcional (LFT art. 87) y cuánto queda exento hasta 30 UMA (LISR art. 93).
+@@SCRIPTS
+<script src="/herramientas/valor-uma/uma-datos.js" defer></script>
+<script src="/herramientas/aguinaldo/aguinaldo.js" defer></script>
+<script src="/herramientas/opinion.js" defer></script>
+<script src="/herramientas/uso.js" defer></script>
+<script src="/herramientas/cta.js" defer></script>
+<script src="/herramientas/aguinaldo/pagina.js" defer></script>
+@@FAQ
+P: ¿Cuál es la fecha límite para pagar el aguinaldo en México?
+R: El artículo 87 de la Ley Federal del Trabajo establece que el aguinaldo anual se paga antes del día 20 de diciembre y equivale, por lo menos, a 15 días de salario.
+P: ¿Cuánto aguinaldo está exento de ISR en {{UMA_ANIO}}?
+R: Conforme al artículo 93, fracción XIV de la Ley del ISR y a la Ley para Determinar el Valor de la UMA, las gratificaciones otorgadas de forma general quedan exentas hasta 30 veces la UMA diaria vigente. Con la UMA {{UMA_ANIO}} (${{UMA_DIARIO}} diarios), el tope exento equivale a $3,519.30; el excedente paga ISR según la fracción XV.
+P: ¿Cómo se calcula el aguinaldo proporcional si no trabajé todo el año?
+R: Se multiplica el salario diario por los días de aguinaldo (mínimo 15 días) y el resultado se divide entre 365 para multiplicarlo por los días efectivamente trabajados en el año, sin importar si sigues laborando en la fecha de pago.
+P: ¿Esta calculadora calcula la retención exacta de ISR del aguinaldo?
+R: No. Muestra el aguinaldo bruto, la parte exenta hasta 30 UMA y el excedente gravado. La retención final de ISR depende del salario ordinario del mes y de si en nómina se aplica la tarifa mensual del artículo 96 de la LISR o el procedimiento opcional del artículo 174 del Reglamento.
+@@CUERPO
+[[MIGAS]]
+<header class="cab">
+  <h1>Calcular aguinaldo {{UMA_ANIO}} (completo o proporcional)</h1>
+  <p class="lead">Para calcular aguinaldo con salario mensual o diario, ingresa los datos y obtén al instante el monto bruto, la parte exenta hasta 30 veces la UMA (${{UMA_DIARIO}} diarios en {{UMA_ANIO}}) y el excedente gravado para ISR, sin enviar nada fuera de tu navegador.</p>
+</header>
+
+<section class="tool" aria-labelledby="t-aguinaldo">
+  <h2 id="t-aguinaldo">Calcular aguinaldo y parte exenta</h2>
+  <form id="f-aguinaldo" novalidate>
+    <fieldset class="campo">
+      <legend>Tipo de salario</legend>
+      <div class="radios">
+        <label><input type="radio" name="tipoSalario" value="mensual" checked> Salario mensual (÷ 30)</label>
+        <label><input type="radio" name="tipoSalario" value="diario"> Salario diario</label>
+      </div>
+    </fieldset>
+    <div class="fila">
+      <div class="campo">
+        <label for="ag-salario" id="l-ag-salario">Salario mensual bruto (pesos)</label>
+        <input id="ag-salario" name="salario" type="text" inputmode="decimal" autocomplete="off" placeholder="15,000.00" required>
+      </div>
+      <div class="campo">
+        <label for="ag-dias">Días de aguinaldo</label>
+        <input id="ag-dias" name="diasAguinaldo" type="text" inputmode="decimal" autocomplete="off" value="15" required>
+        <p class="ayuda">Mínimo legal: 15 días (LFT art. 87).</p>
+      </div>
+      <div class="campo">
+        <label for="ag-trabajados">Días trabajados en el año</label>
+        <input id="ag-trabajados" name="diasTrabajados" type="text" inputmode="numeric" autocomplete="off" value="365" required>
+        <p class="ayuda">Usa 365 para año completo o los días laborados para proporcional.</p>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="btn btn-primary" type="submit">Calcular aguinaldo</button>
+    </div>
+  </form>
+  <div class="res" id="res-aguinaldo" role="status" aria-live="polite"></div>
+  <noscript><p class="aviso">Esta herramienta necesita JavaScript para calcular el aguinaldo en tu navegador.</p></noscript>
+  <p class="privado"><b>Los datos que escribes no salen de tu equipo.</b> El cálculo se realiza por completo en tu navegador; esta página no guarda salarios ni envía cantidades a ningún servidor. Si opinas sobre el resultado, se envía solo tu voto, el tipo de resultado y el comentario que escribas.</p>
+  <p class="ayuda">Más herramientas para el cierre del mes: <a href="/herramientas/xml-a-excel/">convertir XML a Excel</a>, <a href="/herramientas/diagnostico-del-mes/">diagnóstico del mes</a>, <a href="/herramientas/tipo-de-cambio/">tipo de cambio DOF</a> y <a href="/herramientas/valor-uma/">valor de la UMA</a>.</p>
+</section>
+
+<section class="txt">
+  <h2>Qué hace y qué no</h2>
+  <div class="dos">
+    <div>
+      <h3>Sí hace</h3>
+      <ul>
+        <li>Calcula el aguinaldo bruto completo o proporcional con salario mensual (dividido entre 30) o diario.</li>
+        <li>Separa la parte exenta de ISR hasta 30 veces la UMA diaria vigente en {{UMA_ANIO}} (${{UMA_DIARIO}} diarios) y el excedente gravado.</li>
+        <li>Permite copiar el resumen listo para WhatsApp o correo con la referencia legal.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>No hace</h3>
+      <ul>
+        <li>No calcula la retención exacta de ISR (depende del ingreso ordinario del mes y de si aplica LISR art. 96 o RLISR art. 174).</li>
+        <li>No descuenta faltas injustificadas, incapacidades no cubiertas ni pensiones alimenticias.</li>
+        <li>No calcula salarios variables por comisión ni prestaciones de trabajadores al servicio del Estado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Cómo se calcula</h2>
+  <ol>
+    <li>Obtén el salario diario. Si partes del salario mensual fijo, divide entre 30 días.</li>
+    <li>Multiplica el salario diario por los días de aguinaldo (por ley al menos 15 días). Si trabajaste menos del año completo, multiplica por los días trabajados y divide entre 365.</li>
+    <li>Compara el aguinaldo bruto contra el tope exento de 30 veces la UMA diaria vigente (${{UMA_DIARIO}} en {{UMA_ANIO}}). Lo que rebasa ese tope es el excedente gravado para ISR.</li>
+  </ol>
+
+  <h2>Límites</h2>
+  <p>La página usa la UMA vigente de {{UMA_ANIO}} publicada por el INEGI en el DOF y toma un año base de 365 días. Para casos con salario variable, ausencias, incapacidades o elección del método de retención de ISR, revisa el cálculo con tu contador.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  [[FAQ]]
+
+  <h2>Relacionado</h2>
+  <p>Para consultar la tabla histórica de la UMA y convertir múltiplos a pesos, abre <a href="/herramientas/valor-uma/">valor de la UMA {{UMA_ANIO}}</a>. Para revisar tus CFDI del cierre del mes, usa <a href="/herramientas/xml-a-excel/">convertir XML a Excel</a> o <a href="/herramientas/diagnostico-del-mes/">diagnóstico del mes</a>.</p>
+
+  <div class="programa">
+    <h2>En el programa</h2>
+    <p>Tax Certeza incluye la UMA, el salario mínimo, las tarifas y el subsidio con su fuente en el DOF y su vigencia, además del cierre fiscal mensual de IVA, ISR provisional y DIOT en tu computadora Windows.</p>
+    <p class="cta-acciones"><a class="btn btn-primary" href="/descargar/ir/descargar" rel="nofollow">Descargar y probar</a> <a class="cta-video" href="/descargar/ir/video" rel="nofollow">Ver el video de 3 minutos</a></p>
+    <p class="cta-condiciones">Pruébalo 30 días gratis, sin registro. Tus datos se quedan en tu equipo.</p>
+  </div>
+</section>

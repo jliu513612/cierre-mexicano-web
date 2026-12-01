@@ -32,6 +32,7 @@
 - [Tipo de cambio DOF del dólar para efectos fiscales (FIX de Banxico)](https://taxcerteza.mx/herramientas/tipo-de-cambio/): Tipo de cambio DOF: consulta el FIX del dólar de Banxico para una factura, pago o declaración según el artículo 20 del CFF y días inhábiles.
 - [Revisar facturas del mes con tus XML: IVA, lista 69-B y complementos de pago](https://taxcerteza.mx/herramientas/diagnostico-del-mes/): Revisar facturas del mes en tu navegador: arrastra tus XML y obtén el IVA estimado, emisores en lista 69-B y PPD sin REP, sin subir archivos.
 - [Convertir XML a Excel (CFDI del SAT): varios archivos en tu navegador](https://taxcerteza.mx/herramientas/xml-a-excel/): Para convertir XML a Excel sin subir tus facturas, arrastra hasta 500 CFDI del SAT en tu navegador y descarga un CSV listo con UUID, RFC e IVA.
+- [Calcular aguinaldo 2026: proporcional y exento de ISR](https://taxcerteza.mx/herramientas/aguinaldo/): Para calcular aguinaldo 2026 en México: estima el monto completo o proporcional (LFT art. 87) y cuánto queda exento hasta 30 UMA (LISR art. 93).
 
 ## Sitio
 
