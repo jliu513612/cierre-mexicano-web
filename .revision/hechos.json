@@ -153,6 +153,7 @@
    "etiqueta": "SAT, Instructivo de carga masiva DIOT (54 campos 2025+, 23 campos 2024 y anteriores)",
    "cifras": [
     "54",
+    "53",
     "23",
     "04",
     "05",
@@ -164,10 +165,24 @@
     "08",
     "85",
     "87",
-    "01"
+    "01",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "17",
+    "18",
+    "27",
+    "28",
+    "2024",
+    "2025"
    ],
    "estado": "aprobado",
-   "vigencia": "Instructivo oficial del SAT, enero de 2025 (27 páginas, ejercicios 2025 en adelante; §4 de 23 campos para 2024 y anteriores)",
+   "vigencia": "Instructivo oficial del SAT, enero de 2025 (27 páginas, ejercicios 2025 en adelante §§2-3 y §5; §4 de 23 campos para 2024 y anteriores)",
    "url": "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176417476&ssbinary=true",
    "estatus_norma": "vigente",
    "fecha_verificacion": "2026-12-01"
@@ -802,6 +817,22 @@
    "estatus_norma": "vigente_proximo",
    "vigencia": "Reformados por Decreto DOF 13-11-2026; en vigor el 01-01-2027",
    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5803758&fecha=13/11/2026",
+   "fecha_verificacion": "2026-12-01"
+  },
+  "cff-20-redondeo": {
+   "cita": "Código Fiscal de la Federación, artículo 20, décimo párrafo",
+   "etiqueta": "CFF, artículo 20, décimo párrafo (redondeo de contribuciones: 1 a 50 centavos baja, 51 a 99 sube)",
+   "cifras": [
+    "20",
+    "1",
+    "50",
+    "51",
+    "99"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma del Código DOF 09-04-2026 (págs. 30-31); citado como criterio técnico en la DIOT",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
    "fecha_verificacion": "2026-12-01"
   }
  }

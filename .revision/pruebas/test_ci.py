@@ -184,9 +184,9 @@ try:
     _, f_ven = rev_mod.revisar(str(html_p))
     exige(any("verificacion vencida" in x for x in f_ven), f"bloquea verificacion vencida ({f_ven})")
 
-    # 4) Ruta local filtrada en HTML se bloquea
+    # 4) Ruta local filtrada en HTML se bloquea (inyecta ruta de prueba explicita para no depender de que resico conserve una ruta sucia)
     (meta_dir / "meta.json").write_text(json.dumps(meta_ok), encoding="utf-8")
-    html_p.write_text(real, encoding="utf-8")
+    html_p.write_text(real.replace("</footer>", "<!--redes: fragmento unico, E:/tmp/prueba.py--></footer>"), encoding="utf-8")
     _, f_loc = rev_mod.revisar(str(html_p))
     exige(any("ruta local de desarrollo" in x for x in f_loc), f"bloquea ruta local en HTML ({f_loc})")
 
