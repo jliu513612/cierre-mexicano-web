@@ -78,6 +78,37 @@
     // lo que cae despues de hoy (centro de Mexico) todavia no ocurre: se dice en futuro, nunca como ya publicado
     var hoyMx = new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10), futura = fecha > hoyMx;
     var pubFutura = ob.publicado_dof > hoyMx;
+    var textoCopiar = 'Tipo de cambio DOF para el ' + larga(fecha) + ': $' + ob.valor + ' pesos por dólar (FIX Banxico determinado el ' +
+      larga(ob.determinado) + (pubFutura ? ', publicación DOF ' : ', publicado en el DOF el ') + larga(ob.publicado_dof) +
+      ', art. 20 CFF). https://taxcerteza.mx/herramientas/tipo-de-cambio/';
+    var filaCopiar = el('div', 'acciones');
+    var btnCopiar = el('button', 'btn btn-ghost', 'Copiar resumen');
+    btnCopiar.type = 'button';
+    var estadoCopiar = el('span', 'ayuda', '');
+    estadoCopiar.setAttribute('aria-live', 'polite');
+    btnCopiar.addEventListener('click', function () {
+      var listo = function () { estadoCopiar.textContent = 'Copiado para pegar en WhatsApp o correo.'; };
+      var fallo = function () { estadoCopiar.textContent = 'No se pudo copiar desde el navegador.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textoCopiar).then(listo, fallo);
+        return;
+      }
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = textoCopiar;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) listo(); else fallo();
+      } catch (_err) { fallo(); }
+    });
+    filaCopiar.appendChild(btnCopiar);
+    filaCopiar.appendChild(estadoCopiar);
+    res.appendChild(filaCopiar);
     res.appendChild(el('p', '', 'Es el FIX que Banco de México determinó el ' + larga(ob.determinado) + (pubFutura ?
       '. Se publica en el DOF el ' + larga(ob.publicado_dof) + ', día hábil bancario siguiente.' : ' y publicó en el DOF el ' + larga(ob.publicado_dof) + '.')));
     var anterior = new Date(Date.parse(fecha + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
