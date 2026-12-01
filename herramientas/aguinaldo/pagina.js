@@ -121,6 +121,10 @@
     } else {
       res.appendChild(el('p', 'aviso', 'El monto bruto no supera el tope exento de 30 veces la UMA diaria (' + A.pesos(r.topeExento) + ' en ' + anio + '), siempre que la gratificación se otorgue en forma general. Confirma con tu contador si existen otras gratificaciones en el año.'));
     }
+    var hoyMx = new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
+    if (ult.hasta && hoyMx > ult.hasta) {
+      res.appendChild(el('p', 'aviso', 'La UMA cargada (' + anio + ') rigió hasta el ' + ult.hasta + '. Confirma la UMA publicada en el DOF para el ejercicio en curso antes de timbrar la nómina.'));
+    }
 
     if (window.TCUso) window.TCUso.registrar('aguinaldo');
     if (window.TCOpinion) window.TCOpinion.mostrar(res, 'aguinaldo', r.clase);

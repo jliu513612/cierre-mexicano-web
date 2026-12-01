@@ -237,3 +237,37 @@ test('iva: el decimal da lo mismo que el modulo decimal de Python (28 digitos, a
     assert.equal(Dm.comparar(r, e), 0, `${op}(${a}, ${b}) = ${Dm.texto(r)}, Python ${e}`);
   }
 });
+
+test('iva: lee UUID cuando TimbreFiscalDigital viene en un segundo Complemento', () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Version="4.0"
+  Fecha="2026-10-15T12:00:00" SubTotal="1000.00" Moneda="MXN" Total="1160.00"
+  TipoDeComprobante="I" MetodoPago="PUE" FormaPago="03">
+  <cfdi:Emisor Rfc="AAA010101AAA" Nombre="EMISOR" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="BBB020202BBB" Nombre="RECEPTOR" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto Cantidad="1" ValorUnitario="1000.00" Importe="1000.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="1000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="160.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="160.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="1000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="160.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <implocal:ImpuestosLocales xmlns:implocal="http://www.sat.gob.mx/implocal" version="1.0"/>
+  </cfdi:Complemento>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+      UUID="22222222-3333-4444-5555-666666666666" FechaTimbrado="2026-10-15T12:01:00"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>`;
+  const r = IVA.leer(xml);
+  assert.equal(r.ok, true);
+  assert.equal(r.m.uuid, '22222222-3333-4444-5555-666666666666');
+});

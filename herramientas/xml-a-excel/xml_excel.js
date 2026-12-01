@@ -70,7 +70,8 @@
     }
     var at = el.attrs;
     var em = hijo(el, 'Emisor'), rec = hijo(el, 'Receptor');
-    var comp = hijo(el, 'Complemento'), tfd = comp ? hijo(comp, 'TimbreFiscalDigital') : null;
+    var comps = hijos(el, 'Complemento'), tfd = null;
+    for (var ci = 0; ci < comps.length && !tfd; ci++) tfd = hijo(comps[ci], 'TimbreFiscalDigital');
     var imp = impuestosNivelComprobante(el);
     base.estado = 'OK';
     base.version = at.Version || '';
@@ -102,6 +103,7 @@
 
   function celda(v) {
     var s = String(v === null || v === undefined ? '' : v);
+    if (/^[\t\r]*[=+\-@]/.test(s) && !/^-\d+(?:\.\d+)?$/.test(s)) s = "'" + s;
     if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
     return s;
   }

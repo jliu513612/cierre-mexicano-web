@@ -10,61 +10,96 @@
   var DIAS_MES = 30;
   var UMAS_EXENTAS = 30;
   var DIAS_MINIMO_LEY = 15;
+  var ESCALA = 6;
 
-  function numero(v) {
-    if (typeof v === 'number') return isFinite(v) ? v : NaN;
-    var s = String(v === null || v === undefined ? '' : v).trim().replace(/[$,\s]/g, '');
-    if (!s || !/^\d+(?:\.\d+)?$/.test(s)) return NaN;
-    return Number(s);
+  function textoNumero(v) {
+    if (typeof v === 'number') {
+      if (!isFinite(v) || v < 0) return null;
+      return v.toFixed(ESCALA).replace(/\.?0+$/, '') || '0';
+    }
+    var s = String(v === null || v === undefined ? '' : v).trim().replace(/^\$\s*/, '');
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+    if (!s || !/^\d+(?:\.\d{1,6})?$/.test(s)) return null;
+    return s;
   }
 
-  function redondear2(n) {
-    return Math.round((n + Number.EPSILON) * 100) / 100;
+  function aEntero(texto, escala) {
+    var p = texto.split('.');
+    var dec = (p[1] || '').slice(0, escala);
+    while (dec.length < escala) dec += '0';
+    return BigInt(p[0] + dec);
+  }
+
+  /* Division entera redondeando la mitad hacia arriba (valores no negativos). */
+  function divRedondear(num, den) {
+    return (num * 2n + den) / (den * 2n);
+  }
+
+  function aNumero(centavos) {
+    return Number(centavos) / 100;
   }
 
   function pesos(n) {
-    var f = redondear2(n).toFixed(2).split('.');
-    return '$' + f[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + f[1];
+    var t = textoNumero(n);
+    var cent = t === null ? 0n : divRedondear(aEntero(t, ESCALA), 10000n);
+    var s = cent.toString();
+    while (s.length < 3) s = '0' + s;
+    var entero = s.slice(0, s.length - 2);
+    var dec = s.slice(s.length - 2);
+    return '$' + entero.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + dec;
   }
 
   function calcular(entrada, umaDiaria) {
     entrada = entrada || {};
-    var uma = numero(umaDiaria);
+    var umaTxt = textoNumero(umaDiaria);
+    var uma = umaTxt === null ? NaN : Number(umaTxt);
     if (!isFinite(uma) || uma <= 0) return { ok: false, motivo: 'SIN_UMA' };
 
     var tipo = entrada.tipoSalario === 'diario' ? 'diario' : 'mensual';
-    var sal = numero(entrada.salario);
+    var salTxt = textoNumero(entrada.salario);
+    var sal = salTxt === null ? NaN : Number(salTxt);
     if (!isFinite(sal) || sal <= 0 || sal > 100000000) return { ok: false, motivo: 'SALARIO' };
 
-    var diasAguinaldo = numero(entrada.diasAguinaldo === undefined || entrada.diasAguinaldo === '' ? DIAS_MINIMO_LEY : entrada.diasAguinaldo);
+    var diasAgRaw = entrada.diasAguinaldo === undefined || entrada.diasAguinaldo === '' ? DIAS_MINIMO_LEY : entrada.diasAguinaldo;
+    var diasAgTxt = textoNumero(diasAgRaw);
+    var diasAguinaldo = diasAgTxt === null ? NaN : Number(diasAgTxt);
     if (!isFinite(diasAguinaldo) || diasAguinaldo < 1 || diasAguinaldo > 365) return { ok: false, motivo: 'DIAS_AGUINALDO' };
 
     var diasAnio = entrada.diasAnio === 366 ? 366 : 365;
-    var diasTrabajados = numero(entrada.diasTrabajados === undefined || entrada.diasTrabajados === '' ? diasAnio : entrada.diasTrabajados);
+    var diasTrabRaw = entrada.diasTrabajados === undefined || entrada.diasTrabajados === '' ? diasAnio : entrada.diasTrabajados;
+    var diasTrabTxt = textoNumero(diasTrabRaw);
+    var diasTrabajados = diasTrabTxt !== null && /^\d+$/.test(diasTrabTxt) ? Number(diasTrabTxt) : NaN;
     if (!isFinite(diasTrabajados) || diasTrabajados < 1 || diasTrabajados > diasAnio) return { ok: false, motivo: 'DIAS_TRABAJADOS' };
 
-    var salarioDiario = tipo === 'mensual' ? sal / DIAS_MES : sal;
-    var proporcion = diasTrabajados / diasAnio;
-    var bruto = redondear2(salarioDiario * diasAguinaldo * proporcion);
-    var topeExento = redondear2(UMAS_EXENTAS * uma);
-    var exento = redondear2(Math.min(bruto, topeExento));
-    var gravado = redondear2(Math.max(0, bruto - topeExento));
-    var clase = gravado > 0 ? 'AGUINALDO_GRAVADO' : 'AGUINALDO_EXENTO';
+    var sal6 = aEntero(salTxt, ESCALA);
+    var diasAg6 = aEntero(diasAgTxt, ESCALA);
+    var diasTrabBig = BigInt(diasTrabTxt);
+    var uma6 = aEntero(umaTxt, ESCALA);
+    var factorMes = tipo === 'mensual' ? BigInt(DIAS_MES) : 1n;
+
+    var salCaptCent = divRedondear(sal6, 10000n);
+    var salDiarioCent = divRedondear(sal6, factorMes * 10000n);
+    var brutoCent = divRedondear(sal6 * diasAg6 * diasTrabBig, factorMes * BigInt(diasAnio) * 10000000000n);
+    var topeExentoCent = divRedondear(BigInt(UMAS_EXENTAS) * uma6, 10000n);
+    var exentoCent = brutoCent < topeExentoCent ? brutoCent : topeExentoCent;
+    var gravadoCent = brutoCent > topeExentoCent ? brutoCent - topeExentoCent : 0n;
+    var umaCent = divRedondear(uma6, 10000n);
+    var clase = gravadoCent > 0n ? 'AGUINALDO_GRAVADO' : 'AGUINALDO_EXENTO';
 
     return {
       ok: true,
       tipoSalario: tipo,
-      salarioCapturado: redondear2(sal),
-      salarioDiario: redondear2(salarioDiario),
+      salarioCapturado: aNumero(salCaptCent),
+      salarioDiario: aNumero(salDiarioCent),
       diasAguinaldo: diasAguinaldo,
       diasTrabajados: diasTrabajados,
       diasAnio: diasAnio,
       proporcional: diasTrabajados < diasAnio,
-      umaDiaria: redondear2(uma),
-      topeExento: topeExento,
-      bruto: bruto,
-      exento: exento,
-      gravado: gravado,
+      umaDiaria: aNumero(umaCent),
+      topeExento: aNumero(topeExentoCent),
+      bruto: aNumero(brutoCent),
+      exento: aNumero(exentoCent),
+      gravado: aNumero(gravadoCent),
       clase: clase,
     };
   }

@@ -73,7 +73,7 @@ R: Por el redondeo a centavos. La página usa la misma tasa y el mismo redondeo 
       <div class="campo">
         <label for="iva">IVA trasladado</label>
         <input type="text" id="iva" name="iva" inputmode="decimal" autocomplete="off" maxlength="20" aria-describedby="iva-ayuda">
-        <p class="ayuda" id="iva-ayuda">IVA calculado al 16 %; si tu factura trae otro IVA, corrígelo.</p>
+        <p class="ayuda" id="iva-ayuda">IVA calculado al 16 %; si tu factura trae otro IVA, corrígelo (la base se obtiene dividiendo entre 16 %; no aplica a tasa 8 % fronteriza).</p>
       </div>
     </div>
     <div class="acciones">
@@ -103,6 +103,7 @@ R: Por el redondeo a centavos. La página usa la misma tasa y el mismo redondeo 
         <li>No decide si tu operación es honorario, arrendamiento o flete: eso lo eliges tú.</li>
         <li>No cubre otras retenciones (comisiones, plataformas digitales, residentes en el extranjero, IEPS, impuestos locales).</li>
         <li>No calcula retenciones si la factura no trae IVA.</li>
+        <li>No calcula retenciones sobre facturas con IVA del 8 % en región fronteriza (la base se calcula dividiendo el IVA trasladado entre 16 %).</li>
         <li>No calcula el pago provisional del emisor.</li>
       </ul>
     </div>

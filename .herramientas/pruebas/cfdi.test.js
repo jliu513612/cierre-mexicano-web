@@ -87,3 +87,24 @@ test('cfdi: el lector de XML rechaza documentos mal formados', () => {
     assert.throws(() => CFDI.leerXml(x), undefined, x);
   assert.equal(CFDI.leerXml('<a:b xmlns:a="u"><c d="&lt;&#65;&#x42;&amp;"/></a:b>').hijos[0].attrs.d, '<AB&');
 });
+
+test('cfdi: encuentra TimbreFiscalDigital cuando viene en un segundo Complemento', () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Version="4.0"
+  Fecha="2026-10-15T12:00:00" SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="P"
+  Sello="ABCDEFGH12345678" NoCertificado="00001000000500000001">
+  <cfdi:Emisor Rfc="AAA010101AAA" Nombre="EMISOR" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="BBB020202BBB" Nombre="RECEPTOR" UsoCFDI="CP01"/>
+  <cfdi:Complemento>
+    <pago20:Pagos xmlns:pago20="http://www.sat.gob.mx/Pagos20" Version="2.0"/>
+  </cfdi:Complemento>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+      UUID="22222222-3333-4444-5555-666666666666" FechaTimbrado="2026-10-15T12:01:00" SelloSAT="SELLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>`;
+  const r = CFDI.analizar(xml);
+  assert.equal(r.estado, 'COMPLETO');
+  assert.equal(r.uuid, '22222222-3333-4444-5555-666666666666');
+  assert.ok(r.enlace && r.enlace.includes('id=22222222-3333-4444-5555-666666666666'));
+});

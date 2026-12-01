@@ -153,20 +153,25 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var fs = archivosElegidos();
-    var grandes = fs.filter(function (f) { return f.size > MAX_BYTES; });
     var previo = IVA.validar(form.elements.rfc.value, mes.value);
     if (previo) { pintar(previo); return; }
     if (!fs.length) { pintar({ ok: false, motivo: 'SIN_ARCHIVOS' }); return; }
     if (fs.length > IVA.MAX_ARCHIVOS) { pintar({ ok: false, motivo: 'DEMASIADOS', maximo: IVA.MAX_ARCHIVOS }); return; }
     res.className = 'res'; res.textContent = 'Leyendo ' + fs.length + (fs.length === 1 ? ' archivo…' : ' archivos…');
     Promise.all([cargarListado(), Promise.all(fs.map(function (f) {
-      return f.size > MAX_BYTES ? Promise.resolve(null) : leerArchivo(f).then(function (t) { return { nombre: f.name, texto: t }; });
+      if (f.size > MAX_BYTES) return Promise.resolve({ nombre: f.name, texto: '', grande: true });
+      return leerArchivo(f).then(
+        function (t) { return { nombre: f.name, texto: t }; },
+        function () { return { nombre: f.name, texto: '', errorLectura: true }; }
+      );
     }))]).then(function (x) {
-      var arch = x[1].map(function (a, i) { return a || { nombre: fs[i].name, texto: '' }; });
+      var arch = x[1];
       var r = IVA.estimar(arch, form.elements.rfc.value, mes.value, x[0]);
-      if (r.ok && grandes.length) {
-        r.cerrado = true; delete r.resultado;
-        grandes.forEach(function (g) { r.ilegibles.push({ nombre: g.name, motivo: 'GRANDE', detalle: '' }); });
+      if (r.ok && r.ilegibles) {
+        r.ilegibles.forEach(function (it) {
+          if (arch.some(function (a) { return a.grande && a.nombre === it.nombre; })) it.motivo = 'GRANDE';
+          else if (arch.some(function (a) { return a.errorLectura && a.nombre === it.nombre; })) it.motivo = 'LECTURA';
+        });
       }
       var clase = pintar(r);
       if (window.TCUso) window.TCUso.registrar('iva-del-mes', arch.length);
@@ -179,6 +184,7 @@
     });
   });
   MOTIVO_ILEGIBLE.GRANDE = 'pesa más de 2 MB';
+  MOTIVO_ILEGIBLE.LECTURA = 'no se pudo leer el archivo en el navegador';
 
   if (fman && rman) fman.addEventListener('submit', function (e) {
     e.preventDefault();

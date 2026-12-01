@@ -95,8 +95,12 @@
     var em = hijo(r, NS4, 'Emisor'), re = hijo(r, NS4, 'Receptor');
     if (em) { m.emisor_rfc = attr(em, 'Rfc'); m.emisor_nombre = attr(em, 'Nombre'); }
     if (re) { m.receptor_rfc = attr(re, 'Rfc'); m.receptor_nombre = attr(re, 'Nombre'); m.uso_cfdi = attr(re, 'UsoCFDI'); }
-    var comp = hijo(r, NS4, 'Complemento');
-    if (comp) for (var i = 0; i < comp.hijos.length; i++) if (comp.hijos[i].local === 'TimbreFiscalDigital') { m.uuid = attr(comp.hijos[i], 'UUID'); break; }
+    var comps = hijos(r, NS4, 'Complemento');
+    for (var ci = 0; ci < comps.length && !m.uuid; ci++) {
+      for (var i = 0; i < comps[ci].hijos.length; i++) {
+        if (comps[ci].hijos[i].local === 'TimbreFiscalDigital') { m.uuid = attr(comps[ci].hijos[i], 'UUID'); break; }
+      }
+    }
     var tasas = {};
     iter(r, NS4, 'Concepto').forEach(function (k) {
       var c = { importe: dec(attr(k, 'Importe'), 'Importe', '0'), objeto_imp: attr(k, 'ObjetoImp'), descuento: fl(dec(attr(k, 'Descuento'), 'Descuento', '0')), tasas: [] };
