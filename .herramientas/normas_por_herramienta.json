@@ -11,13 +11,15 @@
   "iva-del-mes": ["liva-1-b", "liva-5", "liva-5-d", "liva-1-a", "lisr-27", "cff-69-b"],
   "diagnostico-del-mes": ["liva-1-b", "liva-5", "cff-69-b", "cff-29-a", "rmf-2026-2-7-1-32"],
   "tipo-de-cambio": ["cff-20", "cnbv-dias-inhabiles-2024", "cnbv-dias-inhabiles-2025", "cnbv-dias-inhabiles-2026"],
-  "xml-a-excel": ["cff-29-a"]
+  "xml-a-excel": ["cff-29-a"],
+  "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"]
  },
  "citas": {
   "cff-12": "Código Fiscal de la Federación, artículo 12",
   "cff-20": "Código Fiscal de la Federación, artículo 20",
   "cff-29-a": "Código Fiscal de la Federación, artículo 29-A",
   "cff-69-b": "Código Fiscal de la Federación, artículo 69-B",
+  "lft-87": "Ley Federal del Trabajo, artículo 87",
   "liva-1-a": "Ley del IVA, artículo 1o.-A",
   "liva-1-b": "Ley del IVA, artículo 1o.-B",
   "liva-5": "Ley del IVA, artículo 5o.",
@@ -25,6 +27,7 @@
   "rliva-3": "Reglamento de la Ley del IVA, artículo 3",
   "lisr-14": "Ley del ISR, artículo 14",
   "lisr-27": "Ley del ISR, artículo 27",
+  "lisr-93-xiv": "Ley del ISR, artículo 93, fracciones XIV y XV",
   "lisr-106": "Ley del ISR, artículo 106",
   "lisr-113-j": "Ley del ISR, artículo 113-J",
   "lisr-116": "Ley del ISR, artículo 116",
@@ -40,6 +43,16 @@
   "cnbv-dias-inhabiles-2026": "Días inhábiles bancarios de 2026 (CNBV, DOF 10-12-2025)"
  },
  "fuera_del_registro": {
+  "lft-87": {
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "revisado": "2026-11-30",
+   "lectura": "leida del PDF oficial de la LFT (sha256 12f09393a1951a91c3f57f579bf611b034edf1a5f78cdbfb828e23ff3a9acbf7), articulo 87: «Los trabajadores tendrán derecho a un aguinaldo anual que deberá pagarse antes del día veinte de diciembre, equivalente a quince días de salario, por lo menos. Los que no hayan cumplido el año de servicios, independientemente de que se encuentren laborando o no en la fecha de liquidación del aguinaldo, tendrán derecho a que se les pague la parte proporcional del mismo, conforme al tiempo que hubieren trabajado, cualquiera que fuere éste.»"
+  },
+  "lisr-93-xiv": {
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "revisado": "2026-11-30",
+   "lectura": "leida del PDF oficial de la LISR (sha256 803c2875c09c751c1966b8eb4dca99f460b237da4ef67ee04b4fa325d8c2f786), articulo 93 fracciones XIV y XV: «Las gratificaciones que reciban los trabajadores de sus patrones, durante un año de calendario, hasta el equivalente del salario mínimo general del área geográfica del trabajador elevado a 30 días, cuando dichas gratificaciones se otorguen en forma general» y «Por el excedente de los ingresos a que se refiere la fracción anterior se pagará el impuesto en los términos de este Título.»"
+  },
   "rmf-2026-2-7-1-32": {
    "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf",
    "revisado": "2026-10-21",

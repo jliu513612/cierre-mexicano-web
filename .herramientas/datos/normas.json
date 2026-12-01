@@ -58,6 +58,11 @@
    "cnbv-dias-inhabiles-2024",
    "cnbv-dias-inhabiles-2025",
    "cnbv-dias-inhabiles-2026"
+  ],
+  "aguinaldo": [
+   "lft-87",
+   "lisr-93-xiv",
+   "uma-2026"
   ]
  },
  "normas": {
@@ -204,6 +209,18 @@
    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775684&fecha=10%2F12%2F2025",
    "revisado": "2026-09-17",
    "en_registro": true
+  },
+  "lft-87": {
+   "cita": "Ley Federal del Trabajo, artículo 87",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "revisado": "2026-11-30",
+   "en_registro": false
+  },
+  "lisr-93-xiv": {
+   "cita": "Ley del ISR, artículo 93, fracciones XIV y XV",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "revisado": "2026-11-30",
+   "en_registro": false
   }
  }
 }

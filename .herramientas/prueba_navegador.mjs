@@ -387,6 +387,22 @@ async function main() {
     await cdp('Target.closeTarget', { targetId });
   }
 
+  console.log('T. aguinaldo: calculo en el navegador, exento 30 UMA y nada sale');
+  recibidos.length = 0;
+  {
+    const usosAntes = usos.length;
+    p = await abrir('/herramientas/aguinaldo/');
+    await p.teclea('#ag-salario', '15000');
+    await p.pulsa('#f-aguinaldo button[type=submit]');
+    const x = await esperaTexto(p, '#res-aguinaldo', t => t.includes('$7,500.00'));
+    for (let i = 0; i < 60 && usos.length === usosAntes; i++) await espera(50);
+    exige(x.includes('$3,519.30') && x.includes('$3,980.70'), `aguinaldo 2026: exento $3,519.30 y gravado $3,980.70 (${x.slice(0, 120)})`);
+    exige(usos.slice(usosAntes).some(u => JSON.parse(u.cuerpo).herramienta === 'aguinaldo'), 'aguinaldo cuenta su uso');
+    exige(usos.slice(usosAntes).every(u => !u.cuerpo.includes('15000') && !u.cuerpo.includes('7500')), 'aguinaldo no envia salarios ni importes');
+    exige((await p.violaciones()) === '' && p.excepciones() === 0, 'aguinaldo: cero violaciones de la politica ni errores');
+    await p.cerrar();
+  }
+
   console.log('L. IVA del mes: XML en el navegador, el 69-B del propio sitio y nada mas');
   recibidos.length = 0;
   {
@@ -738,7 +754,7 @@ async function main() {
   recibidos.length = 0;
   const articulo = '/blog/' + fs.readdirSync(path.join(RAIZ, 'blog')).filter(d => fs.existsSync(path.join(RAIZ, 'blog', d, 'index.html')))[0] + '/';
   for (const [ruta, pasos] of [
-    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
+    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/aguinaldo/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
     ['/herramientas/validar-rfc/', async q => { await q.teclea('#rfc', 'EKU9003173C9'); await q.pulsa('#f-rfc button[type=submit]'); await q.pulsa('#res-rfc .op-botones button:nth-child(1)'); }],
     ['/herramientas/valor-uma/', async q => { await q.teclea('#cantidad', '25'); await q.pulsa('#f-uma button[type=submit]'); await q.pulsa('#res-uma .op-botones button:nth-child(1)'); }],
     ['/herramientas/complemento-de-pago/', async q => { await q.pon('#fecha-pago', '2026-03-17'); await q.pulsa('#f-plazo button[type=submit]'); await q.pulsa('#res-plazo .op-botones button:nth-child(1)'); }],
