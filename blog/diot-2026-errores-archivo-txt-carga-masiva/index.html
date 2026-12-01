@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos | Tax Certeza</title>
+<meta name="description" content="Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.">
+<link rel="canonical" href="https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tax Certeza">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos">
+<meta property="og:description" content="Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.">
+<meta property="og:url" content="https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-01">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos", "description": "Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "es-MX", "author": {"@type": "Organization", "name": "Tax Certeza", "url": "https://taxcerteza.mx"}, "publisher": {"@type": "Organization", "name": "Tax Certeza", "url": "https://taxcerteza.mx"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/"}, "citation": [{"@type": "Legislation", "name": "SAT, Instructivo para el armado del archivo de carga masiva de la DIOT (enero de 2025)", "url": "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176417476&ssbinary=true"}, {"@type": "Legislation", "name": "Ley del IVA, artículo 32, fracción VIII", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf"}, {"@type": "Legislation", "name": "RMF 2026, reglas 4.5.1 y 4.5.2", "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf"}, {"@type": "Legislation", "name": "Código Fiscal de la Federación, artículo 20, décimo párrafo", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"}, {"@type": "Legislation", "name": "Código Fiscal de la Federación, artículo 69-B", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://taxcerteza.mx/"}, {"@type": "ListItem", "position": 2, "name": "Recursos fiscales", "item": "https://taxcerteza.mx/blog/"}, {"@type": "ListItem", "position": 3, "name": "DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos", "item": "https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos campos y separadores lleva cada renglón del TXT de la DIOT 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Para declaraciones de 2025 en adelante, cada renglón lleva 54 campos separados por pleca (|), es decir, 53 separadores por línea, y termina en el campo 54 con clave 01 (sí) o 02 (no). El formato de 2024 y anteriores tenía 23 campos."}}, {"@type": "Question", "name": "¿Puedo usar la clave 85 con un proveedor extranjero (05) en la DIOT 2026?", "acceptedAnswer": {"@type": "Answer", "text": "No. En el instructivo vigente del SAT, el tercero 05 (extranjero) solo admite las claves 02, 03 y 07. La combinación 05 con 85 era válida en el layout anterior de 23 campos (2024 y anteriores) y suele colarse desde papeles de trabajo heredados."}}, {"@type": "Question", "name": "¿Los campos de importes que no aplican se dejan vacíos o se llenan con cero?", "acceptedAnswer": {"@type": "Answer", "text": "El instructivo del SAT señala los campos de importes (8 a 53) como opcionales y acepta cero, pero en los campos de IVA acreditable (18 a 27) y en el campo 28 de IVA no acreditable indica capturar monto cuando el campo relacionado es mayor a cero. Lo más limpio es dejar vacío lo que no aplica (||), conservando siempre todos los separadores."}}, {"@type": "Question", "name": "¿Cómo conviene redondear los importes de la DIOT?", "acceptedAnswer": {"@type": "Answer", "text": "Todos los importes van en pesos enteros, sin decimales ni comas. El instructivo del SAT no fija una regla de redondeo; como criterio práctico aplicamos la regla del artículo 20, décimo párrafo, del CFF (de 1 a 50 centavos baja y de 51 a 99 sube), redondeando el total por proveedor y no factura por factura."}}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0F172A;line-height:1.7;background:#fff}
+a{color:#2563EB;text-decoration:none}a:hover{text-decoration:underline}
+nav{border-bottom:1px solid #E2E8F0;background:#fff;position:sticky;top:0;z-index:10}
+nav .w{max-width:760px;margin:0 auto;padding:0 22px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;flex:none}.logo img{display:block;height:32px;width:auto}@media(max-width:480px){.logo img{height:28px}}
+.back{color:#64748B;font-weight:600;font-size:14px}
+article{max-width:720px;margin:0 auto;padding:40px 22px 20px}
+article h1{font-size:34px;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
+.meta{color:#64748B;font-size:14px;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid #E2E8F0}
+article h2{font-size:23px;margin:32px 0 12px;letter-spacing:-.3px}
+article h3{font-size:18px;margin:24px 0 8px}
+article p{margin:14px 0;font-size:17px}
+article ul,article ol{margin:14px 0 14px 26px}article li{margin:6px 0;font-size:17px}
+article blockquote{border-left:3px solid #2563EB;background:#EFF6FF;padding:12px 18px;margin:18px 0;color:#1E293B;border-radius:0 8px 8px 0}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15.5px}
+article th,article td{border:1px solid #E2E8F0;padding:10px 14px;text-align:left}
+article th{background:#F8FAFC;font-weight:700;color:#1E293B}
+article figure{margin:20px 0}
+article figure img{display:block;max-width:100%;height:auto;border:1px solid #E2E8F0;border-radius:10px}
+article figcaption{color:#64748B;font-size:13.5px;margin-top:8px}
+article code{background:#F1F5F9;padding:2px 6px;border-radius:4px;font-size:15px}
+.cta{background:#EFF6FF;border:1px solid #DBEAFE;border-radius:14px;padding:24px;margin:36px 0 10px;text-align:center}
+.cta h3{margin:0 0 8px;color:#1E40AF}.cta p{margin:0 0 14px;color:#475569;font-size:15px}
+.btn{display:inline-block;background:#2563EB;color:#fff;padding:12px 24px;border-radius:9px;font-weight:700}
+footer{border-top:1px solid #E2E8F0;color:#64748B;font-size:13.5px;margin-top:30px}
+footer .w{max-width:760px;margin:0 auto;padding:30px 22px}
+footer a{color:#2563EB;font-weight:600}
+details.faq{border:1px solid #E2E8F0;border-radius:10px;padding:12px 18px;margin:10px 0;background:#fff}
+details.faq summary{font-weight:700;cursor:pointer;color:#1E293B;font-size:16px;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+ ";color:#2563EB;font-weight:800}
+details.faq[open] summary::before{content:"– "}
+details.faq p{margin:12px 0 2px;color:#475569;font-size:16px}
+.navr{display:flex;align-items:center;gap:18px}@media(max-width:720px){.navr>a:not(:last-of-type){display:none}}
+.redes{display:flex;gap:14px;align-items:center;margin-top:12px}.redes a{display:inline-flex;line-height:0;color:#2563EB;border-radius:4px}.redes a:hover,.redes a:focus-visible{color:#1E40AF}.redes svg{width:22px;height:22px;fill:currentColor}
+.menu-movil{display:none;position:relative;border:0;border-radius:0;margin:0;padding:0;background:none}.menu-movil>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:#0F172A;padding:0;margin:0;font-size:16px}.menu-movil>summary::-webkit-details-marker{display:none}.menu-movil>summary:hover{background:#F1F5F9}.menu-movil>summary:focus-visible{outline:3px solid #1E40AF;outline-offset:2px}.menu-movil svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.menu-movil .cerrar,.menu-movil[open] .abrir{display:none}.menu-movil[open] .cerrar{display:block}.menu-movil-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:6px;display:flex;flex-direction:column}.menu-movil-panel a{display:block;padding:12px 14px;border-radius:8px;color:#0F172A;font-weight:600;font-size:16px}.menu-movil-panel a:hover,.menu-movil-panel a[aria-current]{background:#EFF6FF;color:#1E40AF}@media(max-width:720px){.menu-movil{display:block}.nav-links{gap:8px}.nav-links .menu-movil-panel a{display:block}}
+.respuesta{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px 20px;margin:0 0 26px;font-size:17px}
+.fundamento{border-top:1px solid #E2E8F0;margin-top:34px;padding-top:6px}
+.fundamento li{font-size:15.5px;color:#334155}
+.rel{margin:30px 0 0}.rel li{font-size:16px}
+.aviso{color:#64748B;font-size:14.5px;margin-top:22px}
+.ejemplo{border-left:3px solid #94A3B8;padding:2px 0 2px 18px;margin:0 0 26px}
+.ejemplo p{font-size:16.5px}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="/"><img src="/assets/logo-tax-certeza.svg" alt="Tax Certeza" width="172" height="32"></a><span class="navr"><a class="back" href="/herramientas/">Herramientas</a><a class="back" href="/ayuda/">Ayuda</a><a class="back" href="/blog/">← Recursos fiscales</a><details class="menu-movil"><summary aria-label="Menú" title="Menú"><svg class="abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><div class="menu-movil-panel"><a href="/herramientas/">Herramientas</a><a href="/blog/" aria-current="page">Blog</a><a href="/ayuda/">Ayuda</a></div></details></span></div></nav>
+<article>
+  <h1>DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos</h1>
+  <div class="meta">Impuestos · Publicado el <time datetime="2026-12-01">1 de diciembre de 2026</time> · Actualizado el <time datetime="2026-12-01">1 de diciembre de 2026</time></div>
+  <p class="respuesta">El archivo TXT de carga masiva de la DIOT en 2026 exige 54 campos por renglón separados por pleca (|) y cierre obligatorio en el campo 54 con clave 01 o 02. Los cinco fallos más frecuentes vienen de combinaciones inválidas entre tipo de tercero y tipo de operación (04, 05 y 15), llenar con ceros campos condicionados que conviene dejar vacíos, redondear medios pesos hacia arriba con Excel, capturar mal el RFC o el país de un extranjero y alterar el conteo de separadores.</p>
+
+<p>Un archivo de carga masiva puede verse parejo en Excel y aun así rebotar en el portal del SAT, o pasar la validación cargando una operación mal clasificada. Quien todavía repasa la obligación general, los plazos del artículo 32, fracción VIII de la Ley del IVA y la regla 4.5.1 de la RMF 2026 puede consultar antes la guía sobre <a href="/blog/diot-como-se-calcula-y-se-presenta/">cómo se arma y se presenta la DIOT</a>.</p>
+
+<p>Aquí vamos directo al archivo TXT de 54 campos: los cinco tropiezos que aparecen una y otra vez al revisar lotes antes de subirlos al portal, el motivo de cada uno y cómo dejarlo limpio.</p>
+
+<h2>Tipo de tercero y tipo de operación que no se pueden combinar</h2>
+
+<p>El primer campo (tipo de tercero) limita las claves válidas del segundo (tipo de operación) conforme al instructivo oficial del SAT. Revisar cada columna aislada no alcanza porque una clave válida para un proveedor nacional puede estar prohibida para un extranjero o para el renglón global.</p>
+
+<table>
+<thead><tr><th>Tipo de tercero (primer campo)</th><th>Claves permitidas en el segundo campo</th></tr></thead>
+<tbody>
+<tr><td>04 Nacional</td><td>02, 03, 06, 08, 85</td></tr>
+<tr><td>05 Extranjero</td><td>02, 03, 07</td></tr>
+<tr><td>15 Global</td><td>87, con el RFC genérico nacional del catálogo del SAT</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/01-tipo-operacion.png" width="2000" height="738" alt="Comparación de combinación inválida 04 con 07 frente a combinación válida 04 con 85 en el archivo TXT de la DIOT de 54 campos" loading="lazy">
+</figure>
+
+<p>La clave correcta depende de la operación real; 85 es solo una muestra cuando se trata de otros actos. Ojo con los papeles de trabajo heredados: en el formato anterior de 23 campos el extranjero sí admitía 85, y por eso en muchos despachos todavía se cuelan renglones con 05 y 85 que hoy rechaza el validador.</p>
+
+<h2>Llenar con ceros los campos que no aplican</h2>
+
+<p>El instructivo del SAT marca los campos 8 a 53 como opcionales y acepta cero, pero en los campos de IVA acreditable (18 a 27) y en el campo 28 de IVA no acreditable añade una regla expresa: se ingresa monto cuando el valor del campo relacionado correspondiente es mayor a cero. Llenar toda la fila con ceros ensucia el renglón y vuelve difícil detectar en qué columna cayó cada dato.</p>
+
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/02-ceros-vacios.png" width="2000" height="738" alt="Comparación entre llenar campos opcionales con ceros frente a dejarlos vacíos conservando los separadores pleca en la DIOT" loading="lazy">
+</figure>
+
+<p>Lo más limpio es dejar vacío lo que no aplica, sin quitar separadores. Cada par de plecas consecutivas (<code>||</code>) guarda la posición exacta de una columna vacía; si borras un separador de más, todas las columnas que siguen se recorren a la izquierda.</p>
+
+<h2>Redondear medios pesos con REDONDEAR de Excel</h2>
+
+<p>Todos los importes del TXT van en pesos enteros, sin decimales ni comas. El instructivo del SAT no fija una regla propia de redondeo; en la práctica de despacho se suele adoptar el criterio del artículo 20, décimo párrafo, del Código Fiscal de la Federación (de 1 a 50 centavos baja y de 51 a 99 sube), aun cuando la DIOT sea informativa y no un pago de contribuciones.</p>
+
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/03-redondeo.png" width="2000" height="818" alt="Tabla comparativa del redondeo de cien pesos con cincuenta centavos en Excel frente al criterio del artículo 20 del CFF" loading="lazy">
+</figure>
+
+<div class="ejemplo">
+<p><strong>Fórmula de apoyo (cifras inventadas en la tabla superior).</strong> La diferencia con la función estándar de Excel aparece justo en <code>.50</code>: para $100.50, Excel devuelve 101 mientras el criterio del artículo 20 del CFF baja a 100. Para importes no negativos con dos decimales en la celda A1 puedes usar:</p>
+<p><code>=ENTERO(A1)+SI(RESIDUO(REDONDEAR(A1*100,0),100)&gt;50,1,0)</code></p>
+</div>
+
+<p>Un detalle operativo que evita descuadres: redondea el total acumulado por proveedor, no cada CFDI por separado. Cuando se redondea factura por factura y después se suma, las diferencias de un peso ya no saltan a la vista dentro del archivo TXT.</p>
+
+<h2>Proveedor extranjero: RFC genérico, país y jurisdicción</h2>
+
+<p>Con terceros del extranjero (clave 05) los datos de identificación cambian respecto de un proveedor nacional, y hay tres columnas donde se concentran los errores: el RFC genérico de operaciones con extranjeros que traen los CFDI no va en el campo 3 (ahí el SAT valida claves emitidas por la autoridad), el país en el campo 6 debe anotarse con la clave de tres letras del catálogo del instructivo (aunque la tabla descriptiva del propio PDF mencione dos posiciones por errata editorial), y el campo 7 de jurisdicción fiscal solo se llena cuando el país es <code>ZZZ</code>.</p>
+
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/04-extranjero.png" width="2000" height="738" alt="Errores frecuentes en proveedor extranjero 05: RFC genérico en campo tres, país de dos letras y jurisdicción llena sin clave ZZZ" loading="lazy">
+</figure>
+
+<p>Cuando la operación proviene de mercancías importadas con pedimento, revisa además los requisitos de acreditamiento y captura que explicamos en <a href="/blog/iva-de-importacion-pedimento/">IVA de importación y pedimento en la DIOT</a>.</p>
+
+<h2>El campo 54 y el número de separadores</h2>
+
+<p>Cada renglón del formato de 2025 en adelante lleva 54 campos y 53 separadores. El campo 54 corresponde al manifiesto sobre los efectos fiscales de los comprobantes del proveedor y solo admite 01 (sí) o 02 (no); escribir un dígito suelto o dejar una pleca colgando al final del renglón dispara un error de estructura.</p>
+
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/05-campo54.png" width="2000" height="1172" alt="Tabla de resultados al terminar el renglón de la DIOT con 53 campos, 55 campos, campo 54 inválido o 54 campos correctos con 01 o 02" loading="lazy">
+</figure>
+
+<p>Hay dos detalles invisibles en el Bloc de notas que echan abajo un archivo bien cuadrado: guardarlo en UTF-8 con marca de orden de bytes (BOM) al inicio del texto y los saltos de línea dobles que agregan algunos exportadores en Windows. Guarda siempre el archivo en UTF-8 sin BOM.</p>
+
+<h2>Ejemplo práctico con tres proveedores</h2>
+
+<div class="ejemplo">
+<p><strong>Lote de prueba (cifras inventadas).</strong> Supón un cierre con tres terceros: un proveedor nacional con base al 16 % de $10,000.50, devolución de $1,000, IVA acreditable de $1,440 y retención de IVA de $100; un proveedor extranjero con importación por aduana de bienes tangibles al 16 % de $10,000 e IVA acreditable de $1,600; y un proveedor global con base al 16 % de $2,000 e IVA acreditable de $320.</p>
+<figure>
+  <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/06-ejemplo-practico.png" width="2000" height="1264" alt="Reporte de validación con siete errores detectados en tres proveedores antes de corregir el archivo TXT de 54 campos" loading="lazy">
+</figure>
+<p>Al corregir los siete puntos del reporte (clave 85 en el nacional, base redondeada a 10000, campo 54 en 01; RFC vacío, país en tres letras y jurisdicción vacía en el extranjero con operación 07; y clave 87 en el global), los tres renglones quedan con 54 campos exactos y sin ceros de relleno. Si quieres cargar un archivo de muestra o validar tu propio lote en el navegador, puedes probarlo directo en el <a href="/herramientas/carga-batch-diot/">validador y generador de carga batch DIOT</a>.</p>
+</div>
+
+<h2>Lista de verificación antes de cargar</h2>
+
+<ul>
+  <li>Cada renglón suma 54 campos, tiene 53 plecas y cierra en 01 o 02.</li>
+  <li>La combinación de los campos 1 y 2 coincide con el catálogo vigente para 04, 05 o 15.</li>
+  <li>Todos los importes van en pesos enteros, sin comas ni decimales, redondeados por proveedor.</li>
+  <li>En proveedores extranjeros (05), sin RFC genérico, país de tres letras y campo 7 vacío salvo cuando el país es <code>ZZZ</code>.</li>
+  <li>Cada campo de devoluciones y descuentos es menor o igual a la base de su mismo bloque (campos 8 a 17).</li>
+  <li>Los RFC de proveedores quedaron cruzados contra los listados del artículo 69-B del CFF antes de acreditar el IVA.</li>
+</ul>
+
+<h2>Revisar el TXT antes de entrar al portal</h2>
+
+<p>Pasar la validación de formato del SAT no garantiza que la declaración sea fiscalmente correcta: un archivo con 54 columnas impecables puede llevar operaciones en el renglón equivocado o comprobantes de un proveedor listado. Antes de subirlo, conviene separar tres filtros: estructura del TXT, consistencia contra tus papeles de trabajo y pagos reales, y revisión contra el artículo 69-B.</p>
+
+<p>Para el primer filtro tienes la herramienta gratuita <a href="/herramientas/carga-batch-diot/">carga batch DIOT 2026</a>, que valida tu TXT o convierte una hoja de Excel al formato de 54 campos directo en tu navegador, sin subir archivos ni RFC a ningún servidor. Y en el cierre mensual completo, Tax Certeza arma la vista previa de la DIOT, el papel de trabajo por proveedor y el archivo de carga desde los CFDI recibidos, además de cruzar a los emisores contra los listados del artículo 69-B; la presentación en el portal del SAT siempre queda en tus manos.</p>
+
+<p>Para complementar el control del mes puedes revisar <a href="/blog/lista-negra-sat-efos-69b/">cómo verificar proveedores en la lista 69-B del SAT</a> y <a href="/blog/complemento-de-pago-cuando-es-obligatorio/">cuándo es obligatorio el complemento de pago</a>.</p>
+  <section class="fundamento">
+  <h2>Fundamento legal</h2>
+  <ul>
+<li><a href="https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176417476&ssbinary=true">SAT, Instructivo para el armado del archivo de carga masiva de la DIOT (enero de 2025)</a>. Especificaciones vigentes de 54 campos para 2025 en adelante (apartados 3.1 a 3.5) y formato anterior de 23 campos para 2024 y anteriores (apartados 4.1 a 4.3).</li>
+<li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf">Ley del IVA, artículo 32, fracción VIII</a>. Texto vigente, última reforma DOF 12-11-2021.</li>
+<li><a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/RMF_2026-DOF-28122025.pdf">RMF 2026, reglas 4.5.1 y 4.5.2</a>. Publicada en el DOF el 28-12-2025, ejercicio 2026.</li>
+<li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf">Código Fiscal de la Federación, artículo 20, décimo párrafo</a>. Texto vigente, última reforma DOF 09-04-2026 (regla de redondeo de contribuciones citada como criterio técnico).</li>
+<li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf">Código Fiscal de la Federación, artículo 69-B</a>. Texto vigente, última reforma DOF 09-04-2026.</li>
+  </ul>
+  </section>
+  <p class="aviso">Este artículo es información general y no sustituye la asesoría de un contador. Las disposiciones y catálogos del SAT cambian: confirma el texto vigente en las fuentes oficiales citadas.</p>
+  <h2>Preguntas frecuentes</h2>
+<details class="faq"><summary>¿Cuántos campos y separadores lleva cada renglón del TXT de la DIOT 2026?</summary><p>Para declaraciones de 2025 en adelante, cada renglón lleva 54 campos separados por pleca (|), es decir, 53 separadores por línea, y termina en el campo 54 con clave 01 (sí) o 02 (no). El formato de 2024 y anteriores tenía 23 campos.</p></details>
+<details class="faq"><summary>¿Puedo usar la clave 85 con un proveedor extranjero (05) en la DIOT 2026?</summary><p>No. En el instructivo vigente del SAT, el tercero 05 (extranjero) solo admite las claves 02, 03 y 07. La combinación 05 con 85 era válida en el layout anterior de 23 campos (2024 y anteriores) y suele colarse desde papeles de trabajo heredados.</p></details>
+<details class="faq"><summary>¿Los campos de importes que no aplican se dejan vacíos o se llenan con cero?</summary><p>El instructivo del SAT señala los campos de importes (8 a 53) como opcionales y acepta cero, pero en los campos de IVA acreditable (18 a 27) y en el campo 28 de IVA no acreditable indica capturar monto cuando el campo relacionado es mayor a cero. Lo más limpio es dejar vacío lo que no aplica (||), conservando siempre todos los separadores.</p></details>
+<details class="faq"><summary>¿Cómo conviene redondear los importes de la DIOT?</summary><p>Todos los importes van en pesos enteros, sin decimales ni comas. El instructivo del SAT no fija una regla de redondeo; como criterio práctico aplicamos la regla del artículo 20, décimo párrafo, del CFF (de 1 a 50 centavos baja y de 51 a 99 sube), redondeando el total por proveedor y no factura por factura.</p></details>
+  <section class="rel">
+  <h2>Sigue leyendo</h2>
+  <ul>
+<li><a href="/blog/diot-como-se-calcula-y-se-presenta/">DIOT: cómo se arma, qué se informa y cuándo se presenta</a></li>
+<li><a href="/blog/iva-de-importacion-pedimento/">¿Qué requisitos pide el pedimento de importación para acreditar el IVA y cómo va en la DIOT?</a></li>
+<li><a href="/blog/convertir-xml-a-excel-cierre-mensual/">Convertir XML a Excel del SAT: qué revisar en tu hoja antes del cierre mensual</a></li>
+<li><a href="/blog/lista-negra-sat-efos-69b/">Lista 69-B del SAT (EFOS): etapas, plazos y cómo revisar a tus proveedores</a></li>
+  </ul>
+  </section>
+  <div class="cta">
+    <h3>Valida tu archivo DIOT gratis</h3>
+    <p>Revisa tu TXT de 54 campos o convierte Excel/CSV a TXT directo en tu navegador, sin subir archivos ni RFC a ningún servidor.</p>
+    <a class="btn" href="/herramientas/carga-batch-diot/">Abrir validador DIOT</a>
+  </div>
+</article>
+<footer><div class="w"><a href="/blog/">Recursos fiscales</a> · <a href="/herramientas/">Herramientas</a> · <a href="/ayuda/">Ayuda</a> · <a href="/descargar/ir/whatsapp" rel="nofollow">WhatsApp +52 81 2583 4137</a> · <a href="mailto:support@taxcerteza.mx">support@taxcerteza.mx</a><div class="redes" role="list" aria-label="Tax Certeza en redes sociales"><span role="listitem"><a href="https://www.facebook.com/profile.php?id=61595089575092" target="_blank" rel="noopener" aria-label="Tax Certeza en Facebook" title="Tax Certeza en Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></span><span role="listitem"><a href="https://x.com/TaxCerteza" target="_blank" rel="noopener" aria-label="Tax Certeza en X" title="Tax Certeza en X"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span><span role="listitem"><a href="https://www.youtube.com/@TaxCerteza" target="_blank" rel="noopener" aria-label="Tax Certeza en YouTube" title="Tax Certeza en YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></span></div><!--/redes--></div></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "slug": "diot-2026-errores-archivo-txt-carga-masiva",
+ "huella": "db4bf907120abe5aaf529738d96836c7e9734af77ba0e109ce445ec2601fd006",
+ "fecha": "2026-12-01",
+ "puntajes": [
+  74,
+  76
+ ],
+ "puntaje": 75.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   91,
+   93,
+   97,
+   96,
+   95,
+   87,
+   97,
+   96,
+   95,
+   95,
+   96,
+   90
+  ],
+  "maquina": [
+   10,
+   28,
+   8,
+   6,
+   35,
+   10
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 3,
+ "leves_pendientes": [
+  "Fundamento legal puede ampliar apartados del Instructivo SAT a 2, 3.1 a 3.6 y 5",
+  "JSON-LD usa @type Legislation para el Instructivo del SAT por uniformidad con la plantilla del blog",
+  "FAQ 4 usa primera persona plural aplicamos frente a impersonal en el cuerpo"
+ ]
+}
