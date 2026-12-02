@@ -22,3 +22,107 @@
 /* iconos de redes del pie (fragmento único compartido con el sitio y el blog) */
 .redes{display:flex;gap:14px;align-items:center;margin-top:12px}.redes a{display:inline-flex;line-height:0;color:#2563EB;border-radius:4px}.redes a:hover,.redes a:focus-visible{color:#1E40AF}.redes svg{width:22px;height:22px;fill:currentColor}[data-theme='dark'] .redes a{color:#93C5FD}[data-theme='dark'] .redes a:hover,[data-theme='dark'] .redes a:focus-visible{color:#BFDBFE}
 .footer__copyright .redes{justify-content:center;margin:0 0 .5rem}
+
+/* bloque discreto de herramienta relacionada y descarga al pie de cada documento */
+.tc-ayuda-cta {
+  margin-top: 2rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 12px;
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+}
+.tc-ayuda-cta__titulo {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+.tc-ayuda-cta__texto {
+  margin: 0 0 0.9rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #334155;
+}
+.tc-ayuda-cta__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+.tc-ayuda-cta__btn {
+  display: inline-block;
+  padding: 0.58rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.tc-ayuda-cta__btn--primario {
+  background: #2563EB;
+  color: #fff !important;
+  border: 1.5px solid #2563EB;
+}
+.tc-ayuda-cta__btn--primario:hover,
+.tc-ayuda-cta__btn--primario:focus-visible {
+  background: #1E40AF;
+  border-color: #1E40AF;
+  color: #fff !important;
+}
+.tc-ayuda-cta__btn--secundario {
+  background: #fff;
+  color: #1E40AF !important;
+  border: 1.5px solid #93C5FD;
+}
+.tc-ayuda-cta__btn--secundario:hover,
+.tc-ayuda-cta__btn--secundario:focus-visible {
+  background: #DBEAFE;
+  border-color: #2563EB;
+  color: #1E3A8A !important;
+}
+.tc-ayuda-cta__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-size: 0.86rem;
+  color: #475569;
+}
+.tc-ayuda-cta__enlaces a {
+  color: #1E40AF;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.tc-ayuda-cta__enlaces a:hover {
+  color: #1E3A8A;
+}
+[data-theme='dark'] .tc-ayuda-cta {
+  background: #172554;
+  border-color: #1E40AF;
+}
+[data-theme='dark'] .tc-ayuda-cta__titulo {
+  color: #F8FAFC;
+}
+[data-theme='dark'] .tc-ayuda-cta__texto {
+  color: #CBD5E1;
+}
+[data-theme='dark'] .tc-ayuda-cta__btn--secundario {
+  background: #0F172A;
+  color: #93C5FD !important;
+  border-color: #3B82F6;
+}
+[data-theme='dark'] .tc-ayuda-cta__btn--secundario:hover,
+[data-theme='dark'] .tc-ayuda-cta__btn--secundario:focus-visible {
+  background: #1E293B;
+  color: #BFDBFE !important;
+}
+[data-theme='dark'] .tc-ayuda-cta__enlaces {
+  color: #94A3B8;
+}
+[data-theme='dark'] .tc-ayuda-cta__enlaces a {
+  color: #93C5FD;
+}
+[data-theme='dark'] .tc-ayuda-cta__enlaces a:hover {
+  color: #BFDBFE;
+}

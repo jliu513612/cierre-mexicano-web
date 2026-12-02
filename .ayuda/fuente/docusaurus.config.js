@@ -63,7 +63,9 @@ const config = {
         { label: 'Todas las explicaciones de cálculo', to: '/calculos' },
         { label: 'Leyes y textos oficiales', to: '/leyes' },
         { label: 'Qué responde esta ayuda', to: '/alcance' },
-        { label: 'taxcerteza.mx', href: 'https://taxcerteza.mx/' },
+        { label: 'Herramientas gratis', href: 'https://taxcerteza.mx/herramientas/', target: '_self' },
+        { label: 'Descargar 30 días gratis', href: 'https://taxcerteza.mx/descargar/ir/descargar?from=ayuda-pie', target: '_self' },
+        { label: 'taxcerteza.mx', href: 'https://taxcerteza.mx/', target: '_self' },
       ],
       // iconos de redes: el MISMO fragmento que el sitio, las herramientas y el blog
       // (E:/tmp/kb_ayuda/redes/hacer_fragmento.py, Simple Icons CC0)
