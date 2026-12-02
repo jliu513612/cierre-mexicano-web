@@ -33,8 +33,13 @@ jobs:
       - name: ¿el PR toca las herramientas?
         id: toca
         run: |
-          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qE '^(herramientas/|\.herramientas/|_headers$|_redirects$|netlify/|package\.json$|\.github/workflows/(herramientas|lista-69b)\.yml$)'; then
+          archivos=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          if printf '%s\n' "$archivos" | grep -qE '^(herramientas/|\.herramientas/|_headers$|_redirects$|netlify/|package\.json$|\.github/workflows/(herramientas|lista-69b|auditoria-lista-69b)\.yml$)'; then
             echo "si=1" >> "$GITHUB_OUTPUT"
+            if [ "$(printf '%s\n' "$archivos" | sed '/^$/d')" = "herramientas/lista-69b/listado.json" ]; then
+              echo "solo_datos_69b=1" >> "$GITHUB_OUTPUT"
+              echo "Actualización exclusiva de herramientas/lista-69b/listado.json: corren todas las pruebas funcionales, 69-B y navegador; se omite verificacion_negativa.mjs (58 min de sabotaje de código JS/plantillas sin cambios)."
+            fi
           else
             echo "No toca /herramientas/: nada que probar."
           fi
@@ -58,12 +63,14 @@ jobs:
       - name: fechas del sitemap de /herramientas/
         if: steps.toca.outputs.si == '1'
         run: python -X utf8 .herramientas/pruebas/test_sitemap_fechas.py
-      - name: validaciones del listado 69-B
+      - name: validaciones del listado 69-B y auditoría 3/3
         if: steps.toca.outputs.si == '1'
-        run: python -X utf8 .herramientas/pruebas/test_lista69b.py
+        run: |
+          python -X utf8 .herramientas/pruebas/test_lista69b.py
+          python -X utf8 .herramientas/pruebas/test_auditoria_lista69b.py
       - name: navegador (lo que sale por la red y la politica de contenido)
         if: steps.toca.outputs.si == '1'
         run: node .herramientas/prueba_navegador.mjs
       - name: verificacion en negativo
-        if: steps.toca.outputs.si == '1'
+        if: steps.toca.outputs.si == '1' && steps.toca.outputs.solo_datos_69b != '1'
         run: node .herramientas/verificacion_negativa.mjs

@@ -1,0 +1,308 @@
+# Auditoría independiente 3/3 y fusión automática (fail-closed) para PRs datos/lista-69b-*.
+#
+# Se dispara desde main (código de confianza, nunca código del PR) cuando termina el workflow `herramientas`
+# o mediante lanzamiento manual (`workflow_dispatch` indicando el número de PR).
+#
+# Flujo fail-closed:
+#   1. preparar            Verifica si el PR abierto es datos/lista-69b-YYYYMMDD -> main (mismo repo,
+#                          no borrador) y espera brevemente a que terminen los checks paralelos
+#                          (ayuda, novedades, revision-blog y Netlify Deploy Preview).
+#   2. auditor-1-sat       Runner independiente: descarga de nuevo el CSV oficial del SAT por HTTPS
+#                          y exige coincidencia exacta con herramientas/lista-69b/listado.json del PR.
+#   3. auditor-2-diff      Runner independiente: analiza el diff main vs PR (esquema, fecha, estado
+#                          ACTUALIZADO, variación <= 10 %, bajas RFC <= 5 %, cero mojibake).
+#   4. auditor-3-frontera  Runner independiente: exige único archivo listado.json, rama permitida,
+#                          todos los checks en SUCCESS y Netlify Deploy Preview vivo con el mismo sha256.
+#   5. decidir-y-fusionar  Solo con 3/3 APPROVE atados al mismo (PR, head_sha) comenta la evidencia y
+#                          ejecuta `gh pr merge --squash --delete-branch --match-head-commit`.
+#                          Cualquier rechazo, fallo o timeout bloquea la fusión y abre/actualiza Issue.
+name: auditoria-lista-69b
+on:
+  workflow_run:
+    workflows: ["herramientas"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Número de PR datos/lista-69b-* a auditar'
+        required: true
+        type: string
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+concurrency:
+  group: auditoria-lista-69b-${{ github.event.inputs.pr_number || github.event.workflow_run.head_branch || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      es_69b: ${{ steps.resolver.outputs.es_69b }}
+      pr_number: ${{ steps.resolver.outputs.pr_number }}
+      head_sha: ${{ steps.resolver.outputs.head_sha }}
+      head_ref: ${{ steps.resolver.outputs.head_ref }}
+    steps:
+      - name: resolver PR datos/lista-69b-* y esperar checks paralelos
+        id: resolver
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PR: ${{ github.event.inputs.pr_number }}
+          WR_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          WR_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WR_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WR_EVENT: ${{ github.event.workflow_run.event }}
+        run: |
+          set -euo pipefail
+          pr_num=""
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            pr_num="$INPUT_PR"
+          else
+            if [ "$WR_EVENT" != "pull_request" ]; then
+              echo "No es pull_request ($WR_EVENT): omitir."
+              echo "es_69b=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if ! printf '%s' "$WR_HEAD_BRANCH" | grep -qE '^datos/lista-69b-[0-9]{8}$'; then
+              echo "Rama $WR_HEAD_BRANCH no es datos/lista-69b-YYYYMMDD: omitir."
+              echo "es_69b=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            pr_num=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --head "$WR_HEAD_BRANCH" --json number --jq '.[0].number // ""')
+            if [ -z "$pr_num" ]; then
+              echo "No hay PR abierto para $WR_HEAD_BRANCH: omitir."
+              echo "es_69b=0" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          meta=$(gh pr view "$pr_num" --repo "$GITHUB_REPOSITORY" --json number,state,isDraft,baseRefName,headRefName,headRefOid,isCrossRepository)
+          head_ref=$(printf '%s' "$meta" | jq -r '.headRefName')
+          base_ref=$(printf '%s' "$meta" | jq -r '.baseRefName')
+          state=$(printf '%s' "$meta" | jq -r '.state')
+          head_sha=$(printf '%s' "$meta" | jq -r '.headRefOid')
+          cross=$(printf '%s' "$meta" | jq -r '.isCrossRepository')
+
+          if [ "$state" != "OPEN" ] || [ "$base_ref" != "main" ] || [ "$cross" != "false" ] || ! printf '%s' "$head_ref" | grep -qE '^datos/lista-69b-[0-9]{8}$'; then
+            echo "PR #$pr_num fuera de alcance (state=$state base=$base_ref head=$head_ref cross=$cross): omitir."
+            echo "es_69b=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] && [ -n "$WR_HEAD_SHA" ] && [ "$WR_HEAD_SHA" != "$head_sha" ]; then
+            echo "PR #$pr_num avanzó de $WR_HEAD_SHA a $head_sha: esperar corrida de herramientas del último commit."
+            echo "es_69b=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "PR #$pr_num elegible ($head_ref @ $head_sha). Esperando checks paralelos (max 12 min)…"
+          for i in $(seq 1 24); do
+            checks=$(gh pr view "$pr_num" --repo "$GITHUB_REPOSITORY" --json statusCheckRollup --jq '.statusCheckRollup')
+            pendientes=$(printf '%s' "$checks" | jq '[.[] | select(((.name // .context) | test("auditoria-lista-69b|auditor-|decidir-y-fusionar") | not)) | select((.status != null and .status != "COMPLETED") or (.state != null and (.state == "PENDING" or .state == "EXPECTED")))] | length')
+            tiene_preview=$(printf '%s' "$checks" | jq '[.[] | select((.context // .name) == "netlify/taxcerteza/deploy-preview")] | length')
+            echo "  intento $i/24: pendientes=$pendientes tiene_preview=$tiene_preview"
+            if [ "$pendientes" = "0" ] && [ "$tiene_preview" != "0" ]; then
+              break
+            fi
+            sleep 30
+          done
+
+          echo "es_69b=1" >> "$GITHUB_OUTPUT"
+          echo "pr_number=$pr_num" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$head_ref" >> "$GITHUB_OUTPUT"
+
+  auditor-1-sat:
+    needs: [preparar]
+    if: needs.preparar.outputs.es_69b == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: checkout main (codigo de auditoria de confianza)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+      - name: descargar listado.json del PR (solo datos)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
+        run: |
+          mkdir -p pr_datos
+          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ejecutar Auditor 1 (re-descarga SAT oficial)
+        run: |
+          set +e
+          python -X utf8 base/.herramientas/auditoria_lista69b.py auditor1-sat \
+            --base-json base/herramientas/lista-69b/listado.json \
+            --pr-json pr_datos/listado.json \
+            --pr "${{ needs.preparar.outputs.pr_number }}" \
+            --head-sha "${{ needs.preparar.outputs.head_sha }}" \
+            --out veredicto-auditor1.json
+          echo "rc=$?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veredicto-auditor1-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
+          path: veredicto-auditor1.json
+          retention-days: 14
+
+  auditor-2-diff:
+    needs: [preparar]
+    if: needs.preparar.outputs.es_69b == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout main (codigo de auditoria de confianza)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+      - name: descargar listado.json del PR (solo datos)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
+        run: |
+          mkdir -p pr_datos
+          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ejecutar Auditor 2 (integridad de diff y estadisticas)
+        run: |
+          set +e
+          python -X utf8 base/.herramientas/auditoria_lista69b.py auditor2-diff \
+            --base-json base/herramientas/lista-69b/listado.json \
+            --pr-json pr_datos/listado.json \
+            --pr "${{ needs.preparar.outputs.pr_number }}" \
+            --head-sha "${{ needs.preparar.outputs.head_sha }}" \
+            --out veredicto-auditor2.json
+          echo "rc=$?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veredicto-auditor2-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
+          path: veredicto-auditor2.json
+          retention-days: 14
+
+  auditor-3-frontera:
+    needs: [preparar]
+    if: needs.preparar.outputs.es_69b == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: checkout main (codigo de auditoria de confianza)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+      - name: recolectar metadatos del PR, archivos, checks y listado.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUM: ${{ needs.preparar.outputs.pr_number }}
+          HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
+        run: |
+          mkdir -p pr_datos
+          gh pr view "$PR_NUM" --repo "$GITHUB_REPOSITORY" \
+            --json number,state,isDraft,baseRefName,headRefName,headRefOid,isCrossRepository \
+            > pr_datos/pr_meta.json
+          gh pr view "$PR_NUM" --repo "$GITHUB_REPOSITORY" --json files --jq '[.files[].path]' \
+            > pr_datos/files.json
+          gh pr view "$PR_NUM" --repo "$GITHUB_REPOSITORY" --json statusCheckRollup --jq '.statusCheckRollup' \
+            > pr_datos/checks.json
+          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
+            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ejecutar Auditor 3 (frontera, CI y Netlify Deploy Preview)
+        run: |
+          set +e
+          python -X utf8 base/.herramientas/auditoria_lista69b.py auditor3-frontera \
+            --pr-meta-json pr_datos/pr_meta.json \
+            --files-json pr_datos/files.json \
+            --checks-json pr_datos/checks.json \
+            --pr-json pr_datos/listado.json \
+            --pr "${{ needs.preparar.outputs.pr_number }}" \
+            --head-sha "${{ needs.preparar.outputs.head_sha }}" \
+            --out veredicto-auditor3.json
+          echo "rc=$?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veredicto-auditor3-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
+          path: veredicto-auditor3.json
+          retention-days: 14
+
+  decidir-y-fusionar:
+    needs: [preparar, auditor-1-sat, auditor-2-diff, auditor-3-frontera]
+    if: always() && needs.preparar.result == 'success' && needs.preparar.outputs.es_69b == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: checkout main (codigo de auditoria de confianza)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: base
+          persist-credentials: false
+      - name: descargar recibos de los 3 auditores
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: recibos
+          pattern: veredicto-auditor*-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: evaluar quorum 3/3 (fail-closed)
+        id: quorum
+        run: |
+          set +e
+          python -X utf8 base/.herramientas/auditoria_lista69b.py decidir \
+            --recibos recibos/veredicto-auditor1.json recibos/veredicto-auditor2.json recibos/veredicto-auditor3.json \
+            --pr "${{ needs.preparar.outputs.pr_number }}" \
+            --head-sha "${{ needs.preparar.outputs.head_sha }}" \
+            --out decision.json \
+            --md-out decision.md
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          cat decision.md
+      - name: comentar veredicto y ejecutar merge squash si 3/3 APPROVE (o alertar con Issue)
+        env:
+          GH_TOKEN: ${{ secrets.TAXCERTEZA_BOT_TOKEN || secrets.GITHUB_TOKEN }}
+          ISSUE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUM: ${{ needs.preparar.outputs.pr_number }}
+          HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
+          QUORUM_RC: ${{ steps.quorum.outputs.rc }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR_NUM" --repo "$GITHUB_REPOSITORY" --body-file decision.md
+          if [ "$QUORUM_RC" = "0" ]; then
+            echo "Quorum 3/3 APPROVE: fusionando PR #$PR_NUM (@ $HEAD_SHA)…"
+            gh pr merge "$PR_NUM" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$HEAD_SHA"
+          else
+            echo "::error::Auditoria 3/3 rechazo el PR #$PR_NUM; no se fusiona."
+            titulo="Lista 69-B: auditoría automática bloqueó PR #$PR_NUM"
+            cuerpo="$(cat decision.md)
+
+Corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            abierto=$(GH_TOKEN="$ISSUE_TOKEN" gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title | jq -r --arg t "$titulo" '[.[] | select(.title == $t) | .number][0] // ""')
+            if [ -n "$abierto" ]; then
+              GH_TOKEN="$ISSUE_TOKEN" gh issue comment "$abierto" --repo "$GITHUB_REPOSITORY" --body "$cuerpo"
+            else
+              GH_TOKEN="$ISSUE_TOKEN" gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "$cuerpo"
+            fi
+            exit 1
+          fi
