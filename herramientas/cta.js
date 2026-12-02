@@ -75,6 +75,15 @@
     b.appendChild(acciones);
     if (CONDICIONES_PRUEBA) b.appendChild(el('p', 'cta-condiciones', CONDICIONES_PRUEBA));
     b.appendChild(el('p', 'cta-nota', 'Para Windows 10 y 11.'));
+    var enlaces = el('p', 'cta-enlaces');
+    var e1 = el('a', '', 'Sin dejar tu sistema contable');
+    e1.href = '/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/';
+    var e2 = el('a', '', 'Cómo se guardan tus datos y tu e.firma');
+    e2.href = '/blog/datos-fiscales-en-tu-computadora/';
+    enlaces.appendChild(e1);
+    enlaces.appendChild(document.createTextNode(' · '));
+    enlaces.appendChild(e2);
+    b.appendChild(enlaces);
     caja.appendChild(b);
     return b;
   }
