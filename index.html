@@ -75,6 +75,7 @@
 
   /* Sections */
   section{padding:48px 0}
+  section[id]{scroll-margin-top:68px}
   .sec-title{text-align:center;font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
   .sec-sub{text-align:center;color:var(--muted);font-size:16.5px;max-width:600px;margin:0 auto 28px}
 
@@ -87,9 +88,40 @@
   .step p{font-size:14.5px;color:var(--muted)}
   @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.steps{grid-template-columns:1fr}}
-  /* Portada reordenada: ejemplo, tres usos, prueba y dudas */
-  .steps.tres{grid-template-columns:repeat(3,1fr)}
-  @media(max-width:860px){.steps.tres{grid-template-columns:1fr}}
+  /* Portada: contraste antes/despues, ejemplo y dudas */
+  .contraste{display:grid;grid-template-columns:1fr auto 1.18fr;gap:18px;align-items:stretch;max-width:1020px;margin:0 auto}
+  .panel{border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+  .panel-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.35px;
+    text-transform:uppercase;padding:4px 10px;border-radius:999px;width:fit-content;margin-bottom:16px}
+  .panel.antes{background:#F8FAFC;border:1.5px dashed #CBD5E1;color:#475569}
+  .panel.antes .panel-tag{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+  .hojas{display:grid;gap:10px}
+  .hoja{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px}
+  .hoja svg{flex:none;width:18px;height:18px;color:#B45309}
+  .hoja .arch{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;font-weight:700;color:#334155}
+  .hoja span:not(.arch){display:block;font-size:13px;color:#64748B;line-height:1.35}
+  .panel-pie{margin-top:16px;padding-top:12px;border-top:1px solid #E2E8F0;font-size:13px;font-weight:600;color:#64748B;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .puente{display:flex;align-items:center;justify-content:center}
+  .puente span{width:38px;height:38px;border-radius:999px;background:#EFF6FF;border:1px solid #BFDBFE;color:var(--brand);
+    display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .panel.despues{background:#fff;border:2px solid var(--brand);box-shadow:0 12px 32px rgba(37,99,235,.10)}
+  .panel.despues .panel-tag{background:#DBEAFE;color:#1E40AF}
+  .flujo{display:flex;align-items:center;flex-wrap:wrap;gap:6px;background:var(--light);border:1px solid #DBEAFE;
+    border-radius:10px;padding:9px 11px;margin-bottom:14px;font-size:12.5px;font-weight:700;color:#1E3A8A}
+  .flujo .sep{color:#60A5FA;font-weight:800}
+  .pilares{display:grid;gap:10px}
+  .pilar{display:flex;align-items:flex-start;gap:11px;padding:6px 2px}
+  .pilar svg{flex:none;width:19px;height:19px;margin-top:2px;color:var(--brand)}
+  .pilar b{display:block;font-size:14.5px;color:var(--ink);line-height:1.3}
+  .pilar span{display:block;font-size:13.5px;color:#475569;line-height:1.4}
+  .panel.despues .panel-pie{border-top-color:#DBEAFE;color:#1E3A8A}
+  .panel.despues .panel-pie a{color:var(--brand);text-decoration:underline;font-weight:700}
+  @media(max-width:860px){
+    .contraste{grid-template-columns:1fr;gap:12px}
+    .puente span{transform:rotate(90deg)}
+  }
+  @media(max-width:480px){.panel{padding:18px 16px 16px}}
   .diag-band{background:var(--light);border:1px solid #DBEAFE;border-radius:14px;padding:22px 20px;text-align:center;max-width:880px;margin:0 auto 28px}
   .diag-band h3{font-size:21px;line-height:1.3;color:var(--ink);margin:0 0 8px}
   .diag-band p{max-width:680px;margin:0 auto 14px;color:#334155;font-size:15.5px}
@@ -207,8 +239,8 @@
   <div class="wrap">
     <a class="logo" href="/"><img src="/assets/logo-tax-certeza.svg" alt="Tax Certeza" width="194" height="36"></a>
     <div class="nav-links">
-      <a href="#ejemplo">Ejemplo</a>
       <a href="#usos">Para qué sirve</a>
+      <a href="#ejemplo">Ejemplo</a>
       <a href="/herramientas/">Herramientas</a>
       <a href="/blog/">Recursos</a>
       <a href="/ayuda/">Ayuda</a>
@@ -237,34 +269,68 @@
   </div>
 </header>
 
-<section id="ejemplo" aria-labelledby="ejemplo-titulo">
-  <div class="wrap">
-    <h2 class="sec-title" id="ejemplo-titulo">Pruébalo antes de instalar</h2>
-    <p class="sec-sub">Con tus propios XML en el navegador, o en un video de 3 minutos.</p>
-    <div class="diag-band">
-      <h3>Diagnóstico de tu mes en 1 minuto</h3>
-      <p>Arrastra los XML del mes y ve al instante tu IVA estimado, proveedores en lista 69-B y PPD sin complemento. <b>Tus archivos no salen de tu equipo.</b></p>
-      <a class="btn btn-primary" href="/herramientas/diagnostico-del-mes/">Diagnosticar mi mes</a>
-      <p style="margin:12px auto 0;font-size:14.5px"><a href="/herramientas/diagnostico-del-mes/#ejemplo" style="color:var(--brand-d);text-decoration:underline">Ver ejemplo sin tus XML</a> · <a href="/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/" style="color:var(--brand-d);text-decoration:underline">Ver ejemplo de cierre en Excel</a></p>
-    </div>
-    <h3 class="video-tit" id="video">Video de 3 minutos: del CFDI a la declaración</h3>
-    <div style="position:relative;max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(15,23,42,.12)">
-      <iframe src="https://www.youtube-nocookie.com/embed/qWvfuWlqha4?rel=0" title="Tax Certeza: el cierre mensual de tus clientes, del CFDI a la declaración" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
-    </div>
-  </div>
-</section>
-
 <section id="usos" style="background:var(--bg)" aria-labelledby="usos-titulo">
   <div class="wrap">
-    <h2 class="sec-title" id="usos-titulo">Para qué sirve</h2>
-    <p class="sec-sub">Tres tareas del cierre de cada mes.</p>
-    <div class="steps tres">
-      <div class="step"><div class="n">1</div><h3>Encontrar diferencias en cobros y pagos</h3>
-        <p>Cruza los CFDI con el estado de cuenta del banco, incluso un pago que cubre varias facturas, y detecta lo que falta, como las facturas PPD sin su complemento de pago.</p></div>
-      <div class="step"><div class="n">2</div><h3>Ver de dónde sale cada impuesto</h3>
-        <p>IVA, ISR y DIOT con su memoria de cálculo: qué entró a la base, con qué fórmula, qué se excluyó y por qué, con el artículo de ley de cada número. Cualquier cifra se abre hasta sus comprobantes.</p></div>
-      <div class="step"><div class="n">3</div><h3>Preparar salidas revisables para CONTPAQi</h3>
-        <p>Pólizas en Excel listas para importar, con su cuadre verificado (Debe = Haber) antes de exportar, y la DIOT y la contabilidad electrónica en sus formatos oficiales.</p></div>
+    <h2 class="sec-title" id="usos-titulo">De hojas sueltas a un cierre auditable</h2>
+    <p class="sec-sub">El mismo cierre mensual, sin fórmulas rotas ni cajas negras.</p>
+    <div class="contraste">
+      <div class="panel antes">
+        <div>
+          <span class="panel-tag">Antes · Hojas manuales</span>
+          <div class="hojas">
+            <div class="hoja">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg>
+              <div><span class="arch">IVA_nov_v4_FINAL.xlsx</span><span>Fórmulas a mano y saldos sin origen</span></div>
+            </div>
+            <div class="hoja">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg>
+              <div><span class="arch">Banco_copia_rev2.xlsx</span><span>Cruces manuales contra PUE y PPD</span></div>
+            </div>
+            <div class="hoja">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg>
+              <div><span class="arch">DIOT_macro_vieja.xlsm</span><span>Rechazos en el TXT de 54 campos</span></div>
+            </div>
+            <div class="hoja">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg>
+              <div><span class="arch">EFOS_69B_manual.csv</span><span>Cotejo tardío, sin ley a la vista</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-pie"><span>Difícil de revisar · Sin rastro en auditoría</span></div>
+      </div>
+
+      <div class="puente" aria-hidden="true"><span>→</span></div>
+
+      <div class="panel despues">
+        <div>
+          <span class="panel-tag">Con Tax Certeza · Un solo flujo local</span>
+          <div class="flujo" aria-label="Flujo integrado: CFDI, Banco y 69-B hacia memoria de cálculo, UUID y ley, hasta CONTPAQi y DIOT">
+            <span>CFDI · Banco · 69-B</span><span class="sep">→</span><span>IVA · ISR</span><span class="sep">→</span><span>UUID + Ley</span><span class="sep">→</span><span>CONTPAQi · DIOT</span>
+          </div>
+          <div class="pilares">
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <div><b>Datos ordenados en un solo lugar</b><span>CFDI del SAT, estados de cuenta, 69-B y DIOT integrados en tu PC.</span></div>
+            </div>
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <div><b>Trazable al centavo</b><span>Doble clic en cualquier cifra para abrir los UUID exactos que la forman.</span></div>
+            </div>
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <div><b>Auditable sin sobrescribir</b><span>Memoria paso a paso; un mes ya declarado queda protegido y el ajuste va a complementaria.</span></div>
+            </div>
+            <div class="pilar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <div><b>Fundamento legal claro</b><span>Cada cálculo cita su artículo vigente de LIVA, LISR, CFF o RMF.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-pie">
+          <span>Pólizas cuadradas para CONTPAQi</span>
+          <a href="/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/">Ver memoria real →</a>
+        </div>
+      </div>
     </div>
     <details class="todas" id="funciones">
       <summary>Ver todas las funciones</summary>
@@ -316,6 +382,23 @@
         <p>Descarga verificada con firma digital y marcha atrás si algo sale mal. Una actualización nunca cambia una declaración ya emitida.</p></div>
     </div>
     </details>
+  </div>
+</section>
+
+<section id="ejemplo" aria-labelledby="ejemplo-titulo">
+  <div class="wrap">
+    <h2 class="sec-title" id="ejemplo-titulo">Pruébalo antes de instalar</h2>
+    <p class="sec-sub">Con tus propios XML en el navegador, o en un video de 3 minutos.</p>
+    <div class="diag-band">
+      <h3>Diagnóstico de tu mes en 1 minuto</h3>
+      <p>Arrastra los XML del mes y ve al instante tu IVA estimado, proveedores en lista 69-B y PPD sin complemento. <b>Tus archivos no salen de tu equipo.</b></p>
+      <a class="btn btn-primary" href="/herramientas/diagnostico-del-mes/">Diagnosticar mi mes</a>
+      <p style="margin:12px auto 0;font-size:14.5px"><a href="/herramientas/diagnostico-del-mes/#ejemplo" style="color:var(--brand-d);text-decoration:underline">Ver ejemplo sin tus XML</a> · <a href="/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/" style="color:var(--brand-d);text-decoration:underline">Ver ejemplo de cierre en Excel</a></p>
+    </div>
+    <h3 class="video-tit" id="video">Video de 3 minutos: del CFDI a la declaración</h3>
+    <div style="position:relative;max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(15,23,42,.12)">
+      <iframe src="https://www.youtube-nocookie.com/embed/qWvfuWlqha4?rel=0" title="Tax Certeza: el cierre mensual de tus clientes, del CFDI a la declaración" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
