@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.52",
+      "fecha": "2026-12-03",
+      "titulo": "Plataformas tecnológicas 625, validación REP y exportación CONTPAQi",
+      "puntos": [
+        "Reglas del régimen 625 (Plataformas Tecnológicas) con vigencia anual por ejercicio y control de anticipos del artículo 25 de la LISR en régimen 601.",
+        "Validación de complementos de pago (REP) en pesos y moneda extranjera: tasa de IVA frente a la factura PPD, parcialidades acumuladas y tope de efectivo.",
+        "IVA acreditable multitasa del artículo 5o., fracción IV en la DIOT y validación de contabilidad electrónica con esquemas XSD del SAT incluidos.",
+        "Conciliación bancaria ampliada para liquidaciones totales y parciales, y exportación de pólizas para CONTPAQi.",
+        "Descargas separadas para Windows: instalador de escritorio (.exe), paquete portátil (.zip) e instalador de servidor multi-puesto (Host)."
+      ]
+    },
+    {
       "version": "1.0.50",
       "fecha": "2026-11-20",
       "titulo": "IVA de inversiones, notas de crédito y proveedores 69-B",
