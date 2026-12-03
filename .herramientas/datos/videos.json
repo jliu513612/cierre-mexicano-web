@@ -1,0 +1,76 @@
+{
+  "_nota": "Videos reales de demostracion en Windows (@TaxCerteza) incrustados con carga bajo clic en /herramientas/. Al abrir la pagina no sale ninguna peticion externa; YouTube (modo sin cookies) solo se carga cuando la persona pulsa reproducir.",
+  "fecha_subida": "2026-12-03T15:30:00Z",
+  "videos": {
+    "lista-69b": {
+      "id": "5FVuYlPQtJY",
+      "duracion_iso": "PT1M19S",
+      "duracion_txt": "1 min 19 s",
+      "titulo": "Demo real: cómo cruza la lista 69-B (EFOS) antes del cierre mensual",
+      "descripcion": "Cruce automático de emisores de tus CFDI contra la lista 69-B del SAT, diferenciando presuntos y definitivos, con texto legal integrado en Tax Certeza."
+    },
+    "carga-batch-diot": {
+      "id": "4F_LEvNlgqk",
+      "duracion_iso": "PT1M9S",
+      "duracion_txt": "1 min 09 s",
+      "titulo": "Demo real: cómo arma la DIOT y el archivo TXT de 54 campos desde tus CFDI",
+      "descripcion": "Clasificación de proveedores nacionales y extranjeros por tasa, hoja de trabajo y exportación del archivo TXT de 54 campos desde tus XML recibidos en Tax Certeza."
+    },
+    "verificar-factura": {
+      "id": "8P1TA0WnTKc",
+      "duracion_iso": "PT1M21S",
+      "duracion_txt": "1 min 21 s",
+      "titulo": "Demo real: revisión de facturas PUE, PPD y flujo de cobros en el cierre mensual",
+      "descripcion": "Lectura de comprobantes emitidos y recibidos, conciliación contra estado de cuenta y cálculo de IVA e ISR provisional en Tax Certeza."
+    },
+    "iva-del-mes": {
+      "id": "pz8Fg_-2eEw",
+      "duracion_iso": "PT1M21S",
+      "duracion_txt": "1 min 21 s",
+      "titulo": "Demo real: cierre mensual de IVA, ISR provisional y DIOT sin dejar CONTPAQi",
+      "descripcion": "Recorrido real desde los CFDI hasta la memoria de cálculo en Excel con detalle por folio fiscal y la DIOT en Tax Certeza."
+    },
+    "diagnostico-del-mes": {
+      "id": "FitbHhv_AE8",
+      "duracion_iso": "PT1M25S",
+      "duracion_txt": "1 min 25 s",
+      "titulo": "Demo real: cierre fiscal mensual local en Windows con tus CFDI y e.firma en tu equipo",
+      "descripcion": "Revisión de CFDI, lista 69-B, complementos de pago, IVA, ISR provisional y DIOT directamente en tu computadora Windows con Tax Certeza."
+    },
+    "xml-a-excel": {
+      "id": "BTBMHP_Amqw",
+      "duracion_iso": "PT1M24S",
+      "duracion_txt": "1 min 24 s",
+      "titulo": "Demo real: de tus XML del SAT a memoria de cálculo en Excel por folio fiscal",
+      "descripcion": "Lectura de CFDI, filtro de PUE y PPD, cruce 69-B y exportación de memoria de cálculo en Excel con hojas Fundamentos y Soporte en Tax Certeza."
+    },
+    "valor-uma": {
+      "id": "BO5cf6_6kdo",
+      "duracion_iso": "PT59S",
+      "duracion_txt": "59 s",
+      "titulo": "Demo real: parámetros oficiales del DOF, UMA, actualización y recargos",
+      "descripcion": "Consulta de parámetros fiscales con vigencia y fuente oficial del DOF y cálculo de actualización y recargos en Tax Certeza."
+    },
+    "tipo-de-cambio": {
+      "id": "DxoXlXOwc50",
+      "duracion_iso": "PT53S",
+      "duracion_txt": "53 s",
+      "titulo": "Demo real: pedimentos de importación, tipo de cambio e IVA en la DIOT",
+      "descripcion": "Control mensual de pedimentos en vista previa, tipo de cambio, valor en aduana y reflejo del IVA de importación en la DIOT de Tax Certeza."
+    },
+    "validar-rfc": {
+      "id": "8WzoAvU9Aac",
+      "duracion_iso": "PT59S",
+      "duracion_txt": "59 s",
+      "titulo": "Demo real: agrupación de proveedores por RFC y tasa en tu DIOT mensual",
+      "descripcion": "Identificación de proveedores por RFC desde tus CFDI recibidos, desglose por tasa y control mensual de la DIOT en Tax Certeza."
+    },
+    "calendario-dia-17": {
+      "id": "iKkw9MQ7rVE",
+      "duracion_iso": "PT58S",
+      "duracion_txt": "58 s",
+      "titulo": "Demo real: control mensual de obligaciones y vencimientos del día 17",
+      "descripcion": "Seguimiento anual de IVA, ISR provisional y DIOT en el Centro de cumplimiento de Tax Certeza para registrar cada declaración presentada."
+    }
+  }
+}
