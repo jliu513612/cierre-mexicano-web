@@ -171,16 +171,18 @@
   @media(max-width:480px){.herr-grid{grid-template-columns:1fr}}
 
   /* Precios de referencia */
-  .precio-tabla-wrap{max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto;box-shadow:0 6px 24px rgba(15,23,42,.05)}
-  .precio-tabla{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
-  .precio-tabla thead th{background:#1E3A8A;color:#fff;font-weight:700;text-align:left;padding:13px 16px;font-size:13.5px;letter-spacing:.2px}
+  .precio-tabla-wrap{max-width:960px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow-x:auto;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+  .precio-tabla{width:100%;border-collapse:collapse;min-width:580px;font-size:15px}
+  .precio-tabla thead th{background:var(--light);color:var(--brand-d);font-weight:700;text-align:left;padding:13px 18px;font-size:13px;letter-spacing:.25px;border-bottom:1.5px solid #DBEAFE;white-space:nowrap}
   .precio-tabla thead th.num,.precio-tabla tbody td.num{text-align:right;white-space:nowrap}
-  .precio-tabla tbody td{padding:13px 16px;border-top:1px solid var(--line);color:#334155}
-  .precio-tabla tbody tr:nth-child(even){background:#F8FAFC}
-  .precio-tabla tbody td.plan{font-weight:800;color:var(--ink)}
-  .precio-tabla tbody td.anual{font-weight:800;color:var(--brand-d)}
+  .precio-tabla tbody td{padding:14px 18px;border-top:1px solid var(--line);color:#334155}
+  .precio-tabla tbody tr:first-child td{border-top:none}
+  .precio-tabla tbody tr:hover{background:#F8FAFC}
+  .precio-tabla tbody td.plan{font-weight:700;color:var(--ink)}
+  .precio-tabla tbody td.mensual{font-weight:700;color:var(--ink)}
+  .precio-tabla tbody td.anual{font-weight:800;color:var(--brand)}
   .precio-tabla tbody td.cot{color:var(--muted);font-style:italic;font-weight:600}
-  .precio-subnota{max-width:960px;margin:10px auto 0;font-size:13.5px;color:var(--muted);text-align:center}
+  .precio-subnota{max-width:960px;margin:12px auto 0;font-size:13.5px;color:var(--muted);text-align:center}
   .precio-info{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:22px auto 0}
   .precio-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
   .precio-card h3{font-size:14.5px;font-weight:800;color:var(--brand-d);text-transform:uppercase;letter-spacing:.35px;margin-bottom:12px}
@@ -512,8 +514,8 @@
             <th>Nivel</th>
             <th class="num">RFC</th>
             <th class="num">Estaciones o usuarios</th>
-            <th class="num">Pago mensual</th>
-            <th class="num">Pago anual</th>
+            <th class="num">Pago mensual (MXN)</th>
+            <th class="num">Pago anual (MXN)</th>
           </tr>
         </thead>
         <tbody>
@@ -521,35 +523,35 @@
             <td class="plan">Individual</td>
             <td class="num">1</td>
             <td class="num">1</td>
-            <td class="num">$350</td>
+            <td class="num mensual">$350</td>
             <td class="num anual">$3,499</td>
           </tr>
           <tr>
             <td class="plan">Despacho</td>
             <td class="num">hasta 5</td>
             <td class="num">3</td>
-            <td class="num">$700</td>
+            <td class="num mensual">$700</td>
             <td class="num anual">$6,999</td>
           </tr>
           <tr>
             <td class="plan">Despacho Plus</td>
             <td class="num">hasta 10</td>
             <td class="num">5</td>
-            <td class="num">$1,100</td>
+            <td class="num mensual">$1,100</td>
             <td class="num anual">$10,999</td>
           </tr>
           <tr>
             <td class="plan">Firma</td>
             <td class="num">hasta 20</td>
             <td class="num">10</td>
-            <td class="num">$1,900</td>
+            <td class="num mensual">$1,900</td>
             <td class="num anual">$18,999</td>
           </tr>
           <tr>
             <td class="plan">Firma Plus</td>
             <td class="num">hasta 50</td>
             <td class="num">20</td>
-            <td class="num">$3,200</td>
+            <td class="num mensual">$3,200</td>
             <td class="num anual">$31,999</td>
           </tr>
           <tr>
@@ -562,7 +564,7 @@
         </tbody>
       </table>
     </div>
-    <p class="precio-subnota">Pago anual: 12 meses de uso por el precio de 10. Estaciones de trabajo o usuarios: los que trabajan al mismo tiempo.</p>
+    <p class="precio-subnota"><b>Precios en pesos mexicanos (MXN).</b> Pago anual: 12 meses de uso por el precio de 10. Estaciones de trabajo o usuarios: los que trabajan al mismo tiempo.</p>
 
     <div class="precio-info">
       <div class="precio-card">
