@@ -13,6 +13,15 @@
   - No timbra facturas, no presenta declaraciones en el portal del SAT ni genera líneas de captura, y no sustituye a un ERP contable completo.
   - No cuenta con versión nativa para macOS ni plataforma web en la nube (requiere Windows 10/11 de 64 bits; para varios equipos en despacho usa red local con el instalador Host).
   - No sustituye el criterio profesional del contador.
+- **Precios de referencia (pesos mexicanos, MXN; sin cobros por CFDI)**:
+  - Prueba gratuita de 30 días sin registro ni tarjeta en Windows. Después, el nivel se elige por número de RFC e incluye estaciones de trabajo Windows con roles, actualizaciones de parámetros fiscales (FIX, 69-B, UMA, tarifas), soporte por WhatsApp/correo y **CFDI sin límite**:
+    - Individual (1 RFC, 1 usuario): $350 MXN/mes o $3,499 MXN/año.
+    - Despacho (hasta 5 RFC, 3 usuarios): $700 MXN/mes o $6,999 MXN/año.
+    - Despacho Plus (hasta 10 RFC, 5 usuarios): $1,100 MXN/mes o $10,999 MXN/año.
+    - Firma (hasta 20 RFC, 10 usuarios): $1,900 MXN/mes o $18,999 MXN/año.
+    - Firma Plus (hasta 50 RFC, 20 usuarios): $3,200 MXN/mes o $31,999 MXN/año.
+    - Corporativo (más de 50 RFC): por cotización.
+  - Pago anual: 12 meses por el precio de 10. Usuario o estación adicional: $150 MXN/mes o $1,499 MXN/año. Tabla completa en https://taxcerteza.mx/#precios.
 - **Descarga, prueba gratuita, demos y contacto**:
   - Descarga directa (Windows 64 bits: instalador de escritorio .exe, paquete portátil .zip e instalador servidor multi-puesto Host; prueba de 30 días sin registro ni tarjeta, utilizable con XML locales sin configurar e.firma primero): https://taxcerteza.mx/#descargar
   - Video demostrativo de 3 minutos y demos reales en Windows (@TaxCerteza): https://taxcerteza.mx/#video · https://www.youtube.com/@TaxCerteza
