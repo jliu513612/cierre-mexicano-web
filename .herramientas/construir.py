@@ -122,6 +122,39 @@ def pie_herramienta(nombre):
         '  </div>\n')
 
 
+def cargar_videos():
+    p = AQUI / "datos" / "videos.json"
+    if not p.exists():
+        return "", {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return d.get("fecha_subida", ""), d.get("videos", {})
+
+
+def bloque_video(nombre, v):
+    """Bloque de video real con carga bajo clic (0 peticiones externas al abrir la pagina)."""
+    vid = html.escape(v["id"], quote=True)
+    tit = html.escape(v["titulo"])
+    tit_q = html.escape(v["titulo"], quote=True)
+    dur = html.escape(v["duracion_txt"])
+    thumb = f"/herramientas/videos/{nombre}.jpg"
+    return (
+        '\n  <div class="video-demo-h">\n'
+        '    <div class="vdh-enc">\n'
+        '      <span class="vdh-etq">Demo real en Windows · Tax Certeza</span>\n'
+        f'      <span class="vdh-dur">{dur}</span>\n'
+        '    </div>\n'
+        f'    <h2>{tit}</h2>\n'
+        f'    <button type="button" class="vdh-marco" data-yt="{vid}" data-titulo="{tit_q}" aria-label="Reproducir video: {tit_q}">\n'
+        f'      <img src="{thumb}" width="960" height="540" alt="Vista previa: {tit_q}" loading="lazy">\n'
+        '      <span class="vdh-play" aria-hidden="true"></span>\n'
+        '    </button>\n'
+        '    <div class="vdh-pie">\n'
+        '      <span>Al reproducir se carga el video desde YouTube (modo sin cookies). Datos ficticios de demostración.</span>\n'
+        f'      <span><a href="https://youtu.be/{vid}" target="_blank" rel="noopener">Ver en YouTube</a> · <a href="/descargar/ir/descargar" rel="nofollow">Probar 30 días gratis</a></span>\n'
+        '    </div>\n'
+        '  </div>\n')
+
+
 # Datos de EJEMPLO del diagnostico del mes: un caso de los vectores INVENTADOS del IVA del mes (generados ejecutando la
 # cadena del programa con RFC inventados; ver extraer_del_producto.vectores_iva). Elegido porque tiene IVA a cargo, PPD
 # emitidas y recibidas sin complemento y pagos, y porque ninguna de sus contrapartes aparece en el listado 69-B real
@@ -249,6 +282,7 @@ def construir():
             raise SystemExit(f"{n}: sin @@NOMBRE_LISTA (lo usa la descripcion de /herramientas/)")
         _nombres.append(nl)
     v_uma["LISTA_HERRAMIENTAS"] = ", ".join(_nombres[:-1]) + " y " + _nombres[-1] if len(_nombres) > 1 else _nombres[0]
+    fecha_videos, mapa_videos = cargar_videos()
     base = (AQUI / "plantillas" / "base.html").read_text(encoding="utf-8")
     salidas = {}
     for nombre, ruta in PAGINAS.items():
@@ -264,6 +298,7 @@ def construir():
             if sin_tarjeta:
                 raise SystemExit(f"indice: sin tarjeta para {', '.join(sin_tarjeta)}")
         grafo = []
+        video = mapa_videos.get(nombre)
         if nombre == "indice":
             grafo.append({"@type": "CollectionPage", "name": s["TITULO_CORTO"], "url": SITIO + ruta, "description": s["DESCRIPCION"],
                           "inLanguage": "es-MX", "isPartOf": {"@type": "WebSite", "name": "Tax Certeza", "url": SITIO + "/"},
@@ -278,23 +313,49 @@ def construir():
             grafo.append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": sin_etiquetas(p), "acceptedAnswer": {"@type": "Answer", "text": sin_etiquetas(r)}}
                 for p, r in faq]})
+            if video:
+                grafo.append({
+                    "@type": "VideoObject",
+                    "name": video["titulo"],
+                    "description": video["descripcion"],
+                    "thumbnailUrl": f"{SITIO}/herramientas/videos/{nombre}.jpg",
+                    "uploadDate": fecha_videos,
+                    "duration": video["duracion_iso"],
+                    "embedUrl": f"https://www.youtube-nocookie.com/embed/{video['id']}",
+                    "contentUrl": f"https://www.youtube.com/watch?v={video['id']}",
+                    "inLanguage": "es-MX",
+                    "publisher": {"@type": "Organization", "name": "Tax Certeza", "url": SITIO},
+                })
         grafo.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITIO + r} for i, (n, r) in enumerate(migas)]})
         miga_html = '<nav class="migas" aria-label="Ruta de navegación"><ol>' + "".join(
             f'<li><a href="{r}">{n}</a></li>' if i < len(migas) - 1 else f'<li aria-current="page">{n}</li>'
             for i, (n, r) in enumerate(migas)) + "</ol></nav>"
         cuerpo = s["CUERPO"].replace("[[FAQ]]", faq_html).replace("[[MIGAS]]", miga_html)
+        if video:
+            marcador = '<section class="txt">'
+            pos_txt = cuerpo.find(marcador)
+            if pos_txt >= 0:
+                ins = pos_txt + len(marcador)
+                cuerpo = cuerpo[:ins] + bloque_video(nombre, video) + cuerpo[ins:]
+            else:
+                pos_sec = cuerpo.rfind("</section>")
+                if pos_sec >= 0:
+                    cuerpo = cuerpo[:pos_sec] + bloque_video(nombre, video) + cuerpo[pos_sec:]
         if nombre != "indice":
             # el pie «Fundamento y revision», igual en todas: va dentro de la ultima seccion, al final de la pagina
             i = cuerpo.rfind("</section>")
             if i < 0:
                 raise SystemExit(f"{nombre}: sin seccion donde poner el pie")
             cuerpo = cuerpo[:i] + pie_herramienta(nombre) + cuerpo[i:]
+        scripts = s.get("SCRIPTS", "")
+        if video:
+            scripts = (scripts + "\n" if scripts else "") + '<script src="/herramientas/video-herramienta.js" defer></script>'
         pagina = rellenar(base, {
             "TITULO": html.escape(s["TITULO"], quote=True), "DESCRIPCION": html.escape(s["DESCRIPCION"], quote=True), "RUTA": ruta,
             "JSONLD": json.dumps({"@context": "https://schema.org", "@graph": grafo}, ensure_ascii=False).replace("</", "<\\/"),
             "NAV_ACTUAL": ' aria-current="page"' if nombre == "indice" else "",
-            "CUERPO": cuerpo, "SCRIPTS": s.get("SCRIPTS", ""), "FORMULARIO": "" if nombre == "indice" else FORMULARIO,
+            "CUERPO": cuerpo, "SCRIPTS": scripts, "FORMULARIO": "" if nombre == "indice" else FORMULARIO,
         })
         if "[[" in pagina or "{{" in pagina or "@@" in pagina:
             raise SystemExit(f"{nombre}: quedaron marcadores sin rellenar")

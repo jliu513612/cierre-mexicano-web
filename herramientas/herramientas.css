@@ -262,3 +262,21 @@ footer .enl a{color:var(--brand);font-weight:600}
 .diag-bloque .lista-plana,.diag-fuera .lista-plana{overflow-wrap:anywhere}
 /* telefono: margen lateral de 16 px, el estandar del sitio, y la tarjeta de la herramienta con menos relleno */
 @media(max-width:480px){.wrap,.h-wrap{padding-left:16px;padding-right:16px}.tool{padding:18px 14px}.diag-bloque{padding:14px 12px}}
+
+/* Video demo real con carga bajo clic (0 peticiones externas al abrir la pagina) */
+.video-demo-h{margin:8px 0 26px;padding:18px 20px;background:#F8FAFC;border:1px solid #BFDBFE;border-radius:14px}
+.vdh-enc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.vdh-etq{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1E40AF;background:#DBEAFE;padding:3px 9px;border-radius:999px}
+.vdh-dur{font-size:12.5px;color:#64748B;font-weight:600}
+.video-demo-h h2{margin:0 0 12px!important;font-size:19px!important;line-height:1.3;color:#0F172A}
+.vdh-marco{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:#0F172A;cursor:pointer;box-shadow:0 4px 16px rgba(15,23,42,.12)}
+.vdh-marco img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease,opacity .2s ease}
+.vdh-marco:hover img{transform:scale(1.015);opacity:.92}
+.vdh-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:12px;background:rgba(15,23,42,.86);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background .15s ease,transform .15s ease}
+.vdh-play::before{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.vdh-marco:hover .vdh-play{background:#2563EB;transform:translate(-50%,-50%) scale(1.06)}
+.vdh-iframe-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0F172A;box-shadow:0 4px 16px rgba(15,23,42,.12)}
+.vdh-iframe-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vdh-pie{margin-top:10px;font-size:13px;color:#475569;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.vdh-pie a{color:#1E40AF;font-weight:600;text-decoration:underline}
+@media(max-width:600px){.video-demo-h{padding:14px 14px 16px}.video-demo-h h2{font-size:17px!important}}
