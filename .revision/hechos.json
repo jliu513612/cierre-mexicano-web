@@ -834,6 +834,107 @@
    "vigencia": "Texto vigente, última reforma del Código DOF 09-04-2026 (págs. 30-31); citado como criterio técnico en la DIOT",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
    "fecha_verificacion": "2026-12-01"
+  },
+  "lft-87": {
+   "cita": "Ley Federal del Trabajo, artículo 87",
+   "etiqueta": "Ley Federal del Trabajo, artículo 87 (aguinaldo anual mínimo de 15 días, pago antes del 20 de diciembre y parte proporcional)",
+   "cifras": [
+    "87",
+    "15",
+    "20",
+    "18",
+    "19",
+    "30",
+    "365",
+    "366"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 14-05-2026 (párrafo segundo reformado DOF 31-12-1975); en 2026 el 20 de diciembre cae en domingo",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "lisr-93-xiv-xv": {
+   "cita": "Ley del ISR, artículo 93, fracciones XIV y XV",
+   "etiqueta": "Ley del ISR, artículo 93, fracciones XIV y XV (gratificación anual exenta hasta 30 veces la UMA diaria; excedente gravado)",
+   "cifras": [
+    "93",
+    "30",
+    "15",
+    "1"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 13-11-2026; tope medido en UMA por Decreto constitucional DOF 27-01-2016",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "desindexacion-uma-2016": {
+   "cita": "Decreto en materia de desindexación del salario mínimo (DOF 27-01-2016), Artículo Tercero Transitorio",
+   "etiqueta": "Decreto constitucional de desindexación del salario mínimo (DOF 27-01-2016), Artículo Tercero Transitorio",
+   "cifras": [
+    "27",
+    "01",
+    "2016"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Publicado en el DOF el 27-01-2016; las referencias al salario mínimo como unidad de cuenta o medida en leyes federales se entienden referidas a la UMA",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5423663&fecha=27/01/2016",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "uma-2026": {
+   "cita": "INEGI, Valores de la Unidad de Medida y Actualización 2026 (DOF 09-01-2026)",
+   "etiqueta": "UMA 2026 publicada por el INEGI en el DOF ($117.31 diarios; tope de 30 UMA = $3,519.30)",
+   "cifras": [
+    "117.31",
+    "3,566.22",
+    "42,794.64",
+    "3,519.30",
+    "30",
+    "1",
+    "1o.",
+    "09",
+    "9",
+    "31",
+    "2026",
+    "2027"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Publicada en el DOF el 09-01-2026; vigente del 01-02-2026 al 31-01-2027",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778072&fecha=09/01/2026",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "lisr-96": {
+   "cita": "Ley del ISR, artículo 96",
+   "etiqueta": "Ley del ISR, artículo 96 (retención mensual de ISR sobre salarios y remisión al Reglamento para gratificación anual)",
+   "cifras": [
+    "96",
+    "17",
+    "5"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 13-11-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "rlisr-174": {
+   "cita": "Reglamento de la Ley del ISR, artículo 174",
+   "etiqueta": "Reglamento de la Ley del ISR, artículo 174 (procedimiento opcional de retención de ISR para gratificación anual: dividir entre 365 y multiplicar por 30.4)",
+   "cifras": [
+    "174",
+    "96",
+    "365",
+    "30.4",
+    "100"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma DOF 06-05-2016",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf",
+   "fecha_verificacion": "2026-12-03"
   }
  }
 }
