@@ -935,6 +935,90 @@
    "vigencia": "Texto vigente, última reforma DOF 06-05-2016",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/regley/Reg_LISR_060516.pdf",
    "fecha_verificacion": "2026-12-03"
+  },
+  "lisr-93-xiii": {
+   "cita": "Ley del ISR, artículo 93, fracción XIII",
+   "etiqueta": "Ley del ISR, artículo 93, fracción XIII (exención por separación de 90 UMA por año de servicio; fracción mayor a 6 meses cuenta como año completo)",
+   "cifras": [
+    "93",
+    "90",
+    "6",
+    "10,557.90"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 13-11-2026; tope medido en UMA por Decreto constitucional DOF 27-01-2016 (90 × $117.31 = $10,557.90 en 2026)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "lisr-95": {
+   "cita": "Ley del ISR, artículo 95",
+   "etiqueta": "Ley del ISR, artículo 95 (cálculo del ISR anual por pagos de separación: último sueldo mensual ordinario y tasa efectiva)",
+   "cifras": [
+    "95",
+    "152",
+    "100"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 13-11-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "lft-48-50": {
+   "cita": "Ley Federal del Trabajo, artículos 48 y 50",
+   "etiqueta": "Ley Federal del Trabajo, artículos 48 y 50 (indemnización de tres meses de salario y 20 días por año de servicio)",
+   "cifras": [
+    "48",
+    "50",
+    "3",
+    "20",
+    "90"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 14-05-2026 (art. 48 reformado DOF 01-05-2019; art. 50 fr. II reformada DOF 24-12-2024)",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "lft-162-486": {
+   "cita": "Ley Federal del Trabajo, artículos 162 y 486",
+   "etiqueta": "Ley Federal del Trabajo, artículos 162 y 486 (prima de antigüedad de 12 días por año, tope de dos salarios mínimos y 15 años en renuncia voluntaria)",
+   "cifras": [
+    "162",
+    "485",
+    "486",
+    "12",
+    "15",
+    "2"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Texto vigente, última reforma de la ley DOF 14-05-2026",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+   "fecha_verificacion": "2026-12-03"
+  },
+  "smg-2026": {
+   "cita": "CONASAMI, Resolución que fija los salarios mínimos vigentes a partir del 1 de enero de 2026 (DOF 09-12-2025)",
+   "etiqueta": "Salarios mínimos 2026 publicados en el DOF ($315.04 general, tope doble $630.08; $440.87 ZLFN, tope doble $881.74)",
+   "cifras": [
+    "315.04",
+    "630.08",
+    "440.87",
+    "881.74",
+    "2",
+    "1",
+    "09",
+    "9",
+    "12",
+    "2025",
+    "2026"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Publicada en el DOF el 09-12-2025; vigente a partir del 01-01-2026",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09/12/2025",
+   "fecha_verificacion": "2026-12-03"
   }
  }
 }
