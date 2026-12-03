@@ -4,8 +4,8 @@ export default {
   predeterminado: 'windows',
   archivos: {
     windows: {
-      version: '1.0.50',
-      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.50/TaxCerteza_1.0.50.zip',
+      version: '1.0.52',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.52/TaxCerteza_Setup_1.0.52.exe',
     },
     setup: {
       version: '1.0.52',
