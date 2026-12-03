@@ -22,6 +22,7 @@
 
 ## Recursos fiscales
 
+- [Aguinaldo 2026: fecha límite, cálculo proporcional y cuánto está exento de ISR](https://taxcerteza.mx/blog/aguinaldo-2026-como-se-calcula-y-cuanto-esta-exento-isr/): El aguinaldo 2026 equivale al menos a 15 días de salario y se paga antes del domingo 20 de diciembre. Tope exento de 30 UMA ($3,519.30) y retención de ISR con art. 96 o art. 174.
 - [Software para cierre fiscal mensual en México: local vs nube para CFDI, IVA y DIOT](https://taxcerteza.mx/blog/software-cierre-fiscal-mensual-local-vs-nube/): Comparativa práctica para contadores y despachos en México: Excel con macros, plataformas en la nube y programas locales en Windows para bajar CFDI, cruzar 69-B, calcular IVA e ISR y armar la DIOT de 54 campos.
 - [DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos](https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/): Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.
 - [Reforma fiscal 2027: qué cambia en la Ley del ISR y cómo prepararte](https://taxcerteza.mx/blog/reforma-fiscal-2027-que-propone-isr/): Decreto DOF 13-11-2026 (en vigor 01-01-2027): límite de deducciones con factor 0.9667 para personas morales con más de 50 millones, pérdidas al 50 % y nuevos límites del RESICO.
