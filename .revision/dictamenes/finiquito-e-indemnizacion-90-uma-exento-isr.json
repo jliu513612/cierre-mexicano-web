@@ -1,0 +1,39 @@
+{
+ "slug": "finiquito-e-indemnizacion-90-uma-exento-isr",
+ "huella": "953e8f5ace05c033bb3cc1f96ffbd4b557c11b8dd387d088f10b4a2a65eeaa22",
+ "fecha": "2026-12-03",
+ "puntajes": [
+  89,
+  93
+ ],
+ "puntaje": 91.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   95,
+   96,
+   96,
+   96,
+   88,
+   96,
+   97,
+   96,
+   98,
+   96,
+   90,
+   95
+  ],
+  "maquina": [
+   10,
+   20,
+   10,
+   10,
+   18,
+   8
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 0,
+ "leves_pendientes": []
+}

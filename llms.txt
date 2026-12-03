@@ -22,6 +22,7 @@
 
 ## Recursos fiscales
 
+- [Finiquito y liquidación 2026: exención de 90 UMA por año e ISR por separación](https://taxcerteza.mx/blog/finiquito-e-indemnizacion-90-uma-exento-isr/): Cuánto está exento de ISR en un finiquito o liquidación en 2026: 90 UMA ($10,557.90) por año de servicio, regla de más de 6 meses, prima de antigüedad topada a 2 salarios mínimos y retención con tasa del último sueldo.
 - [Aguinaldo 2026: fecha límite, cálculo proporcional y cuánto está exento de ISR](https://taxcerteza.mx/blog/aguinaldo-2026-como-se-calcula-y-cuanto-esta-exento-isr/): El aguinaldo 2026 equivale al menos a 15 días de salario y se paga antes del domingo 20 de diciembre. Tope exento de 30 UMA ($3,519.30) y retención de ISR con art. 96 o art. 174.
 - [Software para cierre fiscal mensual en México: local vs nube para CFDI, IVA y DIOT](https://taxcerteza.mx/blog/software-cierre-fiscal-mensual-local-vs-nube/): Comparativa práctica para contadores y despachos en México: Excel con macros, plataformas en la nube y programas locales en Windows para bajar CFDI, cruzar 69-B, calcular IVA e ISR y armar la DIOT de 54 campos.
 - [DIOT 2026: 5 errores en el archivo TXT de carga masiva y cómo corregirlos](https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/): Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.
