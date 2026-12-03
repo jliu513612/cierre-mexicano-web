@@ -32,10 +32,14 @@ test('descargas: la tabla solo apunta a archivos de los releases propios', async
   const tabla = (await T()).default;
   assert.ok(tabla.archivos[tabla.predeterminado], 'hay archivo predeterminado');
   for (const [k, d] of Object.entries(tabla.archivos)) {
-    assert.match(d.url, /^https:\/\/github\.com\/jliu513612\/taxcerteza-releases\/releases\/download\/v[\d.]+\/[\w.-]+\.zip$/, k);
+    assert.match(d.url, /^https:\/\/github\.com\/jliu513612\/taxcerteza-releases\/releases\/download\/v[\d.]+\/[\w.-]+\.(zip|exe)$/, k);
     assert.ok(d.url.includes('/v' + d.version + '/'), `${k}: la version de la tabla es la del archivo`);
   }
   const { destino } = await L();
+  for (const clave of ['setup', 'zip', 'host']) {
+    assert.equal(destino(tabla, clave).archivo, clave, `entrada independiente ${clave}`);
+    assert.equal(destino(tabla, clave).url, tabla.archivos[clave].url, `URL de ${clave}`);
+  }
   assert.equal(destino(tabla, 'https://malo.example/x.zip').url, tabla.archivos[tabla.predeterminado].url, 'la URL nunca sale de la peticion');
   assert.equal(destino(tabla, '__proto__').archivo, tabla.predeterminado);
 });

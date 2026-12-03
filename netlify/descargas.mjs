@@ -7,6 +7,18 @@ export default {
       version: '1.0.50',
       url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.50/TaxCerteza_1.0.50.zip',
     },
+    setup: {
+      version: '1.0.52',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.52/TaxCerteza_Setup_1.0.52.exe',
+    },
+    zip: {
+      version: '1.0.52',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.52/TaxCerteza_1.0.52.zip',
+    },
+    host: {
+      version: '1.0.52',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.52/TaxCerteza_Host_Setup_1.0.52.exe',
+    },
   },
   // La ACTUALIZACION EN UN CLIC del programa: /descargar/actualizacion/<version> (el url_zip del version.json firmado,
   // desde 1.0.50). Lista CERRADA por version: una version que no esta aqui da 404, y el programa cae a la descarga
@@ -15,5 +27,6 @@ export default {
   actualizaciones: {
     '1.0.49': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.49/TaxCerteza_1.0.49.zip',
     '1.0.50': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.50/TaxCerteza_1.0.50.zip',
+    '1.0.52': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.52/TaxCerteza_1.0.52.zip',
   },
 };
