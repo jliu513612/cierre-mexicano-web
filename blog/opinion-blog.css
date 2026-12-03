@@ -1,0 +1,24 @@
+.blog-opinion{max-width:720px;margin:0 auto 24px;padding:0 22px}
+.blog-opinion:empty{display:none}
+.blog-op-card{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:16px 20px}
+.blog-op-cab{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+.blog-op-pregunta{margin:0;font-size:14.5px;font-weight:700;color:#0F172A}
+.blog-op-botones{display:flex;gap:8px;flex-wrap:wrap}
+.blog-op-btn{background:#fff;border:1px solid #CBD5E1;color:#1E293B;font:600 13.5px/1.2 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:7px 12px;border-radius:8px;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.blog-op-btn:hover,.blog-op-btn:focus-visible{border-color:#2563EB;color:#1E40AF;background:#EFF6FF;outline:none}
+.blog-op-btn[aria-pressed="true"]{border-color:#2563EB;background:#DBEAFE;color:#1E40AF}
+.blog-op-forma{margin-top:14px;padding-top:14px;border-top:1px solid #E2E8F0}
+.blog-op-label{display:block;font-size:14px;font-weight:700;color:#0F172A;margin-bottom:6px}
+.blog-op-ta{width:100%;font:400 14.5px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:#0F172A;resize:vertical}
+.blog-op-ta:focus{outline:2px solid #2563EB;outline-offset:1px;border-color:#2563EB}
+.blog-op-nota{margin:6px 0 12px;font-size:12.5px;color:#64748B;line-height:1.45}
+.blog-op-trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.blog-op-acciones{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.blog-op-enviar{background:#2563EB;color:#fff;border:none;border-radius:8px;padding:8px 16px;font:700 13.5px/1.2 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+.blog-op-enviar:hover,.blog-op-enviar:focus-visible{background:#1E40AF}
+.blog-op-enviar:disabled{opacity:.6;cursor:default}
+.blog-op-cancelar{background:transparent;border:none;color:#64748B;font:600 13.5px/1.2 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;padding:8px 10px;cursor:pointer}
+.blog-op-cancelar:hover{color:#0F172A;text-decoration:underline}
+.blog-op-aviso{margin:8px 0 0;font-size:13px;color:#B91C1C;font-weight:600}
+.blog-op-estado{margin:0;font-size:14px;font-weight:600;color:#065F46}
+@media(max-width:560px){.blog-op-card{padding:14px 16px}.blog-op-cab{align-items:flex-start}}
