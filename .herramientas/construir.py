@@ -333,9 +333,11 @@ def construir():
             for i, (n, r) in enumerate(migas)) + "</ol></nav>"
         cuerpo = s["CUERPO"].replace("[[FAQ]]", faq_html).replace("[[MIGAS]]", miga_html)
         if video:
-            pos_prog = cuerpo.find('<div class="programa">')
-            if pos_prog >= 0:
-                cuerpo = cuerpo[:pos_prog] + bloque_video(nombre, video) + "\n  " + cuerpo[pos_prog:]
+            marcador = '<section class="txt">'
+            pos_txt = cuerpo.find(marcador)
+            if pos_txt >= 0:
+                ins = pos_txt + len(marcador)
+                cuerpo = cuerpo[:ins] + bloque_video(nombre, video) + cuerpo[ins:]
             else:
                 pos_sec = cuerpo.rfind("</section>")
                 if pos_sec >= 0:
