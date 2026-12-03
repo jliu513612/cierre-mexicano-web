@@ -1,0 +1,39 @@
+{
+ "slug": "aguinaldo-2026-como-se-calcula-y-cuanto-esta-exento-isr",
+ "huella": "736a8dadccadc2179be4df7dd4c65a4f2a8c6d9acedd00d3378e87ca9ed8ef71",
+ "fecha": "2026-12-03",
+ "puntajes": [
+  91,
+  92
+ ],
+ "puntaje": 91.5,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   95,
+   96,
+   96,
+   96,
+   88,
+   96,
+   97,
+   96,
+   98,
+   96,
+   90,
+   95
+  ],
+  "maquina": [
+   10,
+   20,
+   10,
+   10,
+   18,
+   8
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 0,
+ "leves_pendientes": []
+}
