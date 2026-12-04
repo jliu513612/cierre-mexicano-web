@@ -48,10 +48,10 @@ Las normas sin enlace a su propia página están en preparación; su texto ofici
 
 ## Cómo se mantiene al día
 
-- Un monitor revisa cada día las publicaciones del Diario Oficial de la Federación. Cuando una publicación nombra una de estas normas, la página de esa norma se marca «cambió el …, en revisión» hasta que la revisamos. El monitor no detecta por sí solo qué cambió en el texto: avisa de que una publicación nombra la norma, y la revisión la hacemos nosotros (última revisión del monitor registrada al generar esta página: 22/10/2026).
+- Un monitor revisa cada día las publicaciones del Diario Oficial de la Federación. Cuando una publicación nombra una de estas normas, la página de esa norma se marca «cambió el …, en revisión» hasta que la revisamos. El monitor no detecta por sí solo qué cambió en el texto: avisa de que una publicación nombra la norma, y la revisión la hacemos nosotros (última revisión del monitor registrada al generar esta página: 03/12/2026).
 - Cada norma muestra la fecha de nuestra última revisión, y cada artículo la fecha en que su extracto se cotejó con el texto oficial.
 - 11 citas de las explicaciones están en revisión y se muestran así, no como afirmadas.
 
 ---
 
-*Página generada el 22/10/2026.*
+*Página generada el 04/12/2026.*

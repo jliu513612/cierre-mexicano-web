@@ -56,3 +56,22 @@ test('cada fichero generado coincide con su sello; ninguno sobra ni falta', () =
     '(manual/escenas del producto, o .ayuda/fuente/conceptos.json para los titulos), se regenera y se vuelve a sellar con ' +
     '.ayuda/sellar.py:\n  ' + malas.join('\n  '));
 });
+
+test('el manual /ayuda/ (sellado y publicado) corresponde a la misma version que version.json', () => {
+  const raiz = path.join(AQUI, '..');
+  const manifiesto = JSON.parse(fs.readFileSync(path.join(raiz, 'version.json'), 'utf8'));
+  assert.match(String(manifiesto.version || ''), /^\d+\.\d+\.\d+$/, 'version.json no declara una version valida');
+  assert.match(String((sello.producto && sello.producto.version) || ''), /^\d+\.\d+\.\d+$/,
+    'falta producto.version en .ayuda/SELLO.json: vuelve a sellar con .ayuda/sellar.py --producto <checkout>');
+  assert.equal(sello.producto.sin_commitear, false,
+    'el sello de /ayuda/ no puede salir de un checkout del producto con cambios sin commitear');
+  assert.equal(sello.producto.version, manifiesto.version,
+    `el manual /ayuda/ esta sellado para ${sello.producto.version} y el sitio publica ${manifiesto.version}: ` +
+    `regenera /ayuda/ desde el commit de ${manifiesto.version}, vuelve a sellar con .ayuda/sellar.py y reconstruye ayuda/`);
+  const portada = fs.readFileSync(path.join(raiz, 'ayuda', 'index.html'), 'utf8');
+  const m = /<meta\b[^>]*\bname="taxcerteza:ayuda-version"[^>]*\bcontent="([^"]+)"/.exec(portada)
+    || /<meta\b[^>]*\bcontent="([^"]+)"[^>]*\bname="taxcerteza:ayuda-version"/.exec(portada);
+  assert.ok(m, 'ayuda/index.html no declara <meta name="taxcerteza:ayuda-version"> (reconstruye ayuda/ con Docusaurus)');
+  assert.equal(m[1], manifiesto.version,
+    `ayuda/index.html esta construido para ${m[1]} y el sitio publica ${manifiesto.version}: reconstruye ayuda/ con Docusaurus`);
+});

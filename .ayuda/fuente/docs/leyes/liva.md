@@ -11,13 +11,13 @@ description: "Artículos de la Ley del Impuesto al Valor Agregado en que se apoy
 **Última reforma:** DOF 12-11-2021 · texto vigente para 2026  
 **Revisado por nosotros:** 14/10/2026
 
-:::note Al día
-El monitor diario del Diario Oficial no ha señalado publicaciones que nombren esta ley desde nuestra revisión del 14/10/2026 (última revisión del monitor registrada al generar esta página: 22/10/2026).
+:::caution Cambió el 20/11/2026, en revisión
+El Diario Oficial publicó «DOF: Oficio 700 04 00 00 00 2026-117 mediante el cual se da a conocer el listado de Prestadores de Servicios Digitales Inscri». [Ver la publicación](https://dof.gob.mx/nota_detalle.php?codigo=5804502&fecha=20/11/2026). Mientras la revisamos, lo de esta página puede no reflejar el cambio.
 :::
 
 Esta página reúne los artículos de la ley que usan los cálculos del programa. El resumen de cada uno solo dice lo que dice el texto, sin interpretarlo; lo que vale es el texto oficial del enlace. No sustituye la asesoría de un contador.
 
-16 artículos · 35 explicaciones de cálculo los citan. [Qué norma usa cada cálculo](./mapa.md) · [Todas las leyes](./index.md)
+18 artículos · 35 explicaciones de cálculo los citan. [Qué norma usa cada cálculo](./mapa.md) · [Todas las leyes](./index.md)
 
 ## Artículo 1o.
 
@@ -29,8 +29,8 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [IVA causado total por tasa: 16% y 8% de región fronteriza](../calculos/iva-022.md) — *cita en revisión*
-- [Tasas de IVA aplicables: 16%, 8% fronteriza, 0% y exento](../calculos/iva-035.md) — *cita en revisión*
+- [IVA causado total por tasa: 16 % y 8 % de IVA en la frontera](../calculos/iva-022.md) — *cita en revisión*
+- [Tasa 0 de IVA, 16 %, 8 % en la frontera y exento: tasas aplicables](../calculos/iva-035.md) — *cita en revisión*
 
 ## Artículo 1o.-A
 
@@ -42,12 +42,12 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [Entero del IVA retenido a terceros en renglón aparte](../calculos/iva-064.md)
-- [IVA neto propio (causado menos acreditable) en el expediente anual](../calculos/dec-027.md) — *cita en revisión*
-- [IVA retenido al proveedor en pagos en parcialidades](../calculos/iva-011.md)
+- [IVA a pagar en el expediente anual: IVA neto propio (causado menos acreditable)](../calculos/dec-027.md) — *cita en revisión*
 - [Monto de IVA a pagar en el mes](../calculos/iva-025.md)
+- [Retención de IVA a terceros: entero en renglón aparte](../calculos/iva-064.md)
+- [Retención de IVA al proveedor en pagos en parcialidades](../calculos/iva-011.md)
+- [Retención de IVA de dos terceras partes a personas físicas](../calculos/iva-040.md)
 - [Retención de IVA del 4% en autotransporte de carga](../calculos/iva-039.md)
-- [Retención de dos terceras partes del IVA a personas físicas](../calculos/iva-040.md)
 - [Tasas de retención de IVA e ISR esperadas](../calculos/iva-037.md)
 
 ## Artículo 1o.-B
@@ -60,10 +60,10 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [Complementos de pago cobrados en un mes anterior al declarado](../calculos/iva-012.md)
-- [Complementos de pago de proveedor pagados en otro mes](../calculos/iva-013.md)
-- [Complementos timbrados después pero pagados en el mes declarado](../calculos/iva-014.md)
-- [Diferencia por registrar el REP en su fecha de pago](../calculos/dec-032.md) — *cita en revisión*
+- [Complemento de pago cobrado en un mes anterior al declarado](../calculos/iva-012.md)
+- [Complemento de pago de proveedor pagado en otro mes](../calculos/iva-013.md)
+- [Complemento de pago timbrado después pero pagado en el mes declarado](../calculos/iva-014.md)
+- [Complemento de pago: diferencia por registrarlo en su fecha de pago](../calculos/dec-032.md) — *cita en revisión*
 - [IVA causado en facturas emitidas de contado (PUE)](../calculos/iva-001.md)
 - [IVA causado por cobros con complemento de pago (REP)](../calculos/iva-008.md)
 - [IVA de facturas emitidas en parcialidades (PPD): se causa al cobrar](../calculos/iva-005.md)
@@ -74,8 +74,8 @@ Todavía no tenemos este artículo archivado y cotejado con el texto oficial: co
 
 **Dónde se usa:**
 
-- [IVA causado total por tasa: 16% y 8% de región fronteriza](../calculos/iva-022.md) — *cita en revisión*
-- [Tasas de IVA aplicables: 16%, 8% fronteriza, 0% y exento](../calculos/iva-035.md) — *cita en revisión*
+- [IVA causado total por tasa: 16 % y 8 % de IVA en la frontera](../calculos/iva-022.md) — *cita en revisión*
+- [Tasa 0 de IVA, 16 %, 8 % en la frontera y exento: tasas aplicables](../calculos/iva-035.md) — *cita en revisión*
 
 ## Artículo 4o.
 
@@ -101,16 +101,36 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [Cargos sin factura: los que requieren CFDI y los que no](../calculos/ope-040.md)
-- [Diferencia de IVA acreditable por pedimentos registrados tarde](../calculos/dec-035.md) — *cita en revisión*
+- [Declaración complementaria: IVA acreditable de pedimentos registrados tarde](../calculos/dec-035.md) — *cita en revisión*
+- [Gastos en efectivo deducibles: IVA no acreditable por pagos de más de $2,000](../calculos/iva-016.md)
+- [Gastos en efectivo deducibles: pagos de más de $2,000 con complemento de pago](../calculos/iva-017.md)
+- [Gastos no deducibles: cargos sin factura que requieren CFDI y los que no](../calculos/ope-040.md)
+- [Gastos no deducibles: registro de un cargo como no deducible](../calculos/ope-046.md)
 - [IVA acreditable de facturas de proveedor de contado (PUE)](../calculos/iva-006.md)
 - [IVA acreditable de facturas de proveedor en parcialidades (PPD)](../calculos/iva-007.md)
 - [IVA acreditable del pedimento de importación](../calculos/ope-002.md) — *cita en revisión*
 - [IVA acreditable por pagos con complemento de pago (REP)](../calculos/iva-010.md)
-- [IVA no acreditable por pagos en efectivo mayores a $2,000](../calculos/iva-016.md)
 - [Importes exentos o no objeto de IVA en la factura](../calculos/iva-003.md)
-- [Pagos en efectivo mayores a $2,000 con complemento de pago](../calculos/iva-017.md)
-- [Registro de un cargo como no deducible](../calculos/ope-046.md)
+
+## Artículo 5o.-A
+
+> se modifique en más de un 3% la proporción mencionada en dicha disposición, se deberá ajustar el acreditamiento
+
+Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)) el 14/11/2026.
+
+**Dónde se usa:**
+
+- Ningún cálculo publicado lo cita todavía; está archivado porque el programa lo usa como referencia.
+
+## Artículo 5o.-B
+
+> podrán acreditar el impuesto al valor agregado que les haya sido trasladado al realizar erogaciones por la adquisición de bienes, adquisición de servicios o por el uso o goce temporal de bienes o el pagado en su importación, en la cantidad que resulte de aplicar al impuesto mencionado la proporción que el valor de las […]
+
+Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)) el 14/11/2026.
+
+**Dónde se usa:**
+
+- Ningún cálculo publicado lo cita todavía; está archivado porque el programa lo usa como referencia.
 
 ## Artículo 5o.-D
 
@@ -122,10 +142,10 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [Diferencia de IVA por facturas timbradas tarde en un mes cerrado](../calculos/dec-033.md)
-- [IVA neto propio (causado menos acreditable) en el expediente anual](../calculos/dec-027.md) — *cita en revisión*
-- [IVA neto propio del mes](../calculos/iva-023.md)
-- [Impuestos del mes agendados al día 17](../calculos/flu-013.md)
+- [Declaración complementaria: diferencia de IVA por facturas timbradas tarde](../calculos/dec-033.md)
+- [Declaración mensual SAT: impuestos del mes agendados al día 17](../calculos/flu-013.md)
+- [IVA a pagar en el expediente anual: IVA neto propio (causado menos acreditable)](../calculos/dec-027.md) — *cita en revisión*
+- [IVA a pagar: IVA neto propio del mes](../calculos/iva-023.md)
 - [Monto de IVA a pagar en el mes](../calculos/iva-025.md)
 
 ## Artículo 6o.
@@ -134,17 +154,19 @@ Todavía no tenemos este artículo archivado y cotejado con el texto oficial: co
 
 **Dónde se usa:**
 
+- [IVA a favor: saldo para meses siguientes](../calculos/iva-026.md)
 - [Monto de IVA a pagar en el mes](../calculos/iva-025.md)
-- [Saldo a favor de IVA para meses siguientes](../calculos/iva-026.md)
 
 ## Artículo 7o.
 
-Todavía no tenemos este artículo archivado y cotejado con el texto oficial: consúltalo en el [texto de la ley](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)).
+> Artículo 7o.- El contribuyente que reciba la devolución de bienes enajenados, otorgue descuentos o bonificaciones o devuelva los anticipos o los depósitos recibidos, con motivo de la realización de actividades gravadas por esta Ley, deducirá en la siguiente o siguientes declaraciones de pago del mes de calendario que […]
+
+Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)) el 12/11/2026.
 
 **Dónde se usa:**
 
-- [Notas de crédito emitidas y aplicación de anticipos en el IVA causado](../calculos/iva-028.md)
-- [Notas de crédito recibidas y anticipos en el IVA acreditable](../calculos/iva-029.md)
+- [Nota de crédito emitida y aplicación de anticipos en el IVA causado](../calculos/iva-028.md)
+- [Nota de crédito recibida y anticipos en el IVA acreditable](../calculos/iva-029.md)
 
 ## Artículo 11
 
@@ -172,7 +194,7 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 **Dónde se usa:**
 
-- [IVA retenido por plataformas digitales](../calculos/isr-046.md)
+- [Plataformas digitales (SAT): IVA retenido](../calculos/isr-046.md)
 
 ## Artículo 24
 
@@ -213,7 +235,9 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 ## Artículo 32
 
-Todavía no tenemos este artículo archivado y cotejado con el texto oficial: consúltalo en el [texto de la ley](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)).
+> VIII. Proporcionar mensualmente a las autoridades fiscales, a través de los medios y formatos electrónicos que señale el Servicio de Administración Tributaria, la información correspondiente sobre el pago, retención, acreditamiento y traslado del impuesto al valor agregado en las operaciones con sus proveedores […]
+
+Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBiblio/pdf/LIVA.pdf) ([ficha de reformas](https://www.diputados.gob.mx/LeyesBiblio/ref/liva.htm)) el 03/11/2026.
 
 **Dónde se usa:**
 
@@ -225,4 +249,4 @@ Todavía no tenemos este artículo archivado y cotejado con el texto oficial: co
 
 ---
 
-*Página generada el 22/10/2026 desde el registro de artículos cotejados.*
+*Página generada el 04/12/2026 desde el registro de artículos cotejados.*
