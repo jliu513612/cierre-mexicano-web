@@ -733,6 +733,22 @@ async function main() {
     await p.cerrar();
   }
 
+  console.log('V. actualizacion y recargos SAT');
+  {
+    recibidos.length = 0; modo = 'OK';
+    p = await abrir('/herramientas/actualizacion-y-recargos/');
+    await p.teclea('#rec-monto', '40000');
+    await p.pon('#rec-debio', '2026-03-17');
+    await p.pon('#rec-pago', '2026-08-15');
+    await p.pulsa('#f-recargos button[type=submit]');
+    await esperaTexto(p, '#res-recargos', x => x.includes('Total a pagar estimado'));
+    const t = await p.texto('#res-recargos');
+    exige(t.includes('$44,400.43') && t.includes('1.0059') && t.includes('10.35%'), `actualizacion y recargos 2026: ${t.slice(0, 120)}`);
+    exige((await p.texto('#res-recargos .op-pregunta')) === '¿Te sirvió este resultado?', 'actualizacion y recargos muestra la opinion');
+    exige(recibidos.length === 0 && p.excepciones() === 0 && (await p.violaciones()) === '', 'actualizacion y recargos no envia nada, sin excepciones ni violaciones');
+    await p.cerrar();
+  }
+
   console.log('M. usos de las herramientas: cuentan al ejecutar, una vez por accion y sin datos');
   {
     // en todo lo anterior se ejecutaron todas las herramientas: cada envio de uso lleva SOLO {herramienta, n}
@@ -770,7 +786,7 @@ async function main() {
   recibidos.length = 0;
   const articulo = '/blog/' + fs.readdirSync(path.join(RAIZ, 'blog')).filter(d => fs.existsSync(path.join(RAIZ, 'blog', d, 'index.html')))[0] + '/';
   for (const [ruta, pasos] of [
-    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/aguinaldo/', null], ['/herramientas/carga-batch-diot/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
+    ['/', null], ['/blog/', null], [articulo, null], ['/herramientas/', null], ['/herramientas/verificar-factura/', null], ['/herramientas/xml-a-excel/', null], ['/herramientas/aguinaldo/', null], ['/herramientas/carga-batch-diot/', null], ['/herramientas/actualizacion-y-recargos/', null], ['/herramientas/lista-69b/', null], ['/herramientas/factura-con-retenciones/', null], ['/herramientas/calendario-dia-17/', null], ['/herramientas/iva-del-mes/', null],
     ['/herramientas/validar-rfc/', async q => { await q.teclea('#rfc', 'EKU9003173C9'); await q.pulsa('#f-rfc button[type=submit]'); await q.pulsa('#res-rfc .op-botones button:nth-child(1)'); }],
     ['/herramientas/valor-uma/', async q => { await q.teclea('#cantidad', '25'); await q.pulsa('#f-uma button[type=submit]'); await q.pulsa('#res-uma .op-botones button:nth-child(1)'); }],
     ['/herramientas/complemento-de-pago/', async q => { await q.pon('#fecha-pago', '2026-03-17'); await q.pulsa('#f-plazo button[type=submit]'); await q.pulsa('#res-plazo .op-botones button:nth-child(1)'); }],

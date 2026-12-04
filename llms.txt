@@ -67,6 +67,7 @@
 - [Convertir XML a Excel (CFDI del SAT): varios archivos en tu navegador](https://taxcerteza.mx/herramientas/xml-a-excel/): Para convertir XML a Excel sin subir tus facturas, arrastra hasta 500 CFDI del SAT en tu navegador y descarga un CSV listo con UUID, RFC e IVA.
 - [Calcular aguinaldo 2026: proporcional y exento de ISR](https://taxcerteza.mx/herramientas/aguinaldo/): Para calcular aguinaldo 2026 en México: estima el monto completo o proporcional (LFT art. 87) y cuánto queda exento hasta 30 UMA (LISR art. 93).
 - [Carga batch DIOT 2026 (54 campos): TXT sin macros](https://taxcerteza.mx/herramientas/carga-batch-diot/): Carga batch DIOT 2026 (54 campos) para la nueva plataforma del SAT: valida tu TXT o convierte Excel/CSV a TXT en tu navegador, sin macros ni subir datos.
+- [Calculadora de actualización y recargos SAT 2026: INPC y tasa 2.07%](https://taxcerteza.mx/herramientas/actualizacion-y-recargos/): Calculadora de actualización y recargos SAT 2026 en México: calcula factor de actualización con INPC oficial del DOF (CFF art. 17-A) y recargos al 2.07% mensual en 2026 o 1.47% en 2018-2025 (CFF art. 21).
 
 ## Sitio
 

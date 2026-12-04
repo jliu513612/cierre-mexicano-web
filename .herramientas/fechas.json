@@ -1,7 +1,11 @@
 {
  "/herramientas/": {
-  "fecha": "2026-12-01",
-  "huella": "431411d03b5c4c55b6dbb9dd8841d4cf0d482f730d040ed101b67519635d6210"
+  "fecha": "2026-12-04",
+  "huella": "e2591bf0e8a3c10480a0f8dcf6ed5e38271eed68f5a9228bc4cf3b1f8bbc6935"
+ },
+ "/herramientas/actualizacion-y-recargos/": {
+  "fecha": "2026-12-04",
+  "huella": "b1c0bd8076d9e3c102dcae6cd5f6ebb23964f0450236727177924f98f2538c6e"
  },
  "/herramientas/aguinaldo/": {
   "fecha": "2026-12-04",

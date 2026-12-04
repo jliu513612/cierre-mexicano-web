@@ -40,6 +40,8 @@
       'El programa incluye la UMA, el salario mínimo, las tarifas y el subsidio con su fuente en el DOF y su vigencia.'],   // [parametros]
     'carga-batch-diot': ['Aquí preparaste o revisaste una carga batch DIOT.',
       'El programa arma la DIOT de 54 campos desde tus CFDI recibidos con vista previa por proveedor, desglose por UUID y exportación a TXT.'],   // [cierre-mensual]
+    'actualizacion-y-recargos': ['Aquí calculaste actualización y recargos de un pago extemporáneo.',
+      'El programa trae la serie del INPC con fechas del DOF y calcula actualización y recargos desde Declaraciones.'],   // [recargos]
   };
 
   // Condiciones de la prueba integrada de 1.0.48, MEDIDAS en el programa (license_gate.PRUEBA_DIAS = 30; entra sola al

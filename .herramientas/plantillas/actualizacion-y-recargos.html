@@ -1,0 +1,129 @@
+@@TITULO
+Calculadora de actualización y recargos SAT 2026: INPC y tasa 2.07% | Tax Certeza
+@@TITULO_CORTO
+Actualización y recargos SAT (INPC y mora)
+@@NOMBRE_LISTA
+calculadora de actualización y recargos
+@@MIGA
+Actualización y recargos
+@@DESCRIPCION
+Calculadora de actualización y recargos SAT 2026 en México: calcula factor de actualización con INPC oficial del DOF (CFF art. 17-A) y recargos al 2.07% mensual en 2026 o 1.47% en 2018-2025 (CFF art. 21).
+@@SCRIPTS
+<script src="/herramientas/actualizacion-y-recargos/inpc-datos.js" defer></script>
+<script src="/herramientas/actualizacion-y-recargos/recargos.js" defer></script>
+<script src="/herramientas/opinion.js" defer></script>
+<script src="/herramientas/uso.js" defer></script>
+<script src="/herramientas/cta.js" defer></script>
+<script src="/herramientas/actualizacion-y-recargos/pagina.js" defer></script>
+@@FAQ
+P: ¿Cuál es la tasa mensual de recargos del SAT en 2026 y 2027?
+R: En 2026 y 2027 la tasa de recargos por mora es 2.07% por cada mes o fracción de atraso. Sale de incrementar en 50% la tasa de prórroga del 1.38% mensual fijada en el artículo 11, fracción I, de la Ley de Ingresos de la Federación (CFF artículo 21). De 2018 a 2025 la tasa de mora fue 1.47% mensual.
+P: ¿Cómo se calcula el factor de actualización con el INPC?
+R: Se divide el INPC del mes anterior al pago entre el INPC del mes anterior al que correspondía pagar, truncado al diezmilésimo (cuatro decimales) y con piso de 1.0000 si resulta menor a uno (CFF artículo 17-A). Cuando el INPC del mes anterior al pago aún no se publica en el DOF, se utiliza el último índice mensual publicado.
+P: ¿Por qué un pago un día tarde genera recargos pero no actualización?
+R: Porque el artículo 17-A del CFF señala que las contribuciones no se actualizan por fracciones de mes, mientras el artículo 21 causa recargos por cada mes o fracción a partir del día en que vencía el pago. Un día de atraso dentro del mismo mes da factor 1.0000 y un mes de recargos.
+P: ¿Qué pasa si el adeudo cruza de 2025 a 2026?
+R: Conforme al artículo 21 del CFF se suma la tasa vigente en cada año para cada mes o fracción transcurrido. Los meses de mora que inician en 2025 pagan 1.47% cada uno y los que inician en 2026 pagan 2.07% cada uno, aplicados sobre el monto ya actualizado.
+@@CUERPO
+[[MIGAS]]
+<header class="cab">
+  <h1>Calculadora de actualización y recargos SAT 2026</h1>
+  <p class="lead">Usa esta calculadora de actualización y recargos para determinar el factor de actualización con la serie oficial del INPC (CFF artículo 17-A) y los recargos por mora al 2.07% mensual en 2026 y 2027 o 1.47% en 2018 a 2025 (CFF artículo 21), directo en tu navegador.</p>
+</header>
+
+<section class="tool" aria-labelledby="t-recargos">
+  <h2 id="t-recargos">Calcular actualización y recargos por pago extemporáneo</h2>
+  <form id="f-recargos" novalidate>
+    <div class="fila">
+      <div class="campo">
+        <label for="rec-monto">Contribución omitida o diferencia a pagar (pesos)</label>
+        <input id="rec-monto" name="monto" type="text" inputmode="decimal" autocomplete="off" placeholder="40,000.00" required>
+        <p class="ayuda">Importe histórico original o diferencia de una declaración complementaria.</p>
+      </div>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="rec-debio">Fecha en que vencía el pago original</label>
+        <input id="rec-debio" name="fechaDebio" type="date" value="2026-03-17" min="2018-02-01" max="2027-12-31" required>
+        <p class="ayuda">Usa el vencimiento efectivo del día 17 (o el siguiente día hábil).</p>
+      </div>
+      <div class="campo">
+        <label for="rec-pago">Fecha en que se realiza el pago</label>
+        <input id="rec-pago" name="fechaPago" type="date" value="2026-11-20" min="2018-02-01" max="2027-12-31" required>
+        <p class="ayuda">Define el último INPC publicado aplicable y el número de meses o fracción.</p>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="btn btn-primary" type="submit">Calcular actualización y recargos</button>
+    </div>
+  </form>
+  <div class="res" id="res-recargos" role="status" aria-live="polite"></div>
+  <noscript><p class="aviso">Esta herramienta necesita JavaScript para calcular actualización y recargos en tu navegador.</p></noscript>
+  <p class="privado"><b>Los datos que escribes no salen de tu equipo.</b> El cálculo ocurre por completo en tu navegador con la serie oficial del INPC publicada por el INEGI en el DOF; esta página no guarda importes ni fechas en ningún servidor. Si opinas sobre el resultado, se envía solo tu voto, el tipo de resultado y el comentario que escribas.</p>
+  <p class="ayuda">Herramientas relacionadas para preparar una complementaria: <a href="/herramientas/calendario-dia-17/">calendario del día 17</a>, <a href="/herramientas/iva-del-mes/">IVA del mes</a>, <a href="/herramientas/carga-batch-diot/">carga batch DIOT</a> y <a href="/herramientas/diagnostico-del-mes/">diagnóstico del mes</a>.</p>
+</section>
+
+<section class="txt">
+  <h2>Tasas oficiales de recargos por mora (2018 a 2027)</h2>
+  <p>Conforme al artículo 21 del CFF, la tasa de recargos por mora se obtiene incrementando en 50% la tasa de prórroga que fija la Ley de Ingresos de la Federación de cada año, redondeada a la centésima. Cuando un atraso cruza de un ejercicio a otro, la calculadora suma la tasa de cada mes según el año en que inicia.</p>
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ejercicios</th>
+          <th scope="col">Tasa de prórroga (LIF)</th>
+          <th scope="col">Tasa de mora mensual (CFF art. 21)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">2018 a 2025</th><td>0.98% mensual</td><td>1.47% mensual</td></tr>
+        <tr><th scope="row">2026</th><td>1.38% mensual (LIF 2026 art. 11 fr. I)</td><td>2.07% mensual</td></tr>
+        <tr><th scope="row">2027</th><td>1.38% mensual (LIF 2027 art. 11 fr. I)</td><td>2.07% mensual</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Qué hace y qué no</h2>
+  <div class="dos">
+    <div>
+      <h3>Sí hace</h3>
+      <ul>
+        <li>Calcula el factor de actualización truncado al diezmilésimo con la serie oficial del INPC (enero de 2018 a octubre de 2026) y aplica el piso de 1.0000 en caso de deflación.</li>
+        <li>Aplica el segundo párrafo del artículo 17-A del CFF cuando en la fecha de pago aún no se publica el INPC del mes anterior.</li>
+        <li>Cuenta los recargos por mes o fracción exacto según fechas calendario, combinando automáticamente las tasas de 2018-2025 (1.47%) y 2026-2027 (2.07%) sobre el monto actualizado.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>No hace</h3>
+      <ul>
+        <li>No calcula multas ni gastos de ejecución ni programas de reducción de recargos (esos trámites requieren validación directa en el portal del SAT).</li>
+        <li>No estima índices del INPC que todavía no se han publicado en el DOF (si falta un índice futuro, se detiene y avisa).</li>
+        <li>No sustituye el cómputo de prescripción, plazos prorrogados por el sexto dígito del RFC ni el criterio del contador en casos controvertidos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Cómo se calcula paso a paso</h2>
+  <ol>
+    <li>Divide el INPC del mes anterior al pago entre el INPC del mes anterior a la fecha límite, truncado a cuatro decimales (si es menor a 1, aplica 1.0000).</li>
+    <li>Multiplica la contribución omitida por ese factor para obtener el monto actualizado y la diferencia por actualización.</li>
+    <li>Cuenta cada mes o fracción transcurrido desde la fecha límite hasta la fecha de pago, suma la tasa mensual vigente de cada año y multiplica el porcentaje acumulado por el monto ya actualizado.</li>
+  </ol>
+
+  <h2>Límites</h2>
+  <p>Esta herramienta cubre contribuciones federales con vencimiento desde febrero de 2018 y usa el último INPC oficial publicado en el DOF (octubre de 2026: 147.026). Para declaraciones complementarias, confirma los índices vigentes y la fecha límite exacta del periodo en el portal del SAT.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  [[FAQ]]
+
+  <h2>Relacionado</h2>
+  <p>Para ver un ejemplo desarrollado paso a paso con fundamento, lee <a href="/blog/actualizacion-y-recargos-complementaria/">actualización y recargos de una diferencia pagada tarde en 2026</a>. Si necesitas ubicar primero la fecha exacta de vencimiento de un mes, consulta el <a href="/herramientas/calendario-dia-17/">calendario del día 17</a>.</p>
+
+  <div class="programa">
+    <h2>¿Preparas declaraciones complementarias y cierres atrasados en tu despacho?</h2>
+    <p>Tax Certeza incluye la serie del INPC con fechas reales del DOF y el cálculo de actualización y recargos dentro del módulo de Declaraciones, además de descargar tus CFDI, conciliar banco, cruzar 69-B y calcular IVA, ISR provisional y DIOT de 54 campos en tu computadora Windows.</p>
+    <p class="cta-acciones"><a class="btn btn-primary" href="/descargar/ir/descargar" rel="nofollow">Descargar y probar</a> <a class="cta-video" href="/descargar/ir/video" rel="nofollow">Ver el video de 3 minutos</a></p>
+    <p class="cta-condiciones">Pruébalo 30 días gratis, sin registro. Tus datos se quedan en tu equipo.</p>
+    <p class="cta-enlaces"><a href="/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/">Sin dejar tu sistema contable</a> · <a href="/blog/datos-fiscales-en-tu-computadora/">Cómo se guardan tus datos y tu e.firma</a></p>
+  </div>
+</section>

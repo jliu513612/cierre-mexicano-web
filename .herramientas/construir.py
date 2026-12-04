@@ -33,6 +33,7 @@ PAGINAS = {  # plantilla -> ruta publicada
     "xml-a-excel": "/herramientas/xml-a-excel/",
     "aguinaldo": "/herramientas/aguinaldo/",
     "carga-batch-diot": "/herramientas/carga-batch-diot/",
+    "actualizacion-y-recargos": "/herramientas/actualizacion-y-recargos/",
 }
 
 
