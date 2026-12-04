@@ -2,7 +2,6 @@
 id: 02_activacion
 title: Activación de la licencia
 sidebar_position: 2
-keywords: ["precio", "costo", "prueba", "gratis", "licencia", "activar", "cambiar de equipo"]
 ---
 
 # Activación de la licencia

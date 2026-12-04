@@ -28,6 +28,9 @@ test('lanzamiento: portada, /descargar y version.json dicen la misma version y e
   };
   for (const [k, v] of Object.entries(enPortada)) assert.equal(v, d.version, `portada (${k}) = /descargar`);
   assert.equal(manifiesto.version, d.version, 'version.json (actualizacion automatica) = /descargar');
+  const selloAyuda = JSON.parse(fs.readFileSync(path.join(RAIZ, '.ayuda', 'SELLO.json'), 'utf8'));
+  assert.equal(selloAyuda.producto && selloAyuda.producto.version, d.version,
+    '.ayuda/SELLO.json (manual /ayuda/) = /descargar: regenera, sella y reconstruye /ayuda/ con cada lanzamiento');
   const zip = (/<p class="dl-meta">([^ <]+) ·/.exec(h) || [])[1];
   assert.ok(d.url.endsWith('/v' + d.version + '/' + zip), `el archivo de la portada (${zip}) es el que entrega /descargar (${d.url})`);
   assert.match((/<code>([^<]*)<\/code>/.exec(h.slice(h.indexOf('inst-verif'))) || [])[1] || '', /^[0-9a-f]{64}$/, 'la huella de la portada es un SHA-256');

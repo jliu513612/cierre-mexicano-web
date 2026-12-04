@@ -12,7 +12,7 @@ Antes de cotizar una regularización, o para revisar de un vistazo un cliente qu
 
 1. En el Tablero, con el cliente elegido arriba, haz clic en Salud del cliente…
 
-2. La tabla resume cada señal (facturas emitidas sin REP, gasto sin comprobante, diferencias SAT vs libros…) con su estado, el monto afectado en pesos y cuántos elementos la componen, ordenadas por importancia. Abajo, el bloque por módulo dice qué partes del expediente están sanas, cuáles requieren trabajo y cuáles no tienen datos, y qué cálculos pierden confiabilidad y por cuánto.
+2. La tabla resume cada señal (facturas emitidas sin REP, gasto sin comprobante, diferencias SAT vs libros…) con su estado, el monto afectado en pesos y cuántos elementos la componen, ordenadas por importancia. Abajo, el veredicto por módulo dice qué partes del expediente están sanas, cuáles requieren trabajo y cuáles no tienen datos.
 
 3. Doble clic en una señal abre su detalle: por qué importa (con su fundamento), las filas exactas que la componen y la ruta de reparación dentro de la aplicación.
 

@@ -16,6 +16,7 @@ cambiado a mano, uno nuevo sin sellar o uno que falta la ponen en rojo.
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -52,16 +53,28 @@ def git(producto: Path, *args) -> str:
                           check=True).stdout.strip()
 
 
+def version_producto(producto: Path) -> str:
+    p = producto / "scripts" / "app_version.py"
+    if not p.is_file():
+        raise SystemExit(f"falta {p}: no se puede sellar /ayuda/ sin saber la version del producto")
+    m = re.search(r'^APP_VERSION\s*=\s*"(\d+\.\d+\.\d+)"', p.read_text(encoding="utf-8"), re.M)
+    if not m:
+        raise SystemExit(f"no se encontro APP_VERSION en {p}")
+    return m.group(1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--producto", type=Path, required=True, help="checkout del producto con el que se genero")
     a = ap.parse_args()
     sucio = git(a.producto, "status", "--porcelain", "--", *GENERADORES, "manual/escenas")
+    ver = version_producto(a.producto)
     sello = {
         "_doc": "Salida sellada del generador de /ayuda/. No editar a mano lo listado en 'ficheros': "
                 "regenerar desde el producto y volver a sellar con .ayuda/sellar.py.",
         "generado": GENERADO,
         "producto": {
+            "version": ver,
             "commit": git(a.producto, "rev-parse", "HEAD"),
             "rama": git(a.producto, "branch", "--show-current"),
             "sin_commitear": bool(sucio),
@@ -70,7 +83,7 @@ def main():
         "ficheros": generados(),
     }
     SELLO.write_text(json.dumps(sello, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"sellados {len(sello['ficheros'])} ficheros generados; producto {sello['producto']['commit'][:8]}"
+    print(f"sellados {len(sello['ficheros'])} ficheros generados; producto v{ver} ({sello['producto']['commit'][:8]})"
           f"{' CON cambios sin commitear en los generadores o las escenas' if sucio else ''}")
 
 

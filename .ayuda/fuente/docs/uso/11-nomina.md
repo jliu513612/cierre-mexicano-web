@@ -14,8 +14,8 @@ La pestaña Nómina resume la nómina del cliente a partir de los CFDI de nómin
 
 2. El botón Abrir nómina del periodo abre el espacio de trabajo: alta y baja de empleados, ISN por estado, cálculo del periodo, póliza contable y DIM.
 
-3. ISN por estado: el botón ISN del estado… abre el gestor. En esta versión el ISN se calcula para siete estados: Ciudad de México, Estado de México, Nuevo León, Jalisco, Baja California, Chihuahua y Guanajuato; el resto de los estados está en desarrollo. Si capturas una tasa para tu estado, tu captura manda sobre la tabla precargada y queda registrada con su motivo y vigencia (marcada en ámbar como no oficial).
+3. ISN por estado: el botón ISN del estado… abre el gestor. La aplicación trae precargada la tabla oficial de tasas de las 32 entidades, validada. Si capturas una tasa para tu estado, tu captura manda sobre la tabla precargada y queda registrada con su motivo y vigencia (marcada en ámbar como no oficial). Sinaloa no usa tasa fija: se calcula por tramos sobre la nómina mensual del estado (cuota fija más porcentaje sobre el excedente).
 
-4. Avisos especiales: para los estados que tienen reglas propias (por ejemplo Jalisco y la Ciudad de México), la aplicación te avisa de lo que dice su ley y de lo que no se ajusta solo. Verifícalo antes de declarar.
+4. Avisos especiales: en Jalisco la aplicación te avisa que los pagos asimilados a salarios llevan un tratamiento propio del 5% que la nómina no distingue por recibo. Verifícalo antes de declarar. En Sonora te avisa del punto porcentual adicional cuando los empleados capturados superan los 100: la tasa no se ajusta sola, la capturas tú.
 
 5. Proponer desde CFDI: en lugar de capturar a los empleados uno por uno, este botón lee los CFDI de nómina timbrados en disco y propone las altas como borrador. Tú marcas con su casilla cuáles entran; el sueldo propuesto es un estimado marcado para revisar. Nada se registra sin tu confirmación.
