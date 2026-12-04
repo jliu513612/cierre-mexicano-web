@@ -1,0 +1,34 @@
+{
+ "slug": "alternativas-contpaqi-cierre-fiscal-despachos",
+ "huella": "952799e72c4afc80a480235469dae16bf4f28be3f6e1eaa2cf3e7b80956974d4",
+ "fecha": "2026-12-04",
+ "puntajes": [
+  74,
+  74
+ ],
+ "puntaje": 74.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   96,
+   95,
+   94,
+   96,
+   95,
+   94
+  ],
+  "maquina": [
+   12,
+   24,
+   12,
+   32
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 2,
+ "leves_pendientes": [
+  "liva-1 y liva-5-d: agregar a Fundamento legal en futura edicion para cubrir explicitamente tasa 16% y dia 17 de IVA",
+  "rmf-2026-4.5.1: confirmar redaccion exacta del renglon de IVA pagado no acreditable en futura edicion"
+ ]
+}

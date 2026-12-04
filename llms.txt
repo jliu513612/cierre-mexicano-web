@@ -31,6 +31,7 @@
 
 ## Recursos fiscales
 
+- [Alternativas a CONTPAQi para el cierre fiscal mensual en 2026: costos, flujo y cálculo de impuestos](https://taxcerteza.mx/blog/alternativas-contpaqi-cierre-fiscal-despachos/): Cómo evaluar el costo real y las alternativas a CONTPAQi en un despacho contable en México: contabilidad formal vs cálculo mensual de IVA, ISR provisional en 5 regímenes, 69-B y DIOT de 54 campos.
 - [Programa para descargar XML del SAT en 2026: qué revisar antes de elegir](https://taxcerteza.mx/blog/programa-para-descargar-xml-del-sat/): Qué revisar antes de elegir un programa para descargar XML del SAT en México: resguardo de la e.firma, faltantes contra metadata, vigencia, módulo de cálculo fiscal de IVA e ISR y DIOT de 54 campos.
 - [Finiquito y liquidación 2026: exención de 90 UMA por año e ISR por separación](https://taxcerteza.mx/blog/finiquito-e-indemnizacion-90-uma-exento-isr/): Cuánto está exento de ISR en un finiquito o liquidación en 2026: 90 UMA ($10,557.90) por año de servicio, regla de más de 6 meses, prima de antigüedad topada a 2 salarios mínimos y retención con tasa del último sueldo.
 - [Aguinaldo 2026: fecha límite, cálculo proporcional y cuánto está exento de ISR](https://taxcerteza.mx/blog/aguinaldo-2026-como-se-calcula-y-cuanto-esta-exento-isr/): El aguinaldo 2026 equivale al menos a 15 días de salario y se paga antes del domingo 20 de diciembre. Tope exento de 30 UMA ($3,519.30) y retención de ISR con art. 96 o art. 174.
