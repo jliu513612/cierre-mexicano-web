@@ -59,3 +59,11 @@ test('cta: las frases cumplen la vara', () => {
     assert.ok(!/—|–|!|¡/.test(hizo + programa), `${h}: sin rayas ni exclamaciones`);
   }
 });
+
+test('cta: puente movil WhatsApp reemplaza la nota de Windows en pantalla chica sin sumar bloques', () => {
+  assert.match(CTA.ENLACE_MOVIL_WA, /^https:\/\/wa\.me\/\?text=.*taxcerteza\.mx/, 'enlace de auto-envio por WhatsApp');
+  const css = fs.readFileSync(path.join(RAIZ, 'herramientas', 'herramientas.css'), 'utf8');
+  assert.ok(css.includes('.res .cta-nota-movil{display:none}'), 'en escritorio el aviso movil queda oculto (densidad 0)');
+  assert.ok(css.includes('@media(max-width:720px){.res .cta-nota-pc{display:none}.res .cta-nota-movil{display:inline}}'),
+    'en celular sustituye la nota pasiva en el mismo renglon');
+});
