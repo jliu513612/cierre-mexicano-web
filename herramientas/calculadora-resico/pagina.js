@@ -36,7 +36,7 @@
     if (!r.ok) {
       if (r.motivo === 'INGRESOS') pintarError('Escribe los ingresos cobrados del periodo', 'Usa solo números mayores a cero sin IVA, por ejemplo 60,000 o 60000.00.');
       else if (r.motivo === 'INGRESOS_PM') pintarError('Revisa los ingresos cobrados a personas morales', 'Deja este campo vacío si no facturaste a personas morales, o captura un número válido.');
-      else if (r.motivo === 'PM_MAYOR_QUE_TOTAL') pintarError('Los ingresos a personas morales no pueden superar el total', 'El monto facturado y cobrado a personas morales debe ser menor o igual a los ingresos totales cobrados.');
+      else if (r.motivo === 'PM_MAYOR_QUE_TOTAL') pintarError('Los ingresos a personas morales no pueden superar el total', 'El monto facturado y cobrado a personas morales no puede ser mayor que los ingresos totales cobrados.');
       else pintarError('No se pudo calcular', 'Revisa los datos capturados e inténtalo de nuevo.');
       return;
     }
