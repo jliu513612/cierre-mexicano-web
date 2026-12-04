@@ -2,6 +2,6 @@
  "puntaje_minimo": 60,
  "revisores_minimos": 2,
  "nuevos_por_pr": 1,
- "nuevos_por_semana": 5,
+ "nuevos_por_semana": 8,
  "vigencia_verificacion_dias": 180
 }
