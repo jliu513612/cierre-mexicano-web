@@ -1,0 +1,34 @@
+{
+ "slug": "programa-para-descargar-xml-del-sat",
+ "huella": "0bef6c040f15f76cbcb4f326d1ddda6357f85257b84ffaedb06cbb647df1f041",
+ "fecha": "2026-12-04",
+ "puntajes": [
+  58,
+  64
+ ],
+ "puntaje": 61.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   93,
+   92,
+   95,
+   95,
+   97,
+   98
+  ],
+  "maquina": [
+   15,
+   14,
+   8,
+   10
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 2,
+ "leves_pendientes": [
+  "lisr-27-iii: acotar regla de combustibles a vehiculos maritimos, aereos y terrestres en futura edicion",
+  "cierre-mensual: matizar frase de rastreo por folio fiscal frente a conceptos capturados a mano como PTU o perdidas"
+ ]
+}
