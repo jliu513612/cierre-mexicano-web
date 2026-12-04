@@ -79,7 +79,7 @@ const SABOTAJES = [
   ['usos: el servidor guarda lo que llega aparte de herramienta y n', path.join(RAIZ, 'netlify', 'lib', 'descargas.mjs'), "  const e = { tipo: 'uso', ts, contexto, herramienta: c.herramienta, n, pais: pais || null, bot: esBot(ua, metodo), interno: !!interno };", "  const e = Object.assign({}, c, { tipo: 'uso', ts, contexto, herramienta: c.herramienta, n, pais: pais || null, bot: esBot(ua, metodo), interno: !!interno });"],
   ['usos: una herramienta sin su evento', H('factura-con-retenciones/pagina.js'), "    if (window.TCUso) window.TCUso.registrar('factura-con-retenciones');\n", '', 'nav'],
   ['usos: doble conteo (sin dedupe)', H('uso.js'), '    if (antes !== undefined && ahora - antes < VENTANA_MS) return false;\n', '', 'nav'],
-  ['usos: el servidor no conoce una herramienta publicada', path.join(RAIZ, 'netlify', 'lib', 'herramientas.mjs'), "'carga-batch-diot', 'calculadora-resico'];", "'carga-batch-diot'];"],
+  ['usos: el servidor no conoce una herramienta publicada', path.join(RAIZ, 'netlify', 'lib', 'herramientas.mjs'), "'calculadora-resico', 'actualizacion-y-recargos'];", "'calculadora-resico'];"],
   // --- Tipo de cambio
   ['tc: la publicacion que aplica es la del mismo dia (C en vez de C-1)', H('tipo-de-cambio/tc.js'), 'var pub = habilOAnterior(c - 1); exigir(pub, c - 1); return pub;', 'var pub = habilOAnterior(c); exigir(pub, c); return pub;'],
   ['tc: lo determinado es la publicacion misma (un dia habil de menos)', H('tipo-de-cambio/tc.js'), 'var pub = publicacionQueAplica(c), det = habilAnterior(pub);', 'var pub = publicacionQueAplica(c), det = pub;'],
@@ -249,6 +249,10 @@ const SABOTAJES = [
   ['resico: retencion PM deja de ser 1.25% (art. 113-J)', H('calculadora-resico/resico.js'), 'var TASA_RET_PM_PB = 125n;', 'var TASA_RET_PM_PB = 100n;'],
   ['resico: limite exacto del renglon (<= en vez de <) falla en el borde', H('calculadora-resico/resico.js'), 'if (ingresoCent <= tabla.renglones[i].hastaCent) return tabla.renglones[i];', 'if (ingresoCent < tabla.renglones[i].hastaCent) return tabla.renglones[i];'],
   ['resico: acepta ingresos PM mayores que el total', H('calculadora-resico/resico.js'), "if (pmCent > ingCent) return { ok: false, motivo: 'PM_MAYOR_QUE_TOTAL' };", ''],
+  // --- Actualizacion y recargos SAT (CFF arts. 17-A y 21)
+  ['recargos: el factor menor a 1 actualiza a la baja (viola CFF art. 17-A)', H('actualizacion-y-recargos/recargos.js'), 'if (rawFactor < 10000n) {', 'if (false) {'],
+  ['recargos: un pago un dia tarde da 0 meses de mora (ignora fraccion de mes)', H('actualizacion-y-recargos/recargos.js'), 'return compararFechas(masMeses(fDebio, k), fPago) === 0 ? k : k + 1;', 'return k;'],
+  ['recargos: la tasa 2026 vuelve al 1.47% de 2025 en vez de 2.07%', H('actualizacion-y-recargos/inpc-datos.js'), '"2026": 207,', '"2026": 147,'],
 ];
 
 function pruebas(nav) {

@@ -34,6 +34,7 @@ PAGINAS = {  # plantilla -> ruta publicada
     "aguinaldo": "/herramientas/aguinaldo/",
     "carga-batch-diot": "/herramientas/carga-batch-diot/",
     "calculadora-resico": "/herramientas/calculadora-resico/",
+    "actualizacion-y-recargos": "/herramientas/actualizacion-y-recargos/",
 }
 
 

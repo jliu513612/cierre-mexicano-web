@@ -14,13 +14,18 @@
   "xml-a-excel": ["cff-29-a"],
   "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"],
   "carga-batch-diot": ["rmf-2026-4-5-1", "cff-20", "cff-69-b"],
-  "calculadora-resico": ["lisr-113-e", "lisr-113-f", "lisr-113-j", "dof-2026-11-13-lisr-113-e"]
+  "calculadora-resico": ["lisr-113-e", "lisr-113-f", "lisr-113-j", "dof-2026-11-13-lisr-113-e"],
+  "actualizacion-y-recargos": ["cff-17-a", "cff-21", "cff-20", "lif-2026-11", "lif-2027-11"]
  },
  "citas": {
   "cff-12": "Código Fiscal de la Federación, artículo 12",
+  "cff-17-a": "Código Fiscal de la Federación, artículo 17-A",
   "cff-20": "Código Fiscal de la Federación, artículo 20",
+  "cff-21": "Código Fiscal de la Federación, artículo 21",
   "cff-29-a": "Código Fiscal de la Federación, artículo 29-A",
   "cff-69-b": "Código Fiscal de la Federación, artículo 69-B",
+  "lif-2026-11": "Ley de Ingresos de la Federación para 2026, artículo 11, fracción I",
+  "lif-2027-11": "Ley de Ingresos de la Federación para 2027, artículo 11, fracción I (DOF 13-11-2026)",
   "lft-87": "Ley Federal del Trabajo, artículo 87",
   "liva-1-a": "Ley del IVA, artículo 1o.-A",
   "liva-1-b": "Ley del IVA, artículo 1o.-B",
