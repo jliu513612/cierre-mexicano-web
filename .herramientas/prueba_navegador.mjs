@@ -419,6 +419,23 @@ async function main() {
     await p.cerrar();
   }
 
+  console.log('V. calculadora RESICO: calcula ISR 2026/2027 y retencion 1.25% en el navegador sin enviar cifras');
+  recibidos.length = 0;
+  {
+    const usosAntes = usos.length;
+    p = await abrir('/herramientas/calculadora-resico/');
+    await p.teclea('#res-ingresos', '60000');
+    await p.teclea('#res-ingresos-pm', '40000');
+    await p.pulsa('#f-resico button[type=submit]');
+    const x = await esperaTexto(p, '#res-resico', t => t.includes('$400.00'));
+    for (let i = 0; i < 60 && usos.length === usosAntes; i++) await espera(50);
+    exige(x.includes('1.50%') && x.includes('$900.00') && x.includes('$500.00'), `resico 2026: tasa 1.50%, causado $900, retencion $500, a pagar $400 (${x.slice(0, 140)})`);
+    exige(usos.slice(usosAntes).some(u => JSON.parse(u.cuerpo).herramienta === 'calculadora-resico'), 'resico cuenta su uso');
+    exige(usos.slice(usosAntes).every(u => !u.cuerpo.includes('60000') && !u.cuerpo.includes('40000')), 'resico no envia ingresos ni importes');
+    exige((await p.violaciones()) === '' && p.excepciones() === 0, 'resico: cero violaciones de la politica ni errores');
+    await p.cerrar();
+  }
+
   console.log('L. IVA del mes: XML en el navegador, el 69-B del propio sitio y nada mas');
   recibidos.length = 0;
   {

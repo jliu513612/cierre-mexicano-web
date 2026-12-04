@@ -14,6 +14,7 @@
   "xml-a-excel": ["cff-29-a"],
   "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"],
   "carga-batch-diot": ["rmf-2026-4-5-1", "cff-20", "cff-69-b"],
+  "calculadora-resico": ["lisr-113-e", "lisr-113-f", "lisr-113-j", "dof-2026-11-13-lisr-113-e"],
   "actualizacion-y-recargos": ["cff-17-a", "cff-21", "cff-20", "lif-2026-11", "lif-2027-11"]
  },
  "citas": {
@@ -35,7 +36,10 @@
   "lisr-27": "Ley del ISR, artículo 27",
   "lisr-93-xiv": "Ley del ISR, artículo 93, fracciones XIV y XV",
   "lisr-106": "Ley del ISR, artículo 106",
+  "lisr-113-e": "Ley del ISR, artículo 113-E",
+  "lisr-113-f": "Ley del ISR, artículo 113-F",
   "lisr-113-j": "Ley del ISR, artículo 113-J",
+  "dof-2026-11-13-lisr-113-e": "Decreto de reforma a la LISR (DOF 13-11-2026), artículo 113-E",
   "lisr-116": "Ley del ISR, artículo 116",
   "leyuma-5": "Ley para Determinar el Valor de la Unidad de Medida y Actualización, artículo 5",
   "uma-2026": "Valores de la UMA 2026 publicados por el INEGI en el DOF",

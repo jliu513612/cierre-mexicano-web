@@ -1,7 +1,7 @@
 // Las herramientas de /herramientas/ cuyos usos se cuentan. UNA lista para el servidor; las pruebas exigen que coincida
 // con las carpetas que hay en disco y con la de opinion.js (una herramienta nueva sin su evento sale roja en CI).
 export const HERRAMIENTAS = ['validar-rfc', 'valor-uma', 'complemento-de-pago', 'verificar-factura', 'lista-69b',
-  'factura-con-retenciones', 'calendario-dia-17', 'iva-del-mes', 'tipo-de-cambio', 'diagnostico-del-mes', 'xml-a-excel', 'aguinaldo', 'carga-batch-diot', 'actualizacion-y-recargos'];
+  'factura-con-retenciones', 'calendario-dia-17', 'iva-del-mes', 'tipo-de-cambio', 'diagnostico-del-mes', 'xml-a-excel', 'aguinaldo', 'carga-batch-diot', 'calculadora-resico', 'actualizacion-y-recargos'];
 
 // Acciones de una herramienta que se cuentan aparte de su uso normal (lista cerrada; una accion fuera de aqui no se
 // guarda). Solo el nombre de la accion: nada de lo que la persona eligio (fechas, rangos).
@@ -30,5 +30,6 @@ export const NOMBRES = {
   'xml-a-excel': 'Convertir XML a Excel (CFDI)',
   'aguinaldo': 'Calculadora de aguinaldo',
   'carga-batch-diot': 'Carga batch DIOT (54 campos)',
+  'calculadora-resico': 'Calculadora RESICO (persona física)',
   'actualizacion-y-recargos': 'Actualización y recargos SAT (INPC y mora)',
 };

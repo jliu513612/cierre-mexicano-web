@@ -1,7 +1,7 @@
 {
  "/herramientas/": {
   "fecha": "2026-12-04",
-  "huella": "e2591bf0e8a3c10480a0f8dcf6ed5e38271eed68f5a9228bc4cf3b1f8bbc6935"
+  "huella": "1496b67efcbfd412cc80554de07fc76cfa312bb18922978aba487241a941cdb8"
  },
  "/herramientas/actualizacion-y-recargos/": {
   "fecha": "2026-12-04",
@@ -10,6 +10,10 @@
  "/herramientas/aguinaldo/": {
   "fecha": "2026-12-04",
   "huella": "f9bf06d12d01db801cc9014bd6420364748717b78c7b41a0a662abde23720fe6"
+ },
+ "/herramientas/calculadora-resico/": {
+  "fecha": "2026-12-04",
+  "huella": "0e292ab4800797395c85a97bf6ebe21ce17fd23d4f864d6320b60b4fdaf761f7"
  },
  "/herramientas/calendario-dia-17/": {
   "fecha": "2026-12-03",

@@ -1,0 +1,33 @@
+{
+ "slug": "programa-para-descargar-xml-del-sat",
+ "huella": "ba69e67bc9763d484a67e38fff78c21bb3e825f10fdff46f9104ef64c87bcfd8",
+ "fecha": "2026-12-04",
+ "puntajes": [
+  72,
+  74
+ ],
+ "puntaje": 73.0,
+ "a_ciegas_con_anclas": true,
+ "anclas": {
+  "humanos": [
+   93,
+   96,
+   95,
+   92,
+   96,
+   94
+  ],
+  "maquina": [
+   10,
+   8,
+   8,
+   12
+  ]
+ },
+ "graves": 0,
+ "medios": 0,
+ "leves": 1,
+ "leves_pendientes": [
+  "lisr-27-iii: precisar en futura edicion que en combustibles aplica aun cuando el monto no exceda ,000.00"
+ ]
+}
