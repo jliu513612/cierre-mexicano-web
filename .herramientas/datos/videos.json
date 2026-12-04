@@ -71,6 +71,27 @@
       "duracion_txt": "58 s",
       "titulo": "Demo real: control mensual de obligaciones y vencimientos del día 17",
       "descripcion": "Seguimiento anual de IVA, ISR provisional y DIOT en el Centro de cumplimiento de Tax Certeza para registrar cada declaración presentada."
+    },
+    "complemento-de-pago": {
+      "id": "GML1fS8hZkg",
+      "duracion_iso": "PT1M15S",
+      "duracion_txt": "1 min 15 s",
+      "titulo": "Demo real: cómo controla facturas PPD y complementos de pago (REP) en el mes",
+      "descripcion": "Cruce automático de facturas PPD contra sus complementos de pago (REP) y detección de comprobantes faltantes antes del cierre mensual en Tax Certeza."
+    },
+    "factura-con-retenciones": {
+      "id": "QqN0PWMXYUA",
+      "duracion_iso": "PT1M9S",
+      "duracion_txt": "1 min 09 s",
+      "titulo": "Demo real: cómo revisa retenciones de ISR e IVA desde tus CFDI",
+      "descripcion": "Lectura de retenciones de ISR e IVA por honorarios, arrendamiento, RESICO y fletes directamente desde tus XML en el cierre mensual de Tax Certeza."
+    },
+    "aguinaldo": {
+      "id": "yAYvIQpwDxg",
+      "duracion_iso": "PT3M28S",
+      "duracion_txt": "3 min 28 s",
+      "titulo": "Demo real (v1.0.52): 10 regímenes del SAT y cierre mensual local en Windows",
+      "descripcion": "Recorrido completo de Tax Certeza 1.0.52 en Windows: alta de clientes con 10 regímenes del SAT, CFDI, lista 69-B, IVA, ISR provisional, DIOT de 54 campos y pólizas CONTPAQi."
     }
   }
 }
