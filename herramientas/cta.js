@@ -47,6 +47,7 @@
   // lo que es verdad, nada que la prueba no sea (lo vigila normas.test.js). Va al sitio vivo el dia del lanzamiento de
   // 1.0.49, la primera version publicada con la prueba: antes seria falso, 1.0.47 no tiene prueba.
   var CONDICIONES_PRUEBA = 'Pruébalo 30 días gratis, sin registro. Tus datos se quedan en tu equipo.';
+  var ENLACE_MOVIL_WA = 'https://wa.me/?text=Tax%20Certeza%20para%20Windows%20(30%20d%C3%ADas%20gratis)%3A%20https%3A%2F%2Ftaxcerteza.mx%2F%23descargar';
 
   function el(etiqueta, clase, t) {
     var n = document.createElement(etiqueta);
@@ -74,7 +75,18 @@
     acciones.appendChild(video);
     b.appendChild(acciones);
     if (CONDICIONES_PRUEBA) b.appendChild(el('p', 'cta-condiciones', CONDICIONES_PRUEBA));
-    b.appendChild(el('p', 'cta-nota', 'Para Windows 10 y 11.'));
+    var nota = el('p', 'cta-nota');
+    nota.appendChild(el('span', 'cta-nota-pc', 'Para Windows 10 y 11.'));
+    var notaMovil = el('span', 'cta-nota-movil');
+    notaMovil.appendChild(document.createTextNode('¿En tu celular? '));
+    var waSelf = el('a', '', 'Envíate el enlace por WhatsApp para instalar en tu PC');
+    waSelf.href = ENLACE_MOVIL_WA;
+    waSelf.target = '_blank';
+    waSelf.rel = 'noopener';
+    notaMovil.appendChild(waSelf);
+    notaMovil.appendChild(document.createTextNode('.'));
+    nota.appendChild(notaMovil);
+    b.appendChild(nota);
     var enlaces = el('p', 'cta-enlaces');
     var e1 = el('a', '', 'Sin dejar tu sistema contable');
     e1.href = '/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/';
@@ -88,5 +100,5 @@
     return b;
   }
 
-  return { TEXTOS: TEXTOS, CONDICIONES_PRUEBA: CONDICIONES_PRUEBA, mostrar: mostrar };
+  return { TEXTOS: TEXTOS, CONDICIONES_PRUEBA: CONDICIONES_PRUEBA, ENLACE_MOVIL_WA: ENLACE_MOVIL_WA, mostrar: mostrar };
 });
