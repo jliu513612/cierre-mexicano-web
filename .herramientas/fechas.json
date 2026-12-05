@@ -16,12 +16,12 @@
   "huella": "0e292ab4800797395c85a97bf6ebe21ce17fd23d4f864d6320b60b4fdaf761f7"
  },
  "/herramientas/calendario-dia-17/": {
-  "fecha": "2026-12-03",
-  "huella": "f89a75810cb8bd7892a3ac98f02a45b6d9b9bb409c0885e051b671149530c697"
+  "fecha": "2026-12-05",
+  "huella": "81020d348b1aabe8fc985640034b9e50b99d9f161b90f9815cf7daaecb03fb65"
  },
  "/herramientas/carga-batch-diot/": {
-  "fecha": "2026-12-03",
-  "huella": "ede24ec9a9710eae396ec4b1f8fcefb949cfd73b45bfed56001a361835cc921d"
+  "fecha": "2026-12-05",
+  "huella": "fcd101b984c59a3f53fab346e3fbd0bb3ff2941c11275d6bab911e140ad11a89"
  },
  "/herramientas/complemento-de-pago/": {
   "fecha": "2026-12-04",
@@ -40,27 +40,27 @@
   "huella": "e566e705fafcf98988b25108118fba4dfd7e1838d8fdebcbd88f5dce33cd00dd"
  },
  "/herramientas/lista-69b/": {
-  "fecha": "2026-12-03",
-  "huella": "17eae834c8dd052fb6bb699cc3d61ebf4e81d9ca9a75b048d3c37aadcd07d070"
+  "fecha": "2026-12-05",
+  "huella": "8243ee8d944de3e50ad6e4140e9c839473032947816380694039affb43b224bd"
  },
  "/herramientas/tipo-de-cambio/": {
-  "fecha": "2026-12-03",
-  "huella": "27810f00ebddba01344370e2effac217d73faab133675b2ab4bba2a7448b9571"
+  "fecha": "2026-12-05",
+  "huella": "5598191aee44fb123fa2f3b88602aafd3a6f6cf4f6163b1c0abef38e880fa033"
  },
  "/herramientas/validar-rfc/": {
   "fecha": "2026-12-03",
   "huella": "0baea6a80b8cfdbaebd073b1bee8723e2ae545e3a38e5e9b24043e6960f5f384"
  },
  "/herramientas/valor-uma/": {
-  "fecha": "2026-12-03",
-  "huella": "139d1a8fb5b5ed209f4b5d136d7dfd140a9f35a5a0212bfd545a1489f7e0f75a"
+  "fecha": "2026-12-05",
+  "huella": "1236a8a88dde649f1e1d6a785c2d6aa90b7df4349709d0e9bbc5d728e2713435"
  },
  "/herramientas/verificar-factura/": {
   "fecha": "2026-12-03",
   "huella": "b4e113bbbcab9796c4cc4cbdff89678e7b85947f7a840dd3ae8265927f5db60b"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-12-03",
-  "huella": "8e4094e68d582da86e7988b3c25896baefbdce3d777f15fecf1709924b2d17ed"
+  "fecha": "2026-12-05",
+  "huella": "1d85ec32274c4dd37fefdd29db10f644dfe152eec31aa374cad0eea0e4fd95d3"
  }
 }
