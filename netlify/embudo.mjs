@@ -6,4 +6,5 @@ export default {
   demo: 'https://wa.me/528125834137?text=Hola,%20quiero%20conocer%20Tax%20Certeza',
   descargar: '/#descargar',
   video: '/#video',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/tax-certeza-mexico-dof-e/hmgdpnleogoplogaehkdlaccpjnljeae',
 };
