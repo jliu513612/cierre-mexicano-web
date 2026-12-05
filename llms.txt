@@ -78,3 +78,4 @@
 - [Recursos fiscales](https://taxcerteza.mx/blog/): índice de guías
 - [Herramientas](https://taxcerteza.mx/herramientas/): Calculadora SAT y herramientas gratis para contadores en México: XML a Excel, IVA, lista 69-B, RFC, UMA, REP, tipo de cambio DOF y día 17, en tu navegador.
 - [Centro de ayuda](https://taxcerteza.mx/ayuda/): Guías del programa para contadores y despachos: qué pantalla usar para cada tarea
+- [Metodología y fuentes oficiales](https://taxcerteza.mx/metodologia/): Fuentes oficiales primarias (DOF, SAT, Banxico, INEGI), proceso de validación de cálculos, alcance explícito del software y política de correcciones
