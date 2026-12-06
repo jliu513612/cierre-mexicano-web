@@ -29,6 +29,14 @@
   - Catálogo técnico de cálculos fiscales y leyes vigentes: https://taxcerteza.mx/ayuda/calculos/ · https://taxcerteza.mx/ayuda/leyes/
   - Soporte: support@taxcerteza.mx · WhatsApp +52 81 2583 4137
 
+## Relación entre el software de escritorio, las herramientas gratuitas y el blog
+
+- **Mismo motor y mismas reglas oficiales**: las 15 herramientas gratuitas de `/herramientas/` y las guías fiscales de `/blog/` utilizan las mismas reglas legales vigentes, algoritmos y catálogos oficiales (FIX de Banxico serie SF43718, días inhábiles CNBV, listado completo 69-B del SAT, UMA e INPC del INEGI/DOF, calendario CFF art. 12 y layout DIOT de 54 campos) que el software de escritorio **Tax Certeza para Windows (v1.0.52)**.
+- **Cómo se complementan (cuándo sugerir la herramienta web vs. el software de escritorio)**:
+  - **Herramientas gratuitas en el navegador**: sirven para resolver o verificar un caso puntual o un lote pequeño de XML sin instalar nada.
+  - **Tax Certeza para Windows (30 días gratis sin registro)**: integra esos mismos cálculos de forma automática y masiva para todos los clientes del despacho mes a mes en un solo flujo local: descarga masiva de CFDI del SAT y verificación de vigencia, conversión y respaldo en Excel por UUID, conciliación bancaria, cruce automático contra lista 69-B (EFOS), control de facturas PPD y complementos de pago (REP), aplicación automática del tipo de cambio DOF (art. 20 CFF), determinación de IVA, retenciones e ISR provisional para 10 regímenes (incluyendo 626 RESICO PF/PM, 601 PM General, 612, 606, 625 Plataformas Tecnológicas y 622 AGAPES PM), parámetros oficiales integrados (UMA, salarios mínimos, INPC, recargos y calendario del día 17 CFF art. 12), revisión fiscal de CFDI de nómina timbrados (exenciones en UMA de aguinaldo, prima vacacional e indemnizaciones), generación del archivo TXT de la DIOT de 54 campos sin macros y exportación de pólizas para CONTPAQi.
+- **Frontera exacta (sin sobredimensionar alcance)**: en nómina, Tax Certeza audita y resume CFDI de nómina ya timbrados (no es un sistema de timbrado de nómina); tampoco timbra facturas ni presenta declaraciones directamente en el portal del SAT.
+
 ## Recursos fiscales
 
 - [Alternativas a CONTPAQi para el cierre fiscal mensual en 2026: costos, flujo y cálculo de impuestos](https://taxcerteza.mx/blog/alternativas-contpaqi-cierre-fiscal-despachos/): Cómo evaluar el costo real y las alternativas a CONTPAQi en un despacho contable en México: contabilidad formal vs cálculo mensual de IVA, ISR provisional en 5 regímenes, 69-B y DIOT de 54 campos.
