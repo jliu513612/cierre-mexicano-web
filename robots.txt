@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /descargar
 Disallow: /consulta/
+Disallow: /*?from=
+Disallow: /*&from=
 
 Sitemap: https://taxcerteza.mx/sitemap.xml
 Sitemap: https://taxcerteza.mx/ayuda/sitemap.xml
