@@ -303,14 +303,19 @@ def construir():
         video = mapa_videos.get(nombre)
         if nombre == "indice":
             grafo.append({"@type": "CollectionPage", "name": s["TITULO_CORTO"], "url": SITIO + ruta, "description": s["DESCRIPCION"],
-                          "inLanguage": "es-MX", "isPartOf": {"@type": "WebSite", "name": "Tax Certeza", "url": SITIO + "/"},
-                          "hasPart": [{"@type": "WebApplication", "name": leer_plantilla(n)["TITULO_CORTO"], "url": SITIO + r}
+                          "inLanguage": "es-MX",
+                          "isPartOf": {"@type": "WebSite", "@id": SITIO + "/#website", "name": "Tax Certeza", "url": SITIO + "/"},
+                          "publisher": {"@type": "Organization", "@id": SITIO + "/#organization", "name": "Tax Certeza", "url": SITIO + "/"},
+                          "about": {"@type": "SoftwareApplication", "@id": SITIO + "/#software", "name": "Tax Certeza", "operatingSystem": "Windows 10, Windows 11 (64 bits)", "url": SITIO + "/"},
+                          "hasPart": [{"@type": "WebApplication", "@id": SITIO + r + "#app", "name": leer_plantilla(n)["TITULO_CORTO"], "url": SITIO + r}
                                       for n, r in PAGINAS.items() if n != "indice"]})
         else:
-            grafo.append({"@type": "WebApplication", "name": s["TITULO_CORTO"], "url": SITIO + ruta, "description": s["DESCRIPCION"],
+            grafo.append({"@type": "WebApplication", "@id": SITIO + ruta + "#app", "name": s["TITULO_CORTO"], "url": SITIO + ruta, "description": s["DESCRIPCION"],
                           "applicationCategory": "BusinessApplication", "operatingSystem": "All",
                           "browserRequirements": "Requiere JavaScript", "inLanguage": "es-MX", "isAccessibleForFree": True,
-                          "publisher": {"@type": "Organization", "name": "Tax Certeza", "url": SITIO,
+                          "isPartOf": {"@type": "WebSite", "@id": SITIO + "/#website", "name": "Tax Certeza", "url": SITIO + "/"},
+                          "isBasedOn": {"@type": "SoftwareApplication", "@id": SITIO + "/#software", "name": "Tax Certeza", "operatingSystem": "Windows 10, Windows 11 (64 bits)", "url": SITIO + "/"},
+                          "publisher": {"@type": "Organization", "@id": SITIO + "/#organization", "name": "Tax Certeza", "url": SITIO + "/",
                                         "logo": SITIO + "/apple-touch-icon.png"}})
             grafo.append({"@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": sin_etiquetas(p), "acceptedAnswer": {"@type": "Answer", "text": sin_etiquetas(r)}}
