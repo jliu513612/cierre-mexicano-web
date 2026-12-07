@@ -16,12 +16,12 @@
   "huella": "700d462b570ab8049dc69e0814eadeab4e51f548132b6e37a401a98f296555ec"
  },
  "/herramientas/calendario-dia-17/": {
-  "fecha": "2026-12-06",
-  "huella": "4205449508f26c22afa4806a9637cf0cf5571f42f0bd4a4e259cd65ba17fb43a"
+  "fecha": "2026-12-07",
+  "huella": "95dff477296ff2a6457781a0fc449c43eb88aa7ae2c96eef2316eb25ce9bdbeb"
  },
  "/herramientas/carga-batch-diot/": {
-  "fecha": "2026-12-06",
-  "huella": "bf3f3c2e096e1e762994f624ff3ae983c7298390da9331d95d61e04979fa0449"
+  "fecha": "2026-12-07",
+  "huella": "628660e9f155e107cf1047a06aa1168bf92e2b0121ff5cc8549dc386ad84a874"
  },
  "/herramientas/complemento-de-pago/": {
   "fecha": "2026-12-06",
@@ -40,27 +40,27 @@
   "huella": "ed18a8caf3d54e684d0c661783a39804cca9d3b98ba9950cf6994c64952fb395"
  },
  "/herramientas/lista-69b/": {
-  "fecha": "2026-12-06",
-  "huella": "f2df83857027699fec7d200b8a7d5804cd9912cf24cb674e4a9c1a1b8b894dce"
+  "fecha": "2026-12-07",
+  "huella": "a067f734ebfeed553777512e6d6bcb2589e2fdb5d68fdabecd9fe8d6f41250ad"
  },
  "/herramientas/tipo-de-cambio/": {
-  "fecha": "2026-12-06",
-  "huella": "60ce5a1cb1890aa5ce33f99dd028977b9c071e49131b0240dd81ea76fa434e29"
+  "fecha": "2026-12-07",
+  "huella": "aa1d7600de240fade4365ee4fcf152dd8bf01a398e0e11464343bae09d55eb2e"
  },
  "/herramientas/validar-rfc/": {
   "fecha": "2026-12-06",
   "huella": "4ef4fe6d0430323129bbe2c204bcf19a7d2fe122480c129497164a74bdf80d9b"
  },
  "/herramientas/valor-uma/": {
-  "fecha": "2026-12-06",
-  "huella": "1f85fea6284d3f6a9260e11a46e2cf35a6d2cd488beaa1a8984a42843eed4aef"
+  "fecha": "2026-12-07",
+  "huella": "9c6d78cfd801eda6f1b7138eb5b0b5d0cfb43c442ab6dc285cfc9c4d64cbaf3a"
  },
  "/herramientas/verificar-factura/": {
   "fecha": "2026-12-06",
   "huella": "ba40f1b0b71164e6825019c8cb7a9cf458a78fe5e8e0ee9482398806a63229fa"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-12-06",
-  "huella": "0cb80559b7143a3b951f9f3181fab09aecf4117fe414a6dc26265d3dbfd5d8c9"
+  "fecha": "2026-12-07",
+  "huella": "bfb8bc69f373f37ac247d743e29235785d4eb770f581282d0b8bd7e40d675398"
  }
 }

@@ -7,4 +7,5 @@ export default {
   descargar: '/#descargar',
   video: '/#video',
   edge: 'https://microsoftedge.microsoft.com/addons/detail/tax-certeza-mexico-dof-e/hmgdpnleogoplogaehkdlaccpjnljeae',
+  chrome: 'https://chromewebstore.google.com/detail/tax-certeza-tipo-de-cambi/limhkenldheeddhkneadnmoghdamfgpj',
 };
