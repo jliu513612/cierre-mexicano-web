@@ -13,8 +13,8 @@ const HOST = 'taxcerteza.mx';
 
 test('embudo: la tabla de destinos es cerrada y solo lleva a sitios propios', async () => {
   const { default: embudo } = await imp('netlify/embudo.mjs');
-  assert.deepEqual(Object.keys(embudo).sort(), ['demo', 'descargar', 'edge', 'video', 'whatsapp']);
-  for (const [d, u] of Object.entries(embudo)) assert.match(u, /^(\/#[a-z]+|https:\/\/wa\.me\/528125834137(\?text=[^"<> ]+)?|https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/tax-certeza-mexico-dof-e\/hmgdpnleogoplogaehkdlaccpjnljeae)$/, d);
+  assert.deepEqual(Object.keys(embudo).sort(), ['chrome', 'demo', 'descargar', 'edge', 'video', 'whatsapp']);
+  for (const [d, u] of Object.entries(embudo)) assert.match(u, /^(\/#[a-z]+|https:\/\/wa\.me\/528125834137(\?text=[^"<> ]+)?|https:\/\/microsoftedge\.microsoft\.com\/addons\/detail\/tax-certeza-mexico-dof-e\/hmgdpnleogoplogaehkdlaccpjnljeae|https:\/\/chromewebstore\.google\.com\/detail\/tax-certeza-tipo-de-cambi\/limhkenldheeddhkneadnmoghdamfgpj)$/, d);
   const { eventoClic } = await imp('netlify/lib/descargas.mjs');
   for (const malo of ['otro', 'https://evil.example', '../descargar', '', 'constructor', 'toString', '__proto__'])
     assert.equal(eventoClic({ ts: 't', contexto: 'production', destino: malo, tabla: embudo }), null, `destino no permitido: ${malo}`);
@@ -42,6 +42,9 @@ test('embudo: la ruta /descargar/ir/<destino> redirige solo a la tabla y 404 a l
   const re = clicDe(Object.assign({ ruta: '/descargar/ir/edge', referer: 'https://taxcerteza.mx/herramientas/tipo-de-cambio/' }, base));
   assert.equal(re.location, embudo.edge);
   assert.deepEqual([re.evento.destino, re.evento.origen], ['edge', 'herramienta:tipo-de-cambio']);
+  const rc = clicDe(Object.assign({ ruta: '/descargar/ir/chrome', referer: 'https://taxcerteza.mx/herramientas/tipo-de-cambio/' }, base));
+  assert.equal(rc.location, embudo.chrome);
+  assert.deepEqual([rc.evento.destino, rc.evento.origen], ['chrome', 'herramienta:tipo-de-cambio']);
   for (const ruta of ['/descargar/ir/', '/descargar/ir/https://evil.example', '/descargar/ir/whatsapp/x', '/descargar/ir/__proto__', '/descargar', '/otra/ir/whatsapp'])
     assert.equal(clicDe(Object.assign({ ruta }, base)), null, ruta);
 });
@@ -114,7 +117,7 @@ test('embudo: el resumen cuenta clics reales por destino y por origen, aparte de
   assert.equal(r.descargas_total, 2, 'los clics y los usos no cuentan como descargas');
   assert.deepEqual(r.descargas_reales_por_origen, { portada: 1, sin_origen: 1 });
   assert.deepEqual([r.clics.total, r.clics.bots, r.clics.internos, r.clics.reales], [7, 1, 1, 5]);
-  assert.deepEqual(r.clics.reales_por_destino, { whatsapp: 2, demo: 1, descargar: 1, video: 1, edge: 0 });
+  assert.deepEqual(r.clics.reales_por_destino, { whatsapp: 2, demo: 1, descargar: 1, video: 1, edge: 0, chrome: 0 });
   assert.deepEqual(r.clics.reales_por_origen, { 'herramienta:verificar-factura': { whatsapp: 2, descargar: 1 }, blog: { video: 1 }, portada: { demo: 1 } });
   assert.equal(r.usos.reales, 1);
 });
@@ -129,6 +132,7 @@ test('embudo: las herramientas enlazan sus pasos del embudo por la ruta que cuen
     assert.ok(!/href="https:\/\/wa\.me\//.test(h), `${rel}: WhatsApp directo, sin contar`);
     assert.ok(!/href="\/#descargar"/.test(h), `${rel}: Descargar directo, sin contar`);
     assert.ok(!/href="https:\/\/microsoftedge\.microsoft\.com\//.test(h), `${rel}: Edge directo, sin contar`);
+    assert.ok(!/href="https:\/\/chromewebstore\.google\.com\//.test(h), `${rel}: Chrome directo, sin contar`);
     assert.ok(h.includes('href="/descargar/ir/descargar"') && h.includes('href="/descargar/ir/whatsapp"'), `${rel}: lleva los pasos por la ruta`);
   }
 });
