@@ -8,8 +8,8 @@
   "huella": "e033c535a4e623b13e49a5fe5fc42b98a0a75858dc6f542a65146f3a8936e316"
  },
  "/herramientas/aguinaldo/": {
-  "fecha": "2026-12-06",
-  "huella": "8b711e574adcd7627e89123ac86ff36cbb30aaf1590f276b00824c940ff85f13"
+  "fecha": "2026-12-09",
+  "huella": "ed98e33a3526014f7839f810f1e454b2140872559887877195d62daa9b55dbc8"
  },
  "/herramientas/calculadora-resico/": {
   "fecha": "2026-12-06",
@@ -20,12 +20,12 @@
   "huella": "95dff477296ff2a6457781a0fc449c43eb88aa7ae2c96eef2316eb25ce9bdbeb"
  },
  "/herramientas/carga-batch-diot/": {
-  "fecha": "2026-12-07",
-  "huella": "628660e9f155e107cf1047a06aa1168bf92e2b0121ff5cc8549dc386ad84a874"
+  "fecha": "2026-12-09",
+  "huella": "25a2530d5af822ac8315b0d973da1164f7fcbe5227c6c0a590682b2f3c27f949"
  },
  "/herramientas/complemento-de-pago/": {
-  "fecha": "2026-12-06",
-  "huella": "19c4b7a4aba230cd9ca6e95cba505b6b5ce8a2e33cb8682e3cc4e8127efa5bf0"
+  "fecha": "2026-12-09",
+  "huella": "0da121c9c8bfe31ccd82c6ce00f6ebe8c9d0a3d37917473fc6d3598e315b94e8"
  },
  "/herramientas/diagnostico-del-mes/": {
   "fecha": "2026-12-06",
@@ -57,10 +57,10 @@
  },
  "/herramientas/verificar-factura/": {
   "fecha": "2026-12-09",
-  "huella": "27154c38449629d3d9f53f73915ba6780eb750dbe33f13d65ab927c99c857188"
+  "huella": "60034db9d8bd1dd0873602edcfdfe0da38235f948d962e01d672133be785c6e9"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-12-07",
-  "huella": "bfb8bc69f373f37ac247d743e29235785d4eb770f581282d0b8bd7e40d675398"
+  "fecha": "2026-12-09",
+  "huella": "170acb2e44429e032cc8887920c4a0aa70452f3b2a97c2a601e5b25b0a7668f8"
  }
 }
