@@ -2,6 +2,7 @@
 id: 15_sat_vs_libros
 title: SAT vs Libros
 sidebar_position: 15
+description: "SAT vs Libros compara lo declarado ante el SAT contra lo calculado por la aplicación, mes por mes."
 ---
 
 # SAT vs Libros

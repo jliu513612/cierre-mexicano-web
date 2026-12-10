@@ -1,12 +1,12 @@
 {
-  "version": "1.0.52",
-  "fecha": "2026-12-03",
-  "notas_es": "Versión 1.0.52. Se incorporan las reglas de 625 Plataformas Tecnológicas con vigencia anual por ejercicio, anticipos Art. 25 LISR en 601, validación multicapa de complementos de pago (REP) en moneda nacional y extranjera (tasa IVA vs PPD original, parcialidades acumuladas y tope de efectivo Art. 27 fr. III) y liberación de IVA acreditable Art. 5 fr. IV multitasa en DIOT. Se refuerza la detección de conflictos de UUID entre periodos, la conciliación bancaria de liquidaciones totales/parciales y la exportación/envío de pólizas a CONTPAQi, junto con los esquemas XSD del SAT embarcados y mejoras de estabilidad. Revisa tus datos antes de declarar.",
-  "notas_en": "Version 1.0.52. Adds annual exercise-scoped 625 Digital Platforms rules, Art. 25 LISR advance payments for 601, multi-layer payment complement (REP) validation across MXN and foreign currencies (VAT rate vs original PPD, cumulative partial payments, and Art. 27 fr. III cash cap), and multi-rate Art. 5 fr. IV creditable VAT handling in DIOT. Strengthens cross-period UUID conflict detection, bank reconciliation for full and partial settlements, and CONTPAQi journal export/push, along with bundled SAT XSD schemas and stability improvements. Review your data before filing.",
+  "version": "1.0.53",
+  "fecha": "2026-12-10",
+  "notas_es": "Versión 1.0.53. Actualización y recargos en complementarias calculados solo sobre la diferencia a cargo (CFF arts. 17-A, 21 y 32), bloqueo de meses previos sin datos ni confirmación de «sin operaciones» (LISR art. 14) con regularización cronológica e incorporación de CFDI desfasados (nómina y REP por fecha de pago) con ventana previa al cierre. Incluye atribución por transacción sin doble ingreso en 626 RESICO PF (compatible con 605), candado de 5 años en 625 (art. 113-B), importación de declaración detallada tras acuse, prellenado DyP tras complementaria, tipo de cambio art. 44 día 1, DIOT de 54 campos con campos no aplicables vacíos y mejoras de estabilidad. Revisa tus datos antes de declarar.",
+  "notas_en": "Version 1.0.53. Computes inflation updates and surcharges on amended returns only over the incremental tax due (CFF Arts. 17-A, 21, and 32), blocks prior months missing CFDIs, receipts, or explicit zero-activity confirmation (LISR Art. 14) with chronological regularization, and incorporates delayed payroll and payment complement (REP) CFDIs into their payment month with a pre-close window. Adds per-transaction attribution without double income counting in 626 RESICO PF (compatible with 605), 5-year lock for 625 (Art. 113-B), detailed filing import after receipt, DyP prefill after amended returns, Art. 44 day-1 exchange rate, empty non-applicable fields in 54-field DIOT, and stability improvements. Review your data before filing.",
   "url_descarga": "https://taxcerteza.mx/#descargar",
-  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.52",
-  "sha256": "4caa98b91d00af0f6446671f9cac5de38d419a6db48323acf1de4c19624e70af",
-  "tamano_bytes": 184469473,
-  "firma_actualizacion": "AdgzOMUj316AS3YcgUpa9s4Pil1HthxkbnOcfNJHLRK3TV0tmJpBL1Ixs4BiscHTI+Zi4cvGqp9yyHiGM1aoBQ==",
-  "firma": "qo0eUwNmLbinJGKr6qMyXBsBcXgPEtJfb7HYRMlIAmr/K3srR46Up2GqD6+6CkizynidpgEjwXldreHfahc7AA=="
+  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.53",
+  "sha256": "5e760292dae3a244f1b23b3a9b0906d780751ba293f2d75ac0dd3cc284c35783",
+  "tamano_bytes": 184900860,
+  "firma_actualizacion": "LzFxbYf9bFUij0JwuSJZQQvdQ1V4lczfjgpHwouC5gMv/G+O1zUY1uher4e1j8XQ+BjOxEbhMLf/nxYrOKf9Cg==",
+  "firma": "kKyF0f31/RHClWAVekpeLVAgGwMGJwFUD8QB29ib9D4mpeBGnsHGBn0ADSoyrYDDpasfL7ef0SJK5WGggnBfBA=="
 }

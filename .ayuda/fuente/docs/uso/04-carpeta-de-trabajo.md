@@ -2,6 +2,7 @@
 id: 04_carpeta_trabajo
 title: Carpeta de trabajo
 sidebar_position: 4
+description: "Todos los datos (clientes, CFDIs, cierres, licencia) viven en una carpeta de trabajo; por omisión es %APPDATA%\\TaxCerteza."
 ---
 
 # Carpeta de trabajo

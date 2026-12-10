@@ -2,6 +2,7 @@
 id: 05_carga_datos
 title: Carga de datos
 sidebar_position: 5
+description: "Hay cuatro vías para alimentar la aplicación: descarga directa del SAT (recomendada), XML sueltos que ya tengas, el estado de cuenta bancario y la…"
 ---
 
 # Carga de datos

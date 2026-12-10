@@ -2,6 +2,7 @@
 id: 17_cierre_anual
 title: Cierre Anual
 sidebar_position: 17
+description: "Cierre Anual agrega el ejercicio completo sumando los meses ya calculados."
 ---
 
 # Cierre Anual

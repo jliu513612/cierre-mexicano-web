@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.53",
+      "fecha": "2026-12-10",
+      "titulo": "Regularización cronológica, CFDI desfasados y cálculo de complementarias",
+      "puntos": [
+        "Actualización y recargos en declaraciones complementarias calculados sobre la diferencia a cargo conforme a los artículos 17-A, 21 y 32 del CFF.",
+        "Control de meses previos sin datos ni confirmación de «sin operaciones» (artículo 14 de la LISR) y vista cronológica para ponerse al corriente.",
+        "Incorporación de nómina y complementos de pago (REP) desfasados al mes de su fecha de pago, con ventana previa al cierre para revisar documentos tardíos.",
+        "Atribución por transacción en RESICO 626 (compatible con 605), permanencia de cinco años en plataformas 625 y tipo de cambio del día 1 conforme al artículo 44.",
+        "Importación de declaración detallada tras el acuse, prellenado de DyP en complementarias y DIOT de 54 campos con importes no aplicables vacíos."
+      ]
+    },
+    {
       "version": "1.0.52",
       "fecha": "2026-12-03",
       "titulo": "Plataformas tecnológicas 625, validación REP y exportación CONTPAQi",

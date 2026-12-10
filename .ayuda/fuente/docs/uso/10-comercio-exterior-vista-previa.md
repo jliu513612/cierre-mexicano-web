@@ -2,6 +2,7 @@
 id: 10_comercio_ext
 title: Comercio Exterior (vista previa)
 sidebar_position: 10
+description: "Módulo en vista previa (por eso la pestaña dice Comercio Ext. con la marca de beta): la captura de pedimentos y el panorama por mes ya operan."
 ---
 
 # Comercio Exterior (vista previa)

@@ -2,6 +2,7 @@
 id: 13_cierre_mensual
 title: Cierre mensual
 sidebar_position: 13
+description: "El cierre del mes calcula IVA e ISR provisional a partir de los XML en disco y audita el resultado: si encuentra un problema grave…"
 ---
 
 # Cierre mensual

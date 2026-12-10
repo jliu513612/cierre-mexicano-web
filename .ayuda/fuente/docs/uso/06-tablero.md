@@ -2,6 +2,7 @@
 id: 06_tablero
 title: Tablero
 sidebar_position: 6
+description: "El Tablero es la vista de arranque: el estado de todos tus clientes de un vistazo. De aquí decides a quién le toca trabajo este mes."
 ---
 
 # Tablero

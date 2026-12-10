@@ -2,6 +2,7 @@
 id: 21_actualizacion_soporte
 title: Actualización de versión y soporte
 sidebar_position: 21
+description: "Tus datos no viven en la carpeta del programa: todo (clientes, CFDIs, cierres, licencia) se guarda en %APPDATA%\\TaxCerteza."
 ---
 
 # Actualización de versión y soporte

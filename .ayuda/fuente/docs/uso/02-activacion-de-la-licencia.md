@@ -2,6 +2,7 @@
 id: 02_activacion
 title: Activación de la licencia
 sidebar_position: 2
+description: "Activación de la licencia: Tax Certeza trae una prueba de 30 días."
 ---
 
 # Activación de la licencia
