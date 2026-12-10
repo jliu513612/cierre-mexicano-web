@@ -90,8 +90,8 @@
       "id": "yAYvIQpwDxg",
       "duracion_iso": "PT3M28S",
       "duracion_txt": "3 min 28 s",
-      "titulo": "Demo real (v1.0.52): 10 regímenes del SAT y cierre mensual local en Windows",
-      "descripcion": "Recorrido completo de Tax Certeza 1.0.52 en Windows: alta de clientes con 10 regímenes del SAT, CFDI, lista 69-B, IVA, ISR provisional, DIOT de 54 campos y pólizas CONTPAQi."
+      "titulo": "Demo real: cierre fiscal mensual del SAT en minutos (IVA, ISR, 69-B y DIOT)",
+      "descripcion": "Recorrido completo de Tax Certeza en Windows: alta de clientes con 10 regímenes del SAT, CFDI, lista 69-B, IVA, ISR provisional, DIOT de 54 campos y pólizas CONTPAQi."
     }
   }
 }
