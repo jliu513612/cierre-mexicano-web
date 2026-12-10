@@ -2,6 +2,7 @@
 id: 01_instalacion
 title: Instalación
 sidebar_position: 1
+description: "Instalación: TAX CERTEZA se descarga desde taxcerteza.mx."
 ---
 
 # Instalación

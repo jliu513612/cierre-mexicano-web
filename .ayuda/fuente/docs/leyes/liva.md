@@ -249,4 +249,4 @@ Extracto cotejado con el [texto oficial](https://www.diputados.gob.mx/LeyesBibli
 
 ---
 
-*Página generada el 04/12/2026 desde el registro de artículos cotejados.*
+*Página generada el 10/12/2026 desde el registro de artículos cotejados.*

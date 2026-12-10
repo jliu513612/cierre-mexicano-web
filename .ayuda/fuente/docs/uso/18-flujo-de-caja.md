@@ -2,6 +2,7 @@
 id: 18_flujo_caja
 title: Flujo de caja
 sidebar_position: 18
+description: "La pestaña Flujo de caja tiene dos vistas: Proyección a 13 semanas (qué esperas cobrar y pagar, partiendo del saldo bancario conciliado) y Flujo…"
 ---
 
 # Flujo de caja

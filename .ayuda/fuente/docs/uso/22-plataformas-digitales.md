@@ -2,6 +2,7 @@
 id: 22_plataformas
 title: Plataformas digitales
 sidebar_position: 22
+description: "Si tu cliente vende, transporta, entrega u hospeda a través de plataformas tecnológicas, la plataforma le retiene ISR e IVA y le entrega una constancia…"
 ---
 
 # Plataformas digitales

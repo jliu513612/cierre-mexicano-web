@@ -2,6 +2,7 @@
 id: 09_gasto_sin_comprobante
 title: Gasto sin comprobante (comisiones y otros cargos)
 sidebar_position: 9
+description: "Después de conciliar el banco quedan cargos que ningún CFDI ampara: comisiones bancarias, cargos de terminal punto de venta, gastos menores."
 ---
 
 # Gasto sin comprobante (comisiones y otros cargos)

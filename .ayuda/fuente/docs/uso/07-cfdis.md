@@ -2,6 +2,7 @@
 id: 07_cfdis
 title: CFDIs
 sidebar_position: 7
+description: "La pestaña CFDIs es la rejilla de trabajo con todos los comprobantes del rango elegido: fecha, tipo, contraparte, RFC, UUID, importes, estatus y cuenta…"
 ---
 
 # CFDIs

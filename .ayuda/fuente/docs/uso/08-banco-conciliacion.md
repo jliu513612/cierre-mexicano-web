@@ -2,6 +2,7 @@
 id: 08_banco
 title: Banco (conciliación)
 sidebar_position: 8
+description: "En Banco subes el estado de cuenta del mes y la aplicación concilia cada movimiento contra los CFDIs: cobros contra facturas emitidas, pagos contra…"
 ---
 
 # Banco (conciliación)

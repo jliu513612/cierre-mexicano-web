@@ -2,6 +2,7 @@
 id: 12_inventario
 title: Inventario
 sidebar_position: 12
+description: "Inventario está dentro de la pestaña Registros (subpestaña Inventario) y es de captura contable, no de cálculo fiscal: la deducción sale del CFDI de…"
 ---
 
 # Inventario

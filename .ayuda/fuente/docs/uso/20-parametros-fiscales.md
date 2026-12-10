@@ -2,6 +2,7 @@
 id: 20_parametros
 title: Parámetros fiscales
 sidebar_position: 20
+description: "Todos los valores legales que usan los cálculos (UMA, salarios mínimos, tarifas de ISR, subsidio, recargos…) están a la vista con su fuente oficial: la…"
 ---
 
 # Parámetros fiscales

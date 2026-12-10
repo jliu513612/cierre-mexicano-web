@@ -2,6 +2,7 @@
 id: 14_diot
 title: DIOT (vista previa y ajustes)
 sidebar_position: 14
+description: "DIOT (vista previa y ajustes): La DIOT informa al SAT tus operaciones con proveedores."
 ---
 
 # DIOT (vista previa y ajustes)

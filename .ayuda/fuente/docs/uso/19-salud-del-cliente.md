@@ -2,6 +2,7 @@
 id: 19_salud_cliente
 title: Salud del cliente
 sidebar_position: 19
+description: "Antes de cotizar una regularización, o para revisar de un vistazo un cliente que ya llevas, la tarjeta de salud examina los datos del RFC y resume, señal…"
 ---
 
 # Salud del cliente

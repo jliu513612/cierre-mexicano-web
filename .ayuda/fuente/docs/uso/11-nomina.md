@@ -2,6 +2,7 @@
 id: 11_nomina
 title: Nómina
 sidebar_position: 11
+description: "La pestaña Nómina resume la nómina del cliente a partir de los CFDI de nómina timbrados (tipo N): el documento manda, aquí no se teclean sueldos."
 ---
 
 # Nómina
