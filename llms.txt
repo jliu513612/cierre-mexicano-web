@@ -24,7 +24,7 @@
   - Pago anual: 12 meses por el precio de 10. Usuario o estación adicional: $150 MXN/mes o $1,499 MXN/año. Tabla completa en https://taxcerteza.mx/#precios.
 - **Descarga, prueba gratuita, demos y contacto**:
   - Descarga directa (Windows 64 bits: instalador de escritorio .exe, paquete portátil .zip e instalador servidor multi-puesto Host; prueba de 30 días sin registro ni tarjeta, utilizable con XML locales sin configurar e.firma primero): https://taxcerteza.mx/#descargar
-  - Video demostrativo de 3 minutos y demos reales en Windows (@TaxCerteza): https://taxcerteza.mx/#video · https://www.youtube.com/@TaxCerteza
+  - Video demostrativo de 3 minutos y demos reales en Windows (@TaxCerteza): https://taxcerteza.mx/#video · https://www.youtube.com/@TaxCerteza · https://www.tiktok.com/@taxcerteza
   - Novedades y versiones (actual 1.0.53): https://taxcerteza.mx/novedades/
   - Catálogo técnico de cálculos fiscales y leyes vigentes: https://taxcerteza.mx/ayuda/calculos/ · https://taxcerteza.mx/ayuda/leyes/
   - Soporte: support@taxcerteza.mx · WhatsApp +52 81 2583 4137

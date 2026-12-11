@@ -14,6 +14,7 @@ Sitio oficial de **Tax Certeza** (`https://taxcerteza.mx/`), software de escrito
 - Sitio web: https://taxcerteza.mx/
 - Publicaciones de instaladores (releases): https://github.com/jliu513612/taxcerteza-releases
 - YouTube: https://www.youtube.com/@TaxCerteza
+- TikTok: https://www.tiktok.com/@taxcerteza
 - X: https://x.com/TaxCerteza
 - Facebook: https://www.facebook.com/profile.php?id=61595089575092
 - Soporte: support@taxcerteza.mx
