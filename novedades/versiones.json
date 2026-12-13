@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.54",
+      "fecha": "2026-12-13",
+      "titulo": "Trabajo multi-puesto completo, REP vía terceros y rutas en español",
+      "puntos": [
+        "Trabajo en red local (Host) completo para despachos: captura de DIOT y anual ISR, conciliación SAT vs libros, banco contra CFDI, expediente fiscal, pedimentos y regularización mensual.",
+        "Cálculo de IVA con complementos de pago (REP) cobrados mediante terceros o plataformas, tolerancia de redondeo en montos mínimos y reconocimiento del entero de retenciones desde el acuse.",
+        "Cierre mensual de alto volumen con cálculo en segundo plano e indicador de progreso continuo, y nómina alineada por fecha de pago.",
+        "Instalación, base de datos y actualización en un clic compatibles con nombres de usuario y carpetas de Windows con acentos, «ñ» y símbolos.",
+        "Acceso directo al correo oficial de soporte (support@taxcerteza.mx) desde la ventana principal del programa."
+      ]
+    },
+    {
       "version": "1.0.53",
       "fecha": "2026-12-10",
       "titulo": "Regularización cronológica, CFDI desfasados y cálculo de complementarias",

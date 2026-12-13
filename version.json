@@ -1,12 +1,12 @@
 {
-  "version": "1.0.53",
-  "fecha": "2026-12-10",
-  "notas_es": "Versión 1.0.53. Actualización y recargos en complementarias calculados solo sobre la diferencia a cargo (CFF arts. 17-A, 21 y 32), bloqueo de meses previos sin datos ni confirmación de «sin operaciones» (LISR art. 14) con regularización cronológica e incorporación de CFDI desfasados (nómina y REP por fecha de pago) con ventana previa al cierre. Incluye atribución por transacción sin doble ingreso en 626 RESICO PF (compatible con 605), candado de 5 años en 625 (art. 113-B), importación de declaración detallada tras acuse, prellenado DyP tras complementaria, tipo de cambio art. 44 día 1, DIOT de 54 campos con campos no aplicables vacíos y mejoras de estabilidad. Revisa tus datos antes de declarar.",
-  "notas_en": "Version 1.0.53. Computes inflation updates and surcharges on amended returns only over the incremental tax due (CFF Arts. 17-A, 21, and 32), blocks prior months missing CFDIs, receipts, or explicit zero-activity confirmation (LISR Art. 14) with chronological regularization, and incorporates delayed payroll and payment complement (REP) CFDIs into their payment month with a pre-close window. Adds per-transaction attribution without double income counting in 626 RESICO PF (compatible with 605), 5-year lock for 625 (Art. 113-B), detailed filing import after receipt, DyP prefill after amended returns, Art. 44 day-1 exchange rate, empty non-applicable fields in 54-field DIOT, and stability improvements. Review your data before filing.",
+  "version": "1.0.54",
+  "fecha": "2026-12-13",
+  "notas_es": "Versión 1.0.54. Trabajo multi-puesto completo en red local (Host): captura de DIOT y anual ISR, conciliación SAT vs libros, banco contra CFDI, expediente fiscal, pedimentos y regularización mensual. Incluye cálculo de IVA con complementos de pago (REP) cobrados mediante terceros o plataformas, tolerancia de redondeo en montos mínimos, reconocimiento automático del entero de retenciones desde el acuse, nómina alineada por fecha de pago y cierre de alto volumen en segundo plano con indicador de progreso. Compatible con rutas y nombres de usuario de Windows con acentos, «ñ» y símbolos en instalación, base de datos y actualización en un clic, además del correo de soporte (support@taxcerteza.mx) en la ventana principal. Revisa tus datos antes de declarar.",
+  "notas_en": "Version 1.0.54. Full multi-workstation local-network (Host) support: DIOT and annual ISR capture, SAT vs books reconciliation, bank vs CFDI review, fiscal dossier export, pedimentos lineage, and monthly regularization. Adds VAT calculation for payment complements (REP) collected via third parties or platforms, rounding tolerance on small amounts, automatic withholding payment recognition from imported receipts, payment-date aligned payroll, and background high-volume monthly close with live progress indicator. Full support for Windows usernames and paths containing accents, ñ, and symbols across install, database, and one-click updates, plus direct support email (support@taxcerteza.mx) in the main window. Review your data before filing.",
   "url_descarga": "https://taxcerteza.mx/#descargar",
-  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.53",
-  "sha256": "5e760292dae3a244f1b23b3a9b0906d780751ba293f2d75ac0dd3cc284c35783",
-  "tamano_bytes": 184900860,
-  "firma_actualizacion": "LzFxbYf9bFUij0JwuSJZQQvdQ1V4lczfjgpHwouC5gMv/G+O1zUY1uher4e1j8XQ+BjOxEbhMLf/nxYrOKf9Cg==",
-  "firma": "kKyF0f31/RHClWAVekpeLVAgGwMGJwFUD8QB29ib9D4mpeBGnsHGBn0ADSoyrYDDpasfL7ef0SJK5WGggnBfBA=="
+  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.54",
+  "sha256": "726fc25a9a357eba1814de0f2805305b6876ce410fb2d652d0adb1b2eee28c42",
+  "tamano_bytes": 185293217,
+  "firma_actualizacion": "pwZMmxmyT3jpuRVriQckZWsZEqBk4wIcVxrjlSI4RF1QyIBHdwFRFK5OEyCxAEDyzGJuZ8VZZtcZnGXGFqquBQ==",
+  "firma": "PXRRu91NfrsSP949VTNJKMzuBRCwWgpg4GXGMZoyzoyBwd3Kav9vs8Pz7d5XQ2zRK2hifshCYmzhBtyTGqNTDQ=="
 }
