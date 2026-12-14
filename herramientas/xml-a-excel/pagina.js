@@ -1,4 +1,4 @@
-/* Pinta la vista previa y descarga el CSV para Excel. La logica esta en xml_excel.js; nada sale del navegador. */
+/* Pinta la vista previa, selector de columnas y descarga el CSV para Excel. La logica esta en xml_excel.js; nada sale del navegador. */
 (function () {
   'use strict';
   var X = window.TCXmlExcel;
@@ -7,6 +7,7 @@
   var res = document.getElementById('res-xml-excel');
   if (!X || !entrada || !res) return;
   var MAX_ARCHIVOS = 500, MAX_BYTES = 2 * 1024 * 1024, MAX_VISTA = 50;
+  var STORAGE_KEY = 'tc_xml_excel_cols_v1';
 
   function el(etiqueta, clase, texto) {
     var n = document.createElement(etiqueta);
@@ -21,6 +22,30 @@
     return h.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
   }
 
+  function cargarColumnas() {
+    var validas = {};
+    X.COLUMNAS.forEach(function (c) { validas[c.clave] = true; });
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          var filtradas = arr.filter(function (k) { return validas[k]; });
+          if (filtradas.length) return filtradas;
+        }
+      }
+    } catch (_e) { /* almacenamiento local opcional */ }
+    return X.PRESETS.completo.slice();
+  }
+
+  function guardarColumnas(claves) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(claves));
+    } catch (_e) { /* almacenamiento local opcional */ }
+  }
+
+  var seleccionadas = cargarColumnas();
+
   function leerTexto(f) {
     if (f.text) return f.text();
     return new Promise(function (ok, mal) {
@@ -31,8 +56,8 @@
     });
   }
 
-  function descargarCsv(filas) {
-    var blob = new Blob(['\ufeff' + X.csv(filas)], { type: 'text/csv;charset=utf-8' });
+  function descargarCsv(filas, cols) {
+    var blob = new Blob(['\ufeff' + X.csv(filas, cols)], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'cfdi-xml-a-excel_' + hoyIso() + '.csv';
@@ -41,6 +66,82 @@
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
     if (window.TCUso) window.TCUso.registrar('xml-a-excel', filas.length, 'descarga_csv');
+  }
+
+  function construirSelectorColumnas(alCambiar) {
+    var caja = el('details', 'xml-cols');
+    var resumen = el('summary', 'xml-cols-resumen');
+    caja.appendChild(resumen);
+
+    var cuerpo = el('div', 'xml-cols-cuerpo');
+    var barra = el('div', 'xml-cols-presets');
+    var aviso = el('p', 'xml-cols-aviso');
+    aviso.setAttribute('aria-live', 'polite');
+
+    var listaCheck = [];
+
+    function actualizarResumen() {
+      resumen.textContent = 'Elegir columnas para Excel (' + seleccionadas.length + ' de ' + X.COLUMNAS.length + ')';
+      if (alCambiar) alCambiar(seleccionadas);
+    }
+
+    function aplicarClaves(claves) {
+      var mapa = {};
+      claves.forEach(function (k) { mapa[k] = true; });
+      seleccionadas = X.COLUMNAS.filter(function (c) { return mapa[c.clave]; }).map(function (c) { return c.clave; });
+      if (!seleccionadas.length) seleccionadas = X.PRESETS.completo.slice();
+      listaCheck.forEach(function (item) { item.input.checked = !!mapa[item.clave]; });
+      aviso.textContent = '';
+      guardarColumnas(seleccionadas);
+      actualizarResumen();
+    }
+
+    [
+      ['Todas (' + X.PRESETS.completo.length + ')', X.PRESETS.completo, 'completo'],
+      ['Cierre IVA e ISR (' + X.PRESETS.cierre.length + ')', X.PRESETS.cierre, 'cierre'],
+      ['Resumen básico (' + X.PRESETS.basico.length + ')', X.PRESETS.basico, 'basico'],
+    ].forEach(function (p) {
+      var btn = el('button', 'btn btn-ghost xml-cols-preset', p[0]);
+      btn.type = 'button';
+      btn.setAttribute('data-preset', p[2]);
+      btn.addEventListener('click', function () { aplicarClaves(p[1]); });
+      barra.appendChild(btn);
+    });
+    cuerpo.appendChild(barra);
+
+    var rejilla = el('div', 'xml-cols-grid');
+    var mapaInicial = {};
+    seleccionadas.forEach(function (k) { mapaInicial[k] = true; });
+
+    X.COLUMNAS.forEach(function (col) {
+      var lbl = el('label', 'xml-cols-item');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.value = col.clave;
+      cb.checked = !!mapaInicial[col.clave];
+      cb.addEventListener('change', function () {
+        var actuales = listaCheck.filter(function (it) { return it.input.checked; }).map(function (it) { return it.clave; });
+        if (!actuales.length) {
+          cb.checked = true;
+          aviso.textContent = 'Deja al menos una columna marcada para descargar el archivo.';
+          return;
+        }
+        aviso.textContent = '';
+        seleccionadas = actuales;
+        guardarColumnas(seleccionadas);
+        actualizarResumen();
+      });
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode(' ' + col.etiqueta));
+      rejilla.appendChild(lbl);
+      listaCheck.push({ clave: col.clave, input: cb });
+    });
+
+    cuerpo.appendChild(rejilla);
+    cuerpo.appendChild(aviso);
+    caja.appendChild(cuerpo);
+    actualizarResumen();
+    return caja;
   }
 
   function procesar(lista) {
@@ -73,13 +174,16 @@
       (otros ? ', ' + otros + (otros === 1 ? ' que no es CFDI o no se pudo leer' : ' que no son CFDI o no se pudieron leer') : '')));
     if (omitidos) res.appendChild(el('p', '', 'Se leyeron los primeros ' + MAX_ARCHIVOS + ' archivos; ' + omitidos + ' quedaron fuera.'));
 
+    res.appendChild(construirSelectorColumnas());
+
     var boton = el('button', 'btn btn-primary op-enviar', 'Descargar archivo para Excel (.csv)');
     boton.type = 'button';
     var estadoDescarga = el('p', 'op-estado');
     estadoDescarga.setAttribute('role', 'status');
     boton.addEventListener('click', function () {
-      descargarCsv(filas);
-      estadoDescarga.textContent = 'Archivo descargado (' + filas.length + (filas.length === 1 ? ' fila' : ' filas') + '). Ábrelo en Excel.';
+      descargarCsv(filas, seleccionadas);
+      estadoDescarga.textContent = 'Archivo descargado (' + filas.length + (filas.length === 1 ? ' fila' : ' filas') +
+        ', ' + seleccionadas.length + (seleccionadas.length === 1 ? ' columna' : ' columnas') + '). Ábrelo en Excel.';
     });
     res.appendChild(boton);
     res.appendChild(estadoDescarga);
@@ -90,7 +194,7 @@
     wrap.setAttribute('aria-label', 'Vista previa de CFDI leídos');
     var tabla = el('table');
     var thead = el('thead'), trHead = el('tr');
-    ['Archivo', 'Tipo', 'Fecha', 'RFC emisor', 'RFC receptor', 'Subtotal', 'IVA', 'Total', 'Estado'].forEach(function (c) {
+    ['Archivo', 'Tipo', 'Fecha', 'RFC emisor', 'RFC receptor', 'Subtotal', 'IVA', 'Ret. ISR', 'Ret. IVA', 'Total', 'Estado'].forEach(function (c) {
       var th = el('th', '', c);
       th.scope = 'col';
       trHead.appendChild(th);
@@ -102,7 +206,8 @@
     for (var i = 0; i < limite; i++) {
       var f = filas[i], tr = el('tr');
       [f.archivo, f.tipo || '-', f.fecha ? f.fecha.slice(0, 10) : '-', f.rfcEmisor || '-', f.rfcReceptor || '-',
-        f.subtotal || '-', f.ivaTrasladado || '-', f.total || '-', f.estado === 'OK' ? 'OK' : f.estado].forEach(function (v) {
+        f.subtotal || '-', f.ivaTrasladado || '-', f.isrRetenido || '-', f.ivaRetenido || '-',
+        f.total || '-', f.estado === 'OK' ? 'OK' : f.estado].forEach(function (v) {
         tr.appendChild(el('td', '', v));
       });
       tbody.appendChild(tr);
