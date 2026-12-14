@@ -56,6 +56,24 @@ test('CFF art. 17-A segundo parrafo: pago antes de publicacion DOF usa ultimo IN
   assert.equal(r.clase, 'RECARGOS_CON_SUSTITUCION_INPC');
 });
 
+test('INPC noviembre 2026: cambia en la publicación del 10 de diciembre, no en la firma del 9', () => {
+  const calcular = fechaPago => calc.calcular({ monto: 10000, fechaDebio: '2026-11-17', fechaPago });
+  const antes = calcular('2026-12-09');
+  assert.equal(antes.ok, true);
+  assert.deepEqual([antes.inpc.mesDestinoUsado, antes.inpc.inpcDestino, antes.inpc.sustituido, antes.factor, antes.total],
+    ['2026-10', '147.026', true, '1.0000', 10207]);
+  for (const fecha of ['2026-12-10', '2026-12-14']) {
+    const r = calcular(fecha);
+    assert.equal(r.ok, true);
+    assert.deepEqual([r.inpc.mesDestinoUsado, r.inpc.inpcDestino, r.inpc.sustituido, r.factor, r.total],
+      ['2026-11', '148.176', false, '1.0078', 10286.61]);
+  }
+  const enero = calcular('2027-01-04');
+  assert.equal(enero.ok, true);
+  assert.deepEqual([enero.inpc.mesDestinoPedido, enero.inpc.mesDestinoUsado, enero.inpc.sustituido],
+    ['2026-12', '2026-11', true]);
+});
+
 test('deflacion: factor menor a 1 se fija en 1.0000 (CFF art. 17-A)', () => {
   // 2020-04 (105.755) < 2020-03 (106.838): debio 2020-04-17 (origen 2020-03), pago 2020-05-20 (destino 2020-04)
   const r = calc.calcular({ monto: 10000, fechaDebio: '2020-04-17', fechaPago: '2020-05-20' });
