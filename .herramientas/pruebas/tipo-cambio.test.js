@@ -20,7 +20,7 @@ test('tipo de cambio: los datos publicados son los del programa, tal cual', () =
   const sin = o => { const c = Object.assign({}, o); delete c._nota; return c; };
   assert.deepEqual(sin(DATOS), sin(FUENTE));
   assert.equal(DATOS.serie, 'SF43718');
-  assert.deepEqual(tc.anios, [2024, 2025, 2026]);
+  assert.deepEqual(tc.anios, [2024, 2025, 2026, 2027]);
   for (const f of Object.values(DATOS.fuentes)) assert.match(f.url, /^https:\/\/(www\.diputados\.gob\.mx|dof\.gob\.mx)\//);
   assert.ok(DATOS.calendarios['2026'].includes('2026-09-16') && DATOS.calendarios['2026'].includes('2026-12-12'));
 });
@@ -39,11 +39,29 @@ test('tipo de cambio: fechas iguales al programa, dia por dia (vectores ejecutad
   assert.ok(cubiertos > 1000 && noCubiertos > 10, `los dos lados del calendario estan en los vectores (${cubiertos} / ${noCubiertos})`);
 });
 
+test('tipo de cambio: calendario CNBV 2027 sin anticipar el FIX', () => {
+  assert.deepEqual(DATOS.calendarios['2027'], [
+    '2027-01-01', '2027-02-01', '2027-03-15', '2027-03-25', '2027-03-26',
+    '2027-05-01', '2027-09-16', '2027-11-02', '2027-11-15', '2027-12-12', '2027-12-25',
+  ]);
+  assert.match(DATOS.fuentes['cnbv-dias-inhabiles-2027'].url, /[?&]codigo=5805364(?:&|$)/);
+  for (const [fecha, determinado, publicadoDOF] of [
+    ['2027-01-01', '2026-12-30', '2026-12-31'],
+    ['2027-01-08', '2027-01-06', '2027-01-07'],
+    ['2027-03-29', '2027-03-23', '2027-03-24'],
+  ]) {
+    const r = tc.consultar(fecha, { '2026-12-29': '18.0000' }).obligaciones;
+    assert.deepEqual([r.determinado, r.publicado_dof, r.motivo, r.valor],
+      [determinado, publicadoDOF, 'SIN_DATO', undefined], fecha);
+  }
+  assert.equal(tc.ultimoEsperado(Date.parse('2027-03-26T22:00:00Z')), '2027-03-24');
+});
+
 test('tipo de cambio: fuera del calendario de la CNBV no responde (falla cerrado)', () => {
-  assert.equal(tc.paraObligaciones('2027-01-02'), 'NO_CUBIERTO');
+  assert.equal(tc.paraObligaciones('2028-01-08'), 'NO_CUBIERTO');
   assert.equal(tc.paraObligaciones('2024-01-02'), 'NO_CUBIERTO', 'lo determinado cae en 2023');
   assert.equal(tc.esHabil('2023-06-01'), 'NO_CUBIERTO');
-  const r = tc.consultar('2027-03-01', { '2027-02-25': '18.0000' });
+  const r = tc.consultar('2028-03-01', { '2028-02-28': '18.0000' });
   assert.equal(r.obligaciones.motivo, 'NO_CUBIERTO');
   assert.equal(r.obligaciones.valor, undefined, 'no inventa un valor aunque la serie traiga uno');
   assert.deepEqual(tc.consultar('2026-02-30', {}), { ok: false, motivo: 'FECHA' });
@@ -112,7 +130,7 @@ test('tipo de cambio: el cotejo diario se pone rojo ante cualquier diferencia', 
   assert.ok(!c3.ok && /se esperaban al menos/.test(c3.diferencias.at(-1)), 'una tabla oficial con menos dias');
   const c4 = cotejar({ serie, oficial: filas.map(r => r.fecha === '2026-10-12' ? Object.assign({}, r, { determinacion: null, dof: null }) : r), hoy: '2026-10-21' });
   assert.ok(!c4.ok && c4.diferencias.some(d => /habil/.test(d)), 'un dia habil que la tabla oficial trata como inhabil');
-  const c5 = cotejar({ serie, oficial: [{ fecha: '2027-01-04', determinacion: '18.0000', dof: '18.0000', obligaciones: '18.0000' }], hoy: '2027-01-05', minimo: 1 });
+  const c5 = cotejar({ serie, oficial: [{ fecha: '2028-01-04', determinacion: '18.0000', dof: '18.0000', obligaciones: '18.0000' }], hoy: '2028-01-05', minimo: 1 });
   assert.ok(!c5.ok && /sin calendario/.test(c5.diferencias[0]), 'un ano sin calendario no pasa el cotejo');
 
   assert.throws(() => publicable({ serie, cotejo: c1, generado: 'x' }), /no se publica/);
@@ -214,7 +232,7 @@ test('tipo de cambio: que dato debe estar cargado a cada hora', () => {
   assert.equal(tc.ultimoEsperado(Date.parse('2026-10-18T22:00:00Z')), '2026-10-16');
   assert.equal(tc.ultimoEsperado(Date.parse('2026-10-19T05:00:00Z')), '2026-10-16');
   assert.equal(tc.ultimoEsperado(Date.parse('2026-09-16T22:00:00Z')), '2026-09-15');
-  assert.equal(tc.ultimoEsperado(Date.parse('2027-01-04T22:00:00Z')), 'NO_CUBIERTO', 'sin calendario no se puede saber');
+  assert.equal(tc.ultimoEsperado(Date.parse('2028-01-04T22:00:00Z')), 'NO_CUBIERTO', 'sin calendario no se puede saber');
 });
 
 test('tipo de cambio: la vigilancia diaria se pone roja con datos atrasados o que no cuadran', async () => {
@@ -230,7 +248,17 @@ test('tipo de cambio: la vigilancia diaria se pone roja con datos atrasados o qu
   assert.ok(!vigilarPublicado({ pub: otro, filas, ahora }).ok, 'un valor distinto de la tabla oficial');
   const sin = JSON.parse(JSON.stringify(pub)); sin.cotejo.ok = false;
   assert.ok(!vigilarPublicado({ pub: sin, filas, ahora }).ok, 'lo publicado sin cotejo en verde');
-  assert.ok(!vigilarPublicado({ pub, filas, ahora: new Date('2027-01-05T21:00:00Z') }).ok, 'sin calendario no se da por bueno');
+  assert.ok(!vigilarPublicado({ pub, filas, ahora: new Date('2028-01-05T21:00:00Z') }).ok, 'sin calendario no se da por bueno');
+});
+
+test('tipo de cambio: la vigilancia de Netlify reconoce la Semana Santa de 2027', async () => {
+  const { vigilarPublicado } = await imp('netlify/lib/tipo-cambio.mjs');
+  const pub = { serie: 'SF43718', valores: { '2027-03-23': '18.0000' },
+    ultimo_dato: '2027-03-23', cotejo: { ok: true } };
+  const r = vigilarPublicado({ pub, filas: [], ahora: new Date('2027-03-26T22:00:00Z') });
+  assert.equal(r.ok, false, 'sin las cotizaciones no se da por verificada la serie');
+  assert.match(r.texto, /ya debe estar el del 2027-03-24/);
+  assert.doesNotMatch(r.texto, /no hay calendario/);
 });
 
 // --- Descarga de un rango (tc.rango + tc.csv): la misma regla que la consulta, sin numeros inventados.
@@ -266,12 +294,13 @@ test('tipo de cambio: las filas sin valor llevan su motivo y ningun numero (regl
   const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'tipo-cambio', 'fix.json'), 'utf8'));
   delete j.valores['2026-06-15'];   // un hueco en la serie, anterior a lo cargado
   const ms = Date.parse('2026-10-22T21:00:00Z');   // a esta hora ya existe el FIX del 22, y los datos llegan al 20
-  const r = tc.rango('2026-06-15', '2027-01-02', j, ms).filas;
+  const r = tc.rango('2026-06-15', '2028-01-08', j, ms).filas;
   const de = f => r.find(x => x.fecha === f);
   assert.equal(de('2026-06-17').estado, 'SIN_DATO', 'su FIX es el del 15, que falta');
   assert.equal(de('2026-10-23').estado, 'NO_AL_DIA', 'el del 21 ya existe y no esta cargado');
   assert.equal(de('2026-12-31').estado, 'AUN_SIN_PUBLICAR');
-  assert.equal(de('2027-01-02').estado, 'SIN_CALENDARIO');
+  assert.equal(de('2027-01-08').estado, 'AUN_SIN_PUBLICAR');
+  assert.equal(de('2028-01-08').estado, 'SIN_CALENDARIO');
   for (const x of r) if (x.estado !== 'CON_VALOR') assert.equal(x.valor, null, x.fecha);
   const csv = tc.csv(r);
   const lineas = csv.split('\r\n');
@@ -300,9 +329,9 @@ test('tipo de cambio: el rango no tiene tope, y al reves se toma en orden (el de
   for (const f of r.filas) assert.equal(f.valor === null, f.estado !== 'CON_VALOR', f.fecha);
   assert.equal(r.filas.find(f => f.fecha === '2026-03-10').valor, '17.7962');
   assert.equal(r.filas.find(f => f.fecha === '2025-10-01').estado, 'SIN_DATO');
-  // los tres anos con calendario de la CNBV de una vez, y mas alla tambien: cada fila con su motivo
-  const todo = tc.rango('2023-12-01', '2027-02-01', j, ms);
-  assert.ok(todo.ok && todo.filas.length === 1159, `${todo.filas.length}`);
+  // los cuatro anos con calendario de la CNBV de una vez, y mas alla tambien: cada fila con su motivo
+  const todo = tc.rango('2023-12-01', '2028-02-01', j, ms);
+  assert.ok(todo.ok && todo.filas.length === 1524, `${todo.filas.length}`);
   assert.equal(todo.filas.filter(f => f.estado === 'SIN_CALENDARIO').length > 0, true);
   // al reves: el mismo archivo, en orden, y se dice
   const inv = tc.rango('2026-10-21', '2025-10-01', j, ms);

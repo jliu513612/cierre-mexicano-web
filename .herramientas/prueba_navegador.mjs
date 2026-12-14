@@ -598,6 +598,12 @@ async function main() {
     exige(x.includes('$17.1277'), '16 de septiembre (inhabil bancario): $17.1277');
     x = await consulta('2026-12-31', null);
     exige(/Todavía no hay FIX/.test(x) && !/pesos por dólar/.test(x), 'una fecha sin dato todavia: lo dice y no da un valor');
+    exige(await p.js("['#tc-a', '#rd-a', '#rh-a'].every(s => document.querySelector(s)?.querySelector('option[value=\"2027\"]'))"),
+      'consulta y descarga ofrecen el año 2027');
+    x = await consulta('2027-03-29', null);
+    exige(/Todavía no hay FIX/.test(x) && /martes 23 de marzo de 2027/.test(x) &&
+      /miércoles 24 de marzo de 2027/.test(x) && !/pesos por dólar/.test(x),
+      '29 de marzo de 2027: explica las fechas tras Semana Santa, sin inventar el FIX');
     x = await consulta('2024-01-02', null);
     exige(/no responde/.test(x) && /CNBV/.test(x) && !/pesos por dólar/.test(x), '2 de enero de 2024 (el FIX cae en 2023, sin calendario de la CNBV): no responde y dice por que');
     x = await consulta('2026-02-30', null);

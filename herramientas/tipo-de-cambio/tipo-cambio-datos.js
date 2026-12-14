@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = datos;
   else raiz.TCTipoCambioDatos = datos;
 })(this, {
- "producto_commit": "2e984389",
+ "producto_commit": "b3c6d8e0",
  "serie": "SF43718",
  "calendarios": {
   "2024": [
@@ -45,6 +45,19 @@
    "2026-11-16",
    "2026-12-12",
    "2026-12-25"
+  ],
+  "2027": [
+   "2027-01-01",
+   "2027-02-01",
+   "2027-03-15",
+   "2027-03-25",
+   "2027-03-26",
+   "2027-05-01",
+   "2027-09-16",
+   "2027-11-02",
+   "2027-11-15",
+   "2027-12-12",
+   "2027-12-25"
   ]
  },
  "fuentes": {
@@ -79,6 +92,14 @@
    "vigencia": "DOF 10/12/2025, aplicable al año 2026",
    "norma_corta": "DOF 10/12/2025 — días de 2026 en que las entidades financieras supervisadas por la CNBV cierran y suspenden operaciones (nota 5775684)",
    "verificado": "2026-09-17"
+  },
+  "cnbv-dias-inhabiles-2027": {
+   "ley": "DOF-CNBV",
+   "articulo": "1 (días del año 2027)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5805364&fecha=26/11/2026",
+   "vigencia": "DOF 26/11/2026, aplicable al año 2027",
+   "norma_corta": "DOF 26/11/2026 — días de 2027 en que las entidades financieras supervisadas por la CNBV cierran y suspenden operaciones (nota 5805364)",
+   "verificado": "2026-11-26"
   }
  }
 });
