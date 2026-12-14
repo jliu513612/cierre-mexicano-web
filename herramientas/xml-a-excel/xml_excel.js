@@ -7,13 +7,52 @@
 })(this, function (Cfdi) {
   'use strict';
 
-  var ENCABEZADOS = [
-    'Archivo', 'Estado', 'Versión', 'Tipo', 'Fecha', 'Fecha de timbrado', 'UUID',
-    'Serie', 'Folio', 'RFC emisor', 'Nombre emisor', 'Régimen emisor',
-    'RFC receptor', 'Nombre receptor', 'Uso CFDI', 'Método de pago', 'Forma de pago',
-    'Moneda', 'Tipo de cambio', 'Subtotal', 'Descuento', 'IVA trasladado',
-    'Total impuestos trasladados', 'Total impuestos retenidos', 'Total', 'Observación',
+  var COLUMNAS = [
+    { clave: 'archivo', etiqueta: 'Archivo' },
+    { clave: 'estado', etiqueta: 'Estado' },
+    { clave: 'version', etiqueta: 'Versión' },
+    { clave: 'tipo', etiqueta: 'Tipo' },
+    { clave: 'fecha', etiqueta: 'Fecha' },
+    { clave: 'fechaTimbrado', etiqueta: 'Fecha de timbrado' },
+    { clave: 'uuid', etiqueta: 'UUID' },
+    { clave: 'serie', etiqueta: 'Serie' },
+    { clave: 'folio', etiqueta: 'Folio' },
+    { clave: 'rfcEmisor', etiqueta: 'RFC emisor' },
+    { clave: 'nombreEmisor', etiqueta: 'Nombre emisor' },
+    { clave: 'regimenEmisor', etiqueta: 'Régimen emisor' },
+    { clave: 'rfcReceptor', etiqueta: 'RFC receptor' },
+    { clave: 'nombreReceptor', etiqueta: 'Nombre receptor' },
+    { clave: 'usoCfdi', etiqueta: 'Uso CFDI' },
+    { clave: 'metodoPago', etiqueta: 'Método de pago' },
+    { clave: 'formaPago', etiqueta: 'Forma de pago' },
+    { clave: 'moneda', etiqueta: 'Moneda' },
+    { clave: 'tipoCambio', etiqueta: 'Tipo de cambio' },
+    { clave: 'subtotal', etiqueta: 'Subtotal' },
+    { clave: 'descuento', etiqueta: 'Descuento' },
+    { clave: 'ivaTrasladado', etiqueta: 'IVA trasladado' },
+    { clave: 'totalTrasladados', etiqueta: 'Total impuestos trasladados' },
+    { clave: 'isrRetenido', etiqueta: 'ISR retenido' },
+    { clave: 'ivaRetenido', etiqueta: 'IVA retenido' },
+    { clave: 'iepsRetenido', etiqueta: 'IEPS retenido' },
+    { clave: 'totalRetenidos', etiqueta: 'Total impuestos retenidos' },
+    { clave: 'total', etiqueta: 'Total' },
+    { clave: 'observacion', etiqueta: 'Observación' },
   ];
+
+  var ENCABEZADOS = COLUMNAS.map(function (c) { return c.etiqueta; });
+
+  var PRESETS = {
+    completo: COLUMNAS.map(function (c) { return c.clave; }),
+    cierre: [
+      'fecha', 'tipo', 'uuid', 'rfcEmisor', 'nombreEmisor', 'rfcReceptor',
+      'metodoPago', 'formaPago', 'subtotal', 'ivaTrasladado',
+      'isrRetenido', 'ivaRetenido', 'totalRetenidos', 'total',
+    ],
+    basico: [
+      'fecha', 'uuid', 'rfcEmisor', 'nombreEmisor',
+      'subtotal', 'ivaTrasladado', 'totalRetenidos', 'total',
+    ],
+  };
 
   function hijo(el, local) {
     for (var k = 0; k < el.hijos.length; k++) if (el.hijos[k].local === local) return el.hijos[k];
@@ -26,26 +65,38 @@
     return out;
   }
 
+  function sumarImpuesto(contenedor, etiquetaHijo, codigo) {
+    if (!contenedor) return '';
+    var lista = hijos(contenedor, etiquetaHijo);
+    var sumaCent = 0, hay = false;
+    for (var i = 0; i < lista.length; i++) {
+      var a = lista[i].attrs;
+      if (a.Impuesto === codigo && a.Importe !== undefined && a.Importe !== '') {
+        var v = Number(a.Importe);
+        if (!isNaN(v)) { sumaCent += Math.round(v * 100); hay = true; }
+      }
+    }
+    return hay ? (sumaCent / 100).toFixed(2) : '';
+  }
+
   function impuestosNivelComprobante(el) {
     var imp = hijo(el, 'Impuestos');
-    if (!imp) return { ivaTrasladado: '', totalTrasladados: '', totalRetenidos: '' };
+    if (!imp) {
+      return {
+        ivaTrasladado: '', totalTrasladados: '',
+        isrRetenido: '', ivaRetenido: '', iepsRetenido: '', totalRetenidos: '',
+      };
+    }
     var totalTras = imp.attrs.TotalImpuestosTrasladados || '';
     var totalRet = imp.attrs.TotalImpuestosRetenidos || '';
     var trasCont = hijo(imp, 'Traslados');
-    var sumaIva = 0, hayIva = false;
-    if (trasCont) {
-      var lista = hijos(trasCont, 'Traslado');
-      for (var i = 0; i < lista.length; i++) {
-        var a = lista[i].attrs;
-        if (a.Impuesto === '002' && a.Importe !== undefined && a.Importe !== '') {
-          var v = Number(a.Importe);
-          if (!isNaN(v)) { sumaIva += v; hayIva = true; }
-        }
-      }
-    }
+    var retCont = hijo(imp, 'Retenciones');
     return {
-      ivaTrasladado: hayIva ? sumaIva.toFixed(2) : '',
+      ivaTrasladado: sumarImpuesto(trasCont, 'Traslado', '002'),
       totalTrasladados: totalTras,
+      isrRetenido: sumarImpuesto(retCont, 'Retencion', '001'),
+      ivaRetenido: sumarImpuesto(retCont, 'Retencion', '002'),
+      iepsRetenido: sumarImpuesto(retCont, 'Retencion', '003'),
       totalRetenidos: totalRet,
     };
   }
@@ -59,7 +110,8 @@
       rfcReceptor: '', nombreReceptor: '', usoCfdi: '',
       metodoPago: '', formaPago: '', moneda: '', tipoCambio: '',
       subtotal: '', descuento: '', ivaTrasladado: '',
-      totalTrasladados: '', totalRetenidos: '', total: '', observacion: '',
+      totalTrasladados: '', isrRetenido: '', ivaRetenido: '', iepsRetenido: '',
+      totalRetenidos: '', total: '', observacion: '',
     };
     var el;
     try { el = Cfdi.leerXml(texto); } catch (e) { base.observacion = e && e.message ? e.message : 'XML mal formado'; return base; }
@@ -95,10 +147,24 @@
     base.descuento = at.Descuento || '';
     base.ivaTrasladado = imp.ivaTrasladado;
     base.totalTrasladados = imp.totalTrasladados;
+    base.isrRetenido = imp.isrRetenido;
+    base.ivaRetenido = imp.ivaRetenido;
+    base.iepsRetenido = imp.iepsRetenido;
     base.totalRetenidos = imp.totalRetenidos;
     base.total = at.Total || '';
     if (!base.uuid) base.observacion = 'Sin timbre fiscal digital (UUID)';
     return base;
+  }
+
+  function resolverColumnas(clavesSeleccionadas) {
+    if (!Array.isArray(clavesSeleccionadas) || !clavesSeleccionadas.length) return COLUMNAS;
+    var elegidas = {};
+    for (var i = 0; i < clavesSeleccionadas.length; i++) elegidas[clavesSeleccionadas[i]] = true;
+    var out = [];
+    for (var j = 0; j < COLUMNAS.length; j++) {
+      if (elegidas[COLUMNAS[j].clave]) out.push(COLUMNAS[j]);
+    }
+    return out.length ? out : COLUMNAS;
   }
 
   function celda(v) {
@@ -109,20 +175,23 @@
   }
 
   /* Genera CSV RFC 4180 con CRLF. El llamador antepone BOM UTF-8 (\ufeff) al crear el Blob para Excel. */
-  function csv(filas) {
-    var lineas = [ENCABEZADOS.map(celda).join(',')];
+  function csv(filas, clavesSeleccionadas) {
+    var cols = resolverColumnas(clavesSeleccionadas);
+    var lineas = [cols.map(function (c) { return celda(c.etiqueta); }).join(',')];
     for (var i = 0; i < filas.length; i++) {
       var f = filas[i];
-      lineas.push([
-        f.archivo, f.estado, f.version, f.tipo, f.fecha, f.fechaTimbrado, f.uuid,
-        f.serie, f.folio, f.rfcEmisor, f.nombreEmisor, f.regimenEmisor,
-        f.rfcReceptor, f.nombreReceptor, f.usoCfdi, f.metodoPago, f.formaPago,
-        f.moneda, f.tipoCambio, f.subtotal, f.descuento, f.ivaTrasladado,
-        f.totalTrasladados, f.totalRetenidos, f.total, f.observacion,
-      ].map(celda).join(','));
+      var valores = [];
+      for (var j = 0; j < cols.length; j++) valores.push(celda(f[cols[j].clave]));
+      lineas.push(valores.join(','));
     }
     return lineas.join('\r\n') + '\r\n';
   }
 
-  return { ENCABEZADOS: ENCABEZADOS, leerFila: leerFila, csv: csv };
+  return {
+    COLUMNAS: COLUMNAS,
+    ENCABEZADOS: ENCABEZADOS,
+    PRESETS: PRESETS,
+    leerFila: leerFila,
+    csv: csv,
+  };
 });

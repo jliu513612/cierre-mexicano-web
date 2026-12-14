@@ -7,7 +7,7 @@ conversor de XML a Excel
 @@MIGA
 Convertir XML a Excel
 @@DESCRIPCION
-Para convertir XML a Excel sin subir tus facturas, arrastra hasta 500 CFDI del SAT en tu navegador y descarga un CSV listo con UUID, RFC e IVA.
+Para convertir XML a Excel sin subir archivos, arrastra hasta 500 CFDI del SAT en tu navegador: retenciones de ISR e IVA separadas y selección de columnas.
 @@SCRIPTS
 <script src="/herramientas/selector-archivos.js" defer></script>
 <script src="/herramientas/verificar-factura/cfdi.js" defer></script>
@@ -23,8 +23,8 @@ P: ¿El archivo descargado abre bien en Excel con acentos y ñ?
 R: Sí. Se descarga en formato CSV con marca UTF-8 (BOM) para que Excel en Windows y Mac muestre correctamente los nombres con acentos, la ñ y el carácter &.
 P: ¿Cuántos XML puedo convertir a la vez?
 R: Hasta 500 archivos de hasta 2 MB cada uno en una sola carga, de CFDI versión 3.3 o 4.0 (ingreso, egreso, pago, nómina y traslado).
-P: ¿Qué columnas incluye el archivo de Excel?
-R: Archivo, estado, versión, tipo de comprobante, fecha, fecha de timbrado, UUID, serie, folio, RFC y nombre del emisor, régimen fiscal del emisor, RFC y nombre del receptor, uso del CFDI, método y forma de pago, moneda, tipo de cambio, subtotal, descuento, IVA trasladado, total de impuestos trasladados, total de impuestos retenidos, total y observación.
+P: ¿Qué columnas incluye el archivo de Excel y puedo elegir cuáles exportar?
+R: Incluye 29 columnas: archivo, estado, versión, tipo de comprobante, fecha, fecha de timbrado, UUID, serie, folio, RFC y nombre del emisor, régimen fiscal del emisor, RFC y nombre del receptor, uso del CFDI, método y forma de pago, moneda, tipo de cambio, subtotal, descuento, IVA trasladado, total de impuestos trasladados, ISR retenido, IVA retenido, IEPS retenido, total de impuestos retenidos, total y observación. Antes de descargar puedes elegir las columnas exactas o usar un perfil rápido como Cierre IVA e ISR.
 P: ¿Esta herramienta valida si las facturas están vigentes en el SAT?
 R: No. Solo extrae los datos tal como vienen en cada XML. Para armar los enlaces de verificación en el SAT usa la herramienta de verificar factura.
 @@CUERPO
@@ -73,8 +73,9 @@ R: No. Solo extrae los datos tal como vienen en cada XML. Para armar los enlaces
     <div>
       <h3>Sí hace</h3>
       <ul>
-        <li>Lee hasta 500 XML de CFDI 3.3 o 4.0 en tu navegador y extrae una fila por comprobante.</li>
-        <li>Incluye UUID, fechas, emisor, receptor, método y forma de pago, moneda, tipo de cambio, subtotal, descuento, IVA trasladado, impuestos retenidos y total.</li>
+        <li>Lee hasta 500 XML de CFDI 3.3 o 4.0 en tu navegador y extrae una fila por comprobante con 29 columnas.</li>
+        <li>Separa las retenciones de ISR (001), IVA (002) e IEPS (003) además del total retenido, IVA trasladado, UUID, emisor, receptor, método y forma de pago.</li>
+        <li>Permite elegir qué columnas exportar (o aplicar los perfiles Todas, Cierre IVA e ISR o Resumen básico) y guarda tu preferencia en el navegador.</li>
         <li>Descarga un CSV en UTF-8 con BOM que Excel abre con columnas separadas y acentos correctos.</li>
       </ul>
     </div>

@@ -381,6 +381,10 @@ async function main() {
     await espera(300);
     const bytes = await (await cdp('Runtime.evaluate', { expression: "window.__blobs.length ? window.__blobs[window.__blobs.length-1].arrayBuffer().then(b=>[...new Uint8Array(b).slice(0,3)].join()) : ''", awaitPromise: true, returnByValue: true }, s)).result.value;
     exige(bytes === '239,187,191', `xml-a-excel: el CSV empieza con BOM UTF-8 (${bytes})`);
+    await js("const d=document.querySelector('#res-xml-excel details.xml-cols'); if(d) d.open=true; document.querySelector('#res-xml-excel button[data-preset=\"cierre\"]').click(); document.querySelector('#res-xml-excel button.op-enviar').click();");
+    await espera(300);
+    const encCierre = await (await cdp('Runtime.evaluate', { expression: "window.__blobs.length ? window.__blobs[window.__blobs.length-1].text().then(t=>t.replace(/^\\uFEFF/,'').split('\\r\\n')[0]) : ''", awaitPromise: true, returnByValue: true }, s)).result.value;
+    exige(encCierre.split(',').length === 14 && encCierre.includes('ISR retenido') && encCierre.includes('IVA retenido'), `xml-a-excel: selector de columnas exporta perfil Cierre IVA e ISR (${encCierre})`);
     const salidas = eventos.slice(desde).filter(e => e.sessionId === s && e.method === 'Network.requestWillBeSent' && !e.params.request.url.startsWith(`http://127.0.0.1:${PUERTO}/`) && !e.params.request.url.startsWith('data:'));
     exige(salidas.length === 0 && recibidos.length === 0, `xml-a-excel no envia los XML (${salidas.length} fuera, ${recibidos.length} POST)`);
     exige(v.csp === '', `xml-a-excel: cero violaciones de la politica (${v.csp})`);
