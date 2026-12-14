@@ -10,7 +10,7 @@
   "calendario-dia-17": ["lisr-14", "liva-5-d", "cff-12", "rmf-2026-4-5-1", "rmf-2026-2-1-6", "dec-compila-2013-5.1"],
   "iva-del-mes": ["liva-1-b", "liva-5", "liva-5-d", "liva-1-a", "lisr-27", "cff-69-b"],
   "diagnostico-del-mes": ["liva-1-b", "liva-5", "cff-69-b", "cff-29-a", "rmf-2026-2-7-1-32"],
-  "tipo-de-cambio": ["cff-20", "cnbv-dias-inhabiles-2024", "cnbv-dias-inhabiles-2025", "cnbv-dias-inhabiles-2026"],
+  "tipo-de-cambio": ["cff-20", "cnbv-dias-inhabiles-2024", "cnbv-dias-inhabiles-2025", "cnbv-dias-inhabiles-2026", "cnbv-dias-inhabiles-2027"],
   "xml-a-excel": ["cff-29-a"],
   "aguinaldo": ["lft-87", "lisr-93-xiv", "uma-2026"],
   "carga-batch-diot": ["rmf-2026-4-5-1", "cff-20", "cff-69-b"],
@@ -50,7 +50,8 @@
   "dec-compila-2013-5.1": "Decreto que compila diversos beneficios fiscales, artículo 5.1",
   "cnbv-dias-inhabiles-2024": "Días inhábiles bancarios de 2024 (CNBV, DOF 12-12-2023)",
   "cnbv-dias-inhabiles-2025": "Días inhábiles bancarios de 2025 (CNBV, DOF 27-12-2024)",
-  "cnbv-dias-inhabiles-2026": "Días inhábiles bancarios de 2026 (CNBV, DOF 10-12-2025)"
+  "cnbv-dias-inhabiles-2026": "Días inhábiles bancarios de 2026 (CNBV, DOF 10-12-2025)",
+  "cnbv-dias-inhabiles-2027": "Días inhábiles bancarios de 2027 (CNBV, DOF 26-11-2026)"
  },
  "fuera_del_registro": {
   "lft-87": {
