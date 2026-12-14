@@ -57,7 +57,8 @@
    "cff-20",
    "cnbv-dias-inhabiles-2024",
    "cnbv-dias-inhabiles-2025",
-   "cnbv-dias-inhabiles-2026"
+   "cnbv-dias-inhabiles-2026",
+   "cnbv-dias-inhabiles-2027"
   ],
   "aguinaldo": [
    "lft-87",
@@ -280,6 +281,12 @@
    "cita": "Ley de Ingresos de la Federación para 2027, artículo 11, fracción I (DOF 13-11-2026)",
    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LIF_2027.pdf",
    "revisado": "2026-12-04",
+   "en_registro": true
+  },
+  "cnbv-dias-inhabiles-2027": {
+   "cita": "Días inhábiles bancarios de 2027 (CNBV, DOF 26-11-2026)",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=5805364&fecha=26/11/2026",
+   "revisado": "2026-11-26",
    "en_registro": true
   }
  }
