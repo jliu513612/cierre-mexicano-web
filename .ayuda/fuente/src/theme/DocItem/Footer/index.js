@@ -47,6 +47,14 @@ const HERRAMIENTAS = {
     nombre: 'Convertir XML a Excel',
     ruta: '/herramientas/xml-a-excel/',
   },
+  resico: {
+    nombre: 'Calculadora RESICO 2026 y 2027',
+    ruta: '/herramientas/calculadora-resico/',
+  },
+  recargos: {
+    nombre: 'Actualización y recargos 2026',
+    ruta: '/herramientas/actualizacion-y-recargos/',
+  },
   diagnostico: {
     nombre: 'Diagnóstico del mes con tus XML',
     ruta: '/herramientas/diagnostico-del-mes/',
@@ -64,6 +72,12 @@ function elegirHerramienta(id, titulo) {
   if (/tipo de cambio|moneda extranjera|d[oó]lar/.test(texto)) return HERRAMIENTAS.tc;
   if (/complemento de pago|\brep\b/.test(texto)) return HERRAMIENTAS.rep;
   if (/aguinaldo/.test(texto)) return HERRAMIENTAS.aguinaldo;
+  if (/resico/.test(texto) && /f[ií]sica|1\.25/.test(texto) && !/plataforma/.test(texto)) {
+    return HERRAMIENTAS.resico;
+  }
+  if (/declaraci[oó]n complementaria|pago extempor[aá]neo|actualizaci[oó]n y recargos/.test(texto)) {
+    return HERRAMIENTAS.recargos;
+  }
   if (/\buma\b/.test(texto)) return HERRAMIENTAS.uma;
   if (/d[ií]a 17|fecha l[ií]mite|vencimiento|plazo/.test(texto)) return HERRAMIENTAS.dia17;
   if (/\brfc\b/.test(texto) && !id.startsWith('calculos/isr-') && !id.startsWith('calculos/iva-')) {
@@ -124,7 +138,7 @@ export default function FooterWrapper(props) {
           </a>
           <a
             className="tc-ayuda-cta__btn tc-ayuda-cta__btn--secundario"
-            href={`${herr.ruta}?from=${origen}`}
+            href={herr.ruta}
           >
             {herr.ruta === '/herramientas/' ? herr.nombre : `Usar gratis: ${herr.nombre}`}
           </a>
