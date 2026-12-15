@@ -66,6 +66,20 @@ const HERRAMIENTAS = {
 };
 
 function elegirHerramienta(id, titulo) {
+  // Estos documentos requieren comprobantes que la calculadora web no procesa.
+  if (id === 'calculos/iva-028' || id === 'calculos/iva-029') {
+    return {nombre: 'Revisar el cierre mensual en Windows', ruta: '/ayuda/uso/13_cierre_mensual/'};
+  }
+  if (id === 'calculos/iva-031') {
+    return {nombre: 'Revisar la DIOT en Windows', ruta: '/ayuda/uso/14_diot/'};
+  }
+  if (id === 'calculos/ope-002') {
+    return {nombre: 'Revisar pedimentos en Windows', ruta: '/ayuda/uso/10_comercio_ext/'};
+  }
+  if (id === 'calculos/isr-066') {
+    return {nombre: 'Consultar la guía del cierre anual', ruta: '/ayuda/uso/17_cierre_anual/'};
+  }
+  if (id === 'calculos/iva-041') return HERRAMIENTAS.retenciones;
   const texto = `${id} ${titulo}`.toLowerCase();
   if (/\bdiot\b/.test(texto)) return HERRAMIENTAS.diot;
   if (/69-?b|\befos\b|lista negra/.test(texto)) return HERRAMIENTAS.efos;
@@ -140,7 +154,7 @@ export default function FooterWrapper(props) {
             className="tc-ayuda-cta__btn tc-ayuda-cta__btn--secundario"
             href={herr.ruta}
           >
-            {herr.ruta === '/herramientas/' ? herr.nombre : `Usar gratis: ${herr.nombre}`}
+            {herr.ruta.startsWith('/ayuda/') || herr.ruta === '/herramientas/' ? herr.nombre : `Usar gratis: ${herr.nombre}`}
           </a>
         </div>
         <div className="tc-ayuda-cta__enlaces">

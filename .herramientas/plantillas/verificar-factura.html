@@ -7,7 +7,7 @@ verificación de facturas
 @@MIGA
 Verificar factura
 @@DESCRIPCION
-Para verificar y validar factura en el SAT gratis: suelta uno o varios XML en tu navegador sin subir archivos y abre el enlace oficial del SAT.
+Verificar y validar factura en el SAT con XML de CFDI 3.3 o 4.0. Lee hasta 500 archivos en tu navegador y abre el enlace oficial para consultar cada estado.
 @@SCRIPTS
 <script src="/herramientas/selector-archivos.js" defer></script>
 <script src="/herramientas/verificar-factura/cfdi.js" defer></script>
@@ -29,8 +29,9 @@ R: Que el archivo es un CFDI pero le falta algún dato que la página revisa, po
 @@CUERPO
 [[MIGAS]]
 <header class="cab">
-  <h1>Verificar y validar factura (CFDI)</h1>
-  <p class="lead">Para validar una factura en el SAT, suelta uno o varios XML de facturas. La página lee el UUID, los RFC del emisor y del receptor, el total y la fecha, revisa que el comprobante traiga los datos necesarios y arma, para cada uno, el enlace del servicio de verificación del SAT. Tú abres el enlace y el SAT te muestra el estado.</p>
+  <h1>Verificar y validar factura en el SAT con XML</h1>
+  <p class="lead">Para validar una factura, selecciona su XML y pulsa «Abrir en el SAT». El SAT te dirá si el CFDI está vigente o cancelado. Puedes preparar varios enlaces a la vez sin subir los archivos.</p>
+  <div class="acciones"><a class="btn btn-ghost" href="#sin-xml">Verificar con PDF o factura impresa</a></div>
 </header>
 
 <section class="tool" aria-labelledby="t-xml">
@@ -55,6 +56,17 @@ R: Que el archivo es un CFDI pero le falta algún dato que la página revisa, po
 </section>
 
 <section class="txt">
+  <h2>¿Qué significa el resultado de la lectura?</h2>
+  <ul>
+    <li><b>Completo.</b> El XML contiene los datos necesarios para armar el enlace. Abre la consulta y compara el folio fiscal (UUID), los RFC y el total con tu factura.</li>
+    <li><b>Incompleto.</b> Revisa qué dato falta y pide el XML timbrado al emisor. Un dato ausente no significa que la factura esté cancelada.</li>
+    <li><b>No es un CFDI o no se pudo leer.</b> Comprueba que elegiste el XML de la factura. Si descargaste un ZIP, extrae los archivos antes de seleccionarlos.</li>
+  </ul>
+  <p>Por ejemplo, si lees dos XML y ambos aparecen como «Completo», consulta cada folio por separado en el SAT. Uno podría estar vigente y el otro cancelado.</p>
+
+  <h2 id="sin-xml">Cómo verificar una factura si solo tienes el PDF</h2>
+  <p>Escanea el código QR impreso en la factura. Antes de abrirlo, comprueba que el destino sea <b>verificacfdi.facturaelectronica.sat.gob.mx</b>. Si no puedes leer el QR, busca «Verificación de comprobantes fiscales digitales por internet» en el portal del SAT y ten a mano el folio fiscal y los RFC del emisor y del receptor.</p>
+
   <h2>Qué hace y qué no</h2>
   <div class="dos">
     <div>

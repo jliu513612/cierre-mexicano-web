@@ -3,14 +3,30 @@
 Sitio Docusaurus con el material cliente-facing. **El contenido no se edita a
 mano: se GENERA** desde las fuentes que ya mantiene el proyecto.
 
-## Ver y construir
+## Construir la ayuda del sitio web
+
+Desde la raíz de este repositorio, copia `.ayuda/fuente/` a una carpeta de trabajo
+y `.ayuda/SELLO.json` a su directorio padre. Dentro de la copia, con Node 22 o 24:
 
 ```bash
-cd ayuda
-npm install          # la primera vez
-npm start            # servidor de desarrollo
-npm run build        # sitio estático en ayuda/build/
+npm ci
+npm run build
 ```
+
+El resultado está en `build/`. El paso `postbuild.mjs` mueve el script del tema a
+un archivo local para la política de contenido y mantiene fuera del índice la
+búsqueda y la página 404. Publica el conjunto de páginas y recursos de la misma
+compilación en `ayuda/`, también el índice de búsqueda y los nombres nuevos de
+los scripts. Desde la raíz, comprueba `node --test .ayuda/pruebas/*.test.js`.
+
+### Ejemplos para la web
+
+`ejemplos.js` añade casos ilustrativos a la explicación y una descripción breve
+para buscadores durante la compilación. Para cada ejemplo, contrasta el resultado
+con el producto de la versión del sello. Conserva las advertencias y revisa la
+ubicación del caso cuando cambie la fuente. La recomendación al pie se elige en
+`src/theme/DocItem/Footer/index.js`. Comprueba que el destino admita el tipo de
+documento de la página.
 
 ## Regenerar el contenido
 
