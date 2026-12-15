@@ -4,12 +4,15 @@ const ejemplos = {
   'iva-031': {
     antesDe: 'Si lo facturado en el mes no alcanza',
     detalle: '¿Qué ocurre si el anticipo es de otro mes?',
+    introduccion: 'Una nota de crédito con relación 07 puede documentar la aplicación de un anticipo. Para evitar duplicar el IVA, revisa la relación entre los tres CFDI y confirma cuándo se hicieron los pagos.',
+    otroPeriodo: 'Si el anticipo se pagó en otro mes, revisa ambos periodos, los CFDI y la evidencia de pago antes de decidir cómo reflejarlo en la DIOT. El ejemplo de arriba no determina el tratamiento entre periodos.',
+    resultado: 'Compara los importes y los CFDI del proveedor con tu conciliación. Si la aplicación no se refleja como esperabas, revisa la cadena de los tres XML antes de exportar.',
     descripcion: 'Tipo de relación 07 en una nota de crédito. Sigue tres CFDI del mismo proveedor y comprueba cómo se aplica el anticipo en la DIOT y cuándo queda en revisión.',
     contenido: `## Ejemplo de una nota de crédito con tipo de relación 07
 
-La clave **07** identifica la aplicación de un anticipo. Para comprobar por qué el IVA no se duplica, busca el UUID relacionado en el XML del egreso y localiza la factura del anticipo.
+En el [procedimiento A del Apéndice 6 de la guía del SAT](https://finanzas.tamaulipas.gob.mx/uploads/banner_pdf/Anexo_20_Guia_de_llenado_CFDI%204.0.pdf#page=70), el CFDI de egreso (E), con relación **07** y forma de pago **30**, apunta al CFDI de ingreso (I) por el valor total de la operación. La factura por el valor total, a su vez, apunta con relación **07** al CFDI de ingreso del anticipo.
 
-Supón que recibes estos tres CFDI del mismo proveedor en un mes, todos al 16 %. La factura final incluye la operación completa. Los signos indican el efecto de cada movimiento en pesos.
+Supón que los tres CFDI son del mismo proveedor, la tasa es del 16 % y tanto el anticipo como el saldo se pagaron en el mismo mes. La factura final incluye la operación completa. Los signos negativos muestran el efecto en la conciliación; no son importes negativos que se capturen en el XML.
 
 | Movimiento | Base | IVA |
 | --- | ---: | ---: |
@@ -18,11 +21,11 @@ Supón que recibes estos tres CFDI del mismo proveedor en un mes, todos al 16 %.
 | Aplicación del anticipo (07) | −$1,000 | −$160 |
 | **Total del proveedor** | **$5,000** | **$800** |
 
-En la vista previa de la DIOT, el IVA del proveedor es **$800** ($160 + $800 − $160). La nota aporta $0 al campo de devoluciones en este caso.
+En esta conciliación, el IVA de la operación suma **$800** ($160 + $800 − $160). El resultado ilustra cómo evitar el doble conteo; no garantiza que la vista previa procese automáticamente esta cadena.
 
 ### ¿Por qué queda en revisión?
 
-Tax Certeza para Windows comprueba que el documento relacionado sea una factura de anticipo del mismo proveedor. Si falta el UUID, el programa no encuentra el original, consta su cancelación o los datos no coinciden, deja la nota para revisión manual sin restarla automáticamente.
+Si Tax Certeza para Windows deja la nota en revisión manual o no muestra el importe esperado, abre los tres XML y comprueba ambos enlaces por UUID, el proveedor, el estado y los pagos. No cambies los UUID para forzar el cálculo.
 
 Si el anticipo corresponde a otro periodo, revisa ambos meses antes de comparar los importes. La [guía de la DIOT](../uso/14-diot-vista-previa-y-ajustes.md) explica dónde consultar los comprobantes de cada renglón. La calculadora web de IVA del mes no procesa notas de crédito ni CFDI con comprobantes relacionados.`,
   },
@@ -152,9 +155,21 @@ function preprocessor({filePath, fileContent}) {
   if (ejemplo.antesDe) {
     const corte = entrada.indexOf(ejemplo.antesDe, entrada.indexOf('\n# '));
     if (corte < 0) throw new Error(`Revisar el texto de ${filePath} antes de insertar el ejemplo`);
+    if (!ejemplo.introduccion) {
+      return [
+        entrada.slice(0, corte).trimEnd(), ejemplo.contenido, '## ' + ejemplo.detalle,
+        entrada.slice(corte).trimEnd(), fileContent.slice(inicio),
+      ].join('\n\n');
+    }
+    const seccion = fileContent.slice(inicio);
+    const resultadoOriginal = 'El anticipo aplicado no sale como devolución: se ve en que el renglón del proveedor no suma dos veces anticipo y factura.';
+    const inicioResumen = entrada.lastIndexOf('\n\n', corte);
+    if (inicioResumen < 0 || !seccion.includes(resultadoOriginal)) {
+      throw new Error(`Revisar el alcance de la explicación en ${filePath}`);
+    }
     return [
-      entrada.slice(0, corte).trimEnd(), ejemplo.contenido, '## ' + ejemplo.detalle,
-      entrada.slice(corte).trimEnd(), fileContent.slice(inicio),
+      entrada.slice(0, inicioResumen).trimEnd(), ejemplo.introduccion, ejemplo.contenido,
+      '## ' + ejemplo.detalle, ejemplo.otroPeriodo, seccion.replace(resultadoOriginal, ejemplo.resultado),
     ].join('\n\n');
   }
   return entrada + ejemplo.contenido + '\n\n' + fileContent.slice(inicio);

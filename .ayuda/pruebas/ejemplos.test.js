@@ -36,3 +36,15 @@ for (const [id, destino] of Object.entries(destinos)) {
     }
   });
 }
+
+test('iva-031: cadena del SAT, alcance del ejemplo y revisión antes de exportar', () => {
+  const html = readFileSync(join(raiz, 'ayuda/calculos/iva-031/index.html'), 'utf8');
+  assert.match(html, /forma de pago <strong>30<\/strong>, apunta al CFDI de ingreso \(I\) por el valor total/);
+  assert.match(html, /a su vez, apunta con relación <strong>07<\/strong> al CFDI de ingreso del anticipo/);
+  assert.match(html, /tanto el anticipo como el saldo se pagaron en el mismo mes/);
+  assert.match(html, /no garantiza que la vista previa procese automáticamente esta cadena/);
+  assert.match(html, /No cambies los UUID para forzar el cálculo/);
+  assert.doesNotMatch(html, /busca el UUID relacionado en el XML del egreso y localiza la factura del anticipo/);
+  assert.doesNotMatch(html, /lo que sobra se reporta como devolución/);
+  assert.match(html, /rel="canonical" href="https:\/\/taxcerteza\.mx\/ayuda\/calculos\/iva-031\/"/);
+});
