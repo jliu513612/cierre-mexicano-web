@@ -20,7 +20,7 @@ const config = {
   trailingSlash: true,
   onBrokenLinks: 'throw',          // un enlace roto NO se publica en silencio
   baseUrlIssueBanner: false,       // su script en línea lo bloquea la CSP del sitio
-  markdown: { hooks: { onBrokenMarkdownLinks: 'warn' } },   // ubicación v4+
+  markdown: { ...require('./ejemplos'), hooks: { onBrokenMarkdownLinks: 'warn' } },   // ubicación v4+
   i18n: { defaultLocale: 'es', locales: ['es'] },
   // Búsqueda LOCAL: el índice se genera al construir y viaja con el sitio. Nada
   // de servicios de terceros: el sitio publicado tiene CSP de mismo origen.
@@ -42,7 +42,7 @@ const config = {
       blog: false,
       theme: { customCss: './src/css/custom.css' },
       // La página de resultados del buscador no va al sitemap (y lleva noindex, ver
-      // tools/sitio_sin_script_en_linea.py::NO_INDEXAR): búsqueda interna fuera del índice.
+      // postbuild.mjs): búsqueda interna fuera del índice.
       sitemap: { ignorePatterns: ['/ayuda/search/**'] },
     }],
   ],

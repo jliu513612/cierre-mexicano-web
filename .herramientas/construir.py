@@ -74,10 +74,11 @@ def variables_uma():
         f'    <li>INEGI, valores de la UMA {v["anio"]}: <a href="{html.escape(v["url"])}" rel="noopener">Diario Oficial de la '
         f'Federación del {fecha_larga(v["dof"])}</a>. Vigentes del {fecha_larga(v["desde"])} al {fecha_larga(v["hasta"])}.</li>'
         for v in reversed(d["valores"]))
-    treinta = (Decimal(u["diario"]) * 30).quantize(Decimal("0.01"))
+    diaria = Decimal(u["diario"])
     return d, {
         "UMA_ANIO": str(u["anio"]), "UMA_DIARIO": pesos(u["diario"]), "UMA_MENSUAL": pesos(u["mensual"]),
-        "UMA_ANUAL": pesos(u["anual"]), "UMA_TREINTA": pesos(f"{treinta:.2f}"),
+        "UMA_ANUAL": pesos(u["anual"]),
+        "UMA_TREINTA": pesos(f"{diaria * 30:.2f}"), "UMA_NOVENTA": pesos(f"{diaria * 90:.2f}"),
         "UMA_DESDE": fecha_larga(u["desde"]), "UMA_HASTA": fecha_larga(u["hasta"]),
         "UMA_DOF": fecha_larga(u["dof"]), "UMA_URL": html.escape(u["url"]), "UMA_VERIFICADO": fecha_larga(d["verificado"]),
         "UMA_PRIMER_DESDE": fecha_larga(d["valores"][0]["desde"]), "UMA_LEY_URL": html.escape(d["ley"]["url"]),

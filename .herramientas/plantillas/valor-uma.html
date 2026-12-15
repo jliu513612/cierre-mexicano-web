@@ -28,7 +28,8 @@ R: Las publicaciones del INEGI explican el método: el valor mensual es el valor
 [[MIGAS]]
 <header class="cab">
   <h1>Valor de la UMA {{UMA_ANIO}} y conversor</h1>
-  <p class="lead">Del {{UMA_DESDE}} al {{UMA_HASTA}}, la Unidad de Medida y Actualización (UMA) vale ${{UMA_DIARIO}} pesos diarios, ${{UMA_MENSUAL}} mensuales y ${{UMA_ANUAL}} anuales. El INEGI publicó estos valores en el Diario Oficial de la Federación el {{UMA_DOF}}.</p>
+  <p class="lead">La UMA {{UMA_ANIO}} vale <strong>${{UMA_DIARIO}} diarios</strong>, ${{UMA_MENSUAL}} mensuales y ${{UMA_ANUAL}} anuales. Si tu operación es de enero, usa el valor del año anterior.</p>
+  <div class="acciones"><a class="btn btn-primary" href="#t-conv">Convertir UMA a pesos</a> <a class="btn btn-ghost" href="#historial-uma">Valores por año</a></div>
 </header>
 
 <section class="tool" aria-labelledby="t-valor">
@@ -49,7 +50,7 @@ R: Las publicaciones del INEGI explican el método: el valor mensual es el valor
 </section>
 
 <section class="tool" aria-labelledby="t-conv">
-  <h2 id="t-conv">Conversor</h2>
+  <h2 id="t-conv">Convertir UMA a pesos o pesos a UMA</h2>
   <form id="f-uma" novalidate>
     <fieldset class="campo">
       <legend>Qué quieres convertir</legend>
@@ -82,6 +83,9 @@ R: Las publicaciones del INEGI explican el método: el valor mensual es el valor
   </form>
   <div class="res" id="res-uma" role="status" aria-live="polite"></div>
   <noscript><p class="aviso">El conversor necesita JavaScript para hacer el cálculo en tu navegador. Los valores de esta página se leen sin él.</p></noscript>
+  <h3>¿Cuánto son 30 y 90 UMA diarias en {{UMA_ANIO}}?</h3>
+  <p>Con el valor del {{UMA_DESDE}}, 30 × ${{UMA_DIARIO}} son <b>${{UMA_TREINTA}}</b> y 90 × ${{UMA_DIARIO}} son <b>${{UMA_NOVENTA}}</b>. Para repetir el cálculo, elige «Diario» e indica la fecha de la operación.</p>
+  <p>Una UMA mensual equivale a 30.4 veces el valor diario. Por eso, al elegir «Mensual» y escribir 1, el resultado para esa fecha es ${{UMA_MENSUAL}}. Consulta también el <a href="/ayuda/calculos/nom-049/">ejemplo de 90 UMA por año de servicio en el finiquito</a>.</p>
   <p class="privado"><b>Lo que escribes no sale de tu equipo.</b> El cálculo se hace en tu navegador: esta página no envía a ningún servidor la cantidad ni la fecha, y no las guarda. Si opinas sobre el resultado, se envía solo tu voto, el tipo de resultado y el comentario que escribas.</p>
 </section>
 
@@ -98,7 +102,7 @@ R: Las publicaciones del INEGI explican el método: el valor mensual es el valor
 </aside>
 
 <section class="txt">
-  <h2>Valores de la UMA por año</h2>
+  <h2 id="historial-uma">Valores de la UMA por año</h2>
   <p>Cada valor rige del 1 de febrero del año en que se publica al 31 de enero del año siguiente. Esta página tiene los valores desde el {{UMA_PRIMER_DESDE}}.</p>
   <div class="tabla-wrap" tabindex="0" role="region" aria-label="Valores de la UMA por año">
     <table>

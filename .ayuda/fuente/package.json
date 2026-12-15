@@ -5,7 +5,7 @@
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build",
-    "postbuild": "python ../tools/sitio_sin_script_en_linea.py build /ayuda/",
+    "postbuild": "node postbuild.mjs",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear"
   },
