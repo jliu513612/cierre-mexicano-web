@@ -295,9 +295,7 @@ jobs:
           else
             echo "::error::Auditoria 3/3 rechazo el PR #$PR_NUM; no se fusiona."
             titulo="Lista 69-B: auditoría automática bloqueó PR #$PR_NUM"
-            cuerpo="$(cat decision.md)
-
-Corrida: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            cuerpo="$(printf '%s\n\nCorrida: %s\n' "$(cat decision.md)" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")"
             abierto=$(GH_TOKEN="$ISSUE_TOKEN" gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title | jq -r --arg t "$titulo" '[.[] | select(.title == $t) | .number][0] // ""')
             if [ -n "$abierto" ]; then
               GH_TOKEN="$ISSUE_TOKEN" gh issue comment "$abierto" --repo "$GITHUB_REPOSITORY" --body "$cuerpo"
