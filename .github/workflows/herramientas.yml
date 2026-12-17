@@ -68,6 +68,7 @@ jobs:
         run: |
           python -X utf8 .herramientas/pruebas/test_lista69b.py
           python -X utf8 .herramientas/pruebas/test_auditoria_lista69b.py
+          python -X utf8 .herramientas/pruebas/test_leer_listado_git.py
       - name: navegador (lo que sale por la red y la politica de contenido)
         if: steps.toca.outputs.si == '1'
         run: node .herramientas/prueba_navegador.mjs

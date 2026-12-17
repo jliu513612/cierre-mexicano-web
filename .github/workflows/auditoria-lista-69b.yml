@@ -131,8 +131,8 @@ jobs:
           HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
         run: |
           mkdir -p pr_datos
-          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
-            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+          python3 base/.herramientas/leer_listado_git.py \
+            "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -170,8 +170,8 @@ jobs:
           HEAD_SHA: ${{ needs.preparar.outputs.head_sha }}
         run: |
           mkdir -p pr_datos
-          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
-            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+          python3 base/.herramientas/leer_listado_git.py \
+            "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -217,8 +217,8 @@ jobs:
             > pr_datos/files.json
           gh pr view "$PR_NUM" --repo "$GITHUB_REPOSITORY" --json statusCheckRollup --jq '.statusCheckRollup' \
             > pr_datos/checks.json
-          gh api "repos/$GITHUB_REPOSITORY/contents/herramientas/lista-69b/listado.json?ref=$HEAD_SHA" \
-            -H "Accept: application/vnd.github.raw+json" > pr_datos/listado.json
+          python3 base/.herramientas/leer_listado_git.py \
+            "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
