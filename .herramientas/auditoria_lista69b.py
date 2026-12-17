@@ -22,6 +22,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -69,6 +70,55 @@ def _descargar_sat_con_reintento(descargar_fn=None, intentos=3, pausa_s=5):
     raise RuntimeError(f'fallo descarga SAT tras {intentos} intento(s): {ultimo_error}')
 
 
+def _diagnostico_registros(pr, sat):
+    """Sólo huellas y conteos. Nunca incluye RFC, nombres ni valores de las filas."""
+    def firma(mapa):
+        canonico = json.dumps(mapa, ensure_ascii=True, sort_keys=True, separators=(',', ':'))
+        return hashlib.sha256(canonico.encode('ascii')).hexdigest()
+
+    def forma(mapa):
+        validos = isinstance(mapa, dict)
+        grupos = mapa.values() if validos else ()
+        no_listas = filas = filas_invalidas = 0
+        for grupo in grupos:
+            if not isinstance(grupo, list):
+                no_listas += 1
+                continue
+            filas += len(grupo)
+            filas_invalidas += sum(not isinstance(f, list) or len(f) != len(COLUMNAS_ESPERADAS)
+                                   for f in grupo)
+        return {'es_objeto': validos, 'grupos': len(mapa) if validos else 0,
+                'grupos_no_lista': no_listas, 'filas': filas, 'filas_forma_invalida': filas_invalidas}
+
+    out = {'sha256_r_pr': firma(pr), 'sha256_r_sat': firma(sat),
+           'forma_pr': forma(pr), 'forma_sat': forma(sat),
+           'python': sys.version.split()[0], 'unicode': unicodedata.unidata_version}
+    if not isinstance(pr, dict) or not isinstance(sat, dict):
+        return out
+    campos = dict.fromkeys(COLUMNAS_ESPERADAS, 0)
+    out.update({'grupos_solo_pr': len(pr.keys() - sat.keys()),
+                'grupos_solo_sat': len(sat.keys() - pr.keys()),
+                'grupos_distintos': 0, 'grupos_distinta_longitud': 0,
+                'filas_distintas_alineadas': 0, 'campos_distintos_alineados': campos})
+    for clave in pr.keys() & sat.keys():
+        izq, der = pr[clave], sat[clave]
+        if izq == der:
+            continue
+        out['grupos_distintos'] += 1
+        if not isinstance(izq, list) or not isinstance(der, list):
+            continue
+        out['grupos_distinta_longitud'] += len(izq) != len(der)
+        for a, b in zip(izq, der):
+            if a == b:
+                continue
+            out['filas_distintas_alineadas'] += 1
+            if not isinstance(a, list) or not isinstance(b, list):
+                continue
+            for campo, x, y in zip(COLUMNAS_ESPERADAS, a, b):
+                campos[campo] += x != y
+    return out
+
+
 def auditar_sat(base_data, pr_data, *, pr_num, head_sha, descargar_fn=None, pausa_s=5):
     """Auditor 1: re-descarga independiente del CSV oficial del SAT y cotejo exacto."""
     errores = []
@@ -106,6 +156,7 @@ def auditar_sat(base_data, pr_data, *, pr_num, head_sha, descargar_fn=None, paus
                     errores.append(
                         f"campo {campo!r} difiere del SAT oficial: PR={pr_data.get(campo)!r} vs SAT={reconstruido.get(campo)!r}"
                     )
+            detalles['diagnostico_r'] = _diagnostico_registros(pr_data.get('r'), reconstruido['r'])
             if pr_data.get('r') != reconstruido.get('r'):
                 errores.append('el mapa de registros "r" del PR no coincide exactamente con el reconstruido desde el SAT')
     except Exception as exc:
@@ -511,10 +562,20 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if args.cmd == 'auditor1-sat':
+        base_bytes = Path(args.base_json).read_bytes()
+        pr_bytes = Path(args.pr_json).read_bytes()
         res = auditar_sat(
-            _leer_json(args.base_json), _leer_json(args.pr_json),
+            json.loads(base_bytes.decode('utf-8')), json.loads(pr_bytes.decode('utf-8')),
             pr_num=args.pr, head_sha=args.head_sha,
         )
+        res['detalles']['sha256_archivo_base'] = hashlib.sha256(base_bytes).hexdigest()
+        res['detalles']['sha256_archivo_pr'] = hashlib.sha256(pr_bytes).hexdigest()
+        diagnostico = res['detalles'].get('diagnostico_r')
+        if diagnostico is not None:
+            print('auditor1-sat diagnostico agregado: ' + json.dumps({
+                **diagnostico,
+                **{k: res['detalles'][k] for k in ('sha256_archivo_base', 'sha256_archivo_pr', 'sha256_sat')},
+            }, sort_keys=True))
     elif args.cmd == 'auditor2-diff':
         res = auditar_diff(
             _leer_json(args.base_json), _leer_json(args.pr_json),

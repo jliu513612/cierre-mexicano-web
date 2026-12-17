@@ -52,6 +52,17 @@ pr_alterado['r']['BBB200101CD9'][0][0] = 'D'
 v1_bad = A.auditar_sat(base_json, pr_alterado, pr_num=PR_NUM, head_sha=SHA_HEAD, descargar_fn=lambda: csv_nuevo, pausa_s=0)
 assert v1_bad['verdict'] == 'REJECT' and 'registros "r"' in v1_bad['motivo'], v1_bad
 
+diag_ok = v1_ok['detalles']['diagnostico_r']
+assert diag_ok['sha256_r_pr'] == diag_ok['sha256_r_sat']
+assert diag_ok['grupos_distintos'] == 0
+diag_bad = v1_bad['detalles']['diagnostico_r']
+assert diag_bad['sha256_r_pr'] != diag_bad['sha256_r_sat']
+assert diag_bad['grupos_distintos'] == 1
+assert diag_bad['filas_distintas_alineadas'] == 1
+assert diag_bad['campos_distintos_alineados']['situacion'] == 1
+assert not any(x in json.dumps(diag_bad) for x in ('BBB200101CD9', 'EMPRESA NUEVA'))
+assert A._diagnostico_registros({'inventado': [[]]}, None)['forma_pr']['filas_forma_invalida'] == 1
+
 pr_fallo = copy.deepcopy(pr_json)
 pr_fallo['estado'] = 'NO_SE_PUDO_ACTUALIZAR'
 v1_fallo = A.auditar_sat(base_json, pr_fallo, pr_num=PR_NUM, head_sha=SHA_HEAD, descargar_fn=lambda: csv_nuevo, pausa_s=0)
