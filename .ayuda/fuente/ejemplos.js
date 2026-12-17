@@ -140,7 +140,18 @@ function caso(filePath) {
   return ejemplos[id];
 }
 
+// Ajuste editorial del sitio, sin modificar los Markdown generados y sellados.
+const correcciones69b = require('./correcciones-69b.json');
+
+function correcciones(filePath) {
+  return correcciones69b[/(isr-070|iva-020)\.md$/.exec(filePath)?.[1]] || [];
+}
+
 function preprocessor({filePath, fileContent}) {
+  for (const [anterior, vigente] of correcciones(filePath)) {
+    if (!fileContent.includes(anterior)) throw new Error(`Revisar la corrección 69-B en ${filePath}`);
+    fileContent = fileContent.replace(anterior, vigente);
+  }
   const ejemplo = caso(filePath);
   if (!ejemplo) return fileContent;
   const inicio = fileContent.search(/^## (Parámetros que usa|Dónde se ve en el programa)\r?$/m);
@@ -177,6 +188,8 @@ function preprocessor({filePath, fileContent}) {
 
 async function parseFrontMatter(params) {
   const resultado = await params.defaultParseFrontMatter(params);
+  const descripcion69b = correcciones(params.filePath).find(([anterior]) => anterior.startsWith('description: '));
+  if (descripcion69b) resultado.frontMatter.description = JSON.parse(descripcion69b[1].slice('description: '.length));
   const ejemplo = caso(params.filePath);
   if (ejemplo) resultado.frontMatter.description = ejemplo.descripcion;
   return resultado;

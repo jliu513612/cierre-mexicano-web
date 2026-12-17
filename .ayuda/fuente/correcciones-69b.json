@@ -1,0 +1,30 @@
+{
+  "isr-070": [
+    [
+      "description: \"Una factura de un proveedor de la lista 69-B sólo deja de deducirse cuando el proveedor está en la lista definitiva y la factura tiene fecha posterior a…\"",
+      "description: \"Cómo trata Tax Certeza en ISR los estados Presunto y Definitivo de la lista 69-B, y dónde revisar la opción Conservar.\""
+    ],
+    [
+      "Una factura de un proveedor de la lista 69-B sólo deja de deducirse cuando el proveedor está en la lista definitiva y la factura tiene fecha posterior a la publicación de esa lista en el DOF; las facturas anteriores o del mismo día sí se deducen. Las de proveedores presuntos, desvirtuados o con sentencia favorable también se deducen. Si el proveedor aparece como definitivo pero la lista no trae la fecha de publicación, la factura se deduce y el cierre marca un hallazgo de prioridad alta para que actualices la lista 69-B en el Centro de datos y revises ese proveedor antes de presentar.",
+      "Cuando el proveedor está en la lista definitiva, el programa excluye las facturas posteriores a la fecha de publicación del definitivo en el DOF. Las anteriores o del mismo día no se excluyen por esa regla, salvo que el contador decida excluirlas en EFOS. Si falta la fecha de publicación, el cierre marca un hallazgo de prioridad alta para que actualices la lista 69-B y revises el caso antes de presentar.\n\nSi el proveedor está en **Presunto**, Tax Certeza excluye la factura por defecto como criterio de prudencia del programa. El contador puede marcar «Conservar» en EFOS cuando corresponda. Presunto no equivale a Definitivo. Si el proveedor desvirtuó la presunción u obtuvo sentencia favorable, ese estado no excluye por sí solo la factura."
+    ],
+    [
+      "Presunto, desvirtuado o definitivo anterior al listado aparecen en ámbar o verde con el texto «deduce».",
+      "- CFDIs › «Revisar ▾» › «EFOS (lista 69-B)» › revisa el estado del proveedor y, si corresponde, selecciona «Conservar» para el comprobante en Presunto."
+    ]
+  ],
+  "iva-020": [
+    [
+      "description: \"Presunto, desvirtuado o con sentencia favorable SÍ acreditan; solo definitivo excluye (CFF, art. 69-B).\"",
+      "description: \"Tax Certeza excluye Presunto por prudencia salvo que el contador elija Conservar. Consulta cómo se aplica la regla del Definitivo.\""
+    ],
+    [
+      "Presunto, desvirtuado o con sentencia favorable SÍ acreditan; solo definitivo excluye.",
+      "Tax Certeza excluye Presunto por defecto como criterio de prudencia. El contador puede marcar «Conservar» cuando corresponda. Desvirtuado y sentencia favorable no excluyen por sí solos; para Definitivo, el programa toma en cuenta la fecha de publicación."
+    ],
+    [
+      "- CFDIs › rejilla de comprobantes › punto de «Status» «Estuvo en 69-B y DESVIRTUÓ (o ganó sentencia): deduce» o «En 69-B como PRESUNTO: hoy deduce» — [cómo se usa](../uso/07-cfdis.md)\n- CFDIs › «Revisar ▾» › «EFOS (lista 69-B)» › resumen «… en lista SIN exclusión (presunto / no localizado): hoy deducen» — [cómo se usa](../uso/07-cfdis.md)",
+      "- CFDIs › rejilla de comprobantes › punto de «Status» «Estuvo en 69-B y DESVIRTUÓ (o ganó sentencia): deduce» — [cómo se usa](../uso/07-cfdis.md)\n- CFDIs › «Revisar ▾» › «EFOS (lista 69-B)» › revisa el estado y la opción «Conservar» para el comprobante en Presunto — [cómo se usa](../uso/07-cfdis.md)"
+    ]
+  ]
+}
