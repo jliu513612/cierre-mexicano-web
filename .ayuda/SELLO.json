@@ -8,8 +8,8 @@
   "sidebars.js"
  ],
  "producto": {
-  "version": "1.0.54",
-  "commit": "32574c62546e268d4928986817f3caac13d7fd97",
+  "version": "1.0.55",
+  "commit": "b6e14ce62a8bfa37ae05a6393396605c3c289846",
   "rama": "",
   "sin_commitear": false,
   "generadores": {
@@ -380,9 +380,9 @@
   "docs/secciones/flujo-y-salud.md": "90bf700d3bef73e11d5797f06cdf666f0f0f279f5e69c60648d0321c80f80c24",
   "docs/secciones/nomina.md": "f181a7cb0fd63033fdce6d6aad8998d93880d8fd2eb1c55e71e95e82dfb41dad",
   "docs/secciones/primeros-pasos.md": "ba91c2df7c322280542854ca5e622e6c19c839ce9024457cb58d132e1b695e1c",
-  "docs/leyes/index.md": "a9b0ff2f3fe1f517e71e8918bb5a44427c9f6e30b4261aa2b18f2162decdf9a1",
-  "docs/leyes/liva.md": "0c5692e82532493c6b9410868899d8ad88e0780863798dfec3276278fa3c6adc",
-  "docs/leyes/mapa.md": "ba8009fc77101718fce449991997351272c2516c6dded63dbb0ded1a60ea0a6f",
+  "docs/leyes/index.md": "27b8ae257d7d9cec1557a44446592ad7fa9442416275e4bfb8b1c7d9177d0af9",
+  "docs/leyes/liva.md": "04f8435ddd0bae0550fcaaed3bb79644b990c9ef3db45d55261fbad674995c13",
+  "docs/leyes/mapa.md": "b2ccef0207b5538dafaf18d2f9e828de2ad7189139336e4bae19acfe1124c460",
   "sidebars.js": "a0da68f1d90598a941b524857de5302431b7b4b011326ff0046c329088057751"
  }
 }
