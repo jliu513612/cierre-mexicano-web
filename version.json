@@ -1,12 +1,12 @@
 {
-  "version": "1.0.54",
-  "fecha": "2026-12-13",
-  "notas_es": "Versión 1.0.54. Trabajo multi-puesto completo en red local (Host): captura de DIOT y anual ISR, conciliación SAT vs libros, banco contra CFDI, expediente fiscal, pedimentos y regularización mensual. Incluye cálculo de IVA con complementos de pago (REP) cobrados mediante terceros o plataformas, tolerancia de redondeo en montos mínimos, reconocimiento automático del entero de retenciones desde el acuse, nómina alineada por fecha de pago y cierre de alto volumen en segundo plano con indicador de progreso. Compatible con rutas y nombres de usuario de Windows con acentos, «ñ» y símbolos en instalación, base de datos y actualización en un clic, además del correo de soporte (support@taxcerteza.mx) en la ventana principal. Revisa tus datos antes de declarar.",
-  "notas_en": "Version 1.0.54. Full multi-workstation local-network (Host) support: DIOT and annual ISR capture, SAT vs books reconciliation, bank vs CFDI review, fiscal dossier export, pedimentos lineage, and monthly regularization. Adds VAT calculation for payment complements (REP) collected via third parties or platforms, rounding tolerance on small amounts, automatic withholding payment recognition from imported receipts, payment-date aligned payroll, and background high-volume monthly close with live progress indicator. Full support for Windows usernames and paths containing accents, ñ, and symbols across install, database, and one-click updates, plus direct support email (support@taxcerteza.mx) in the main window. Review your data before filing.",
+  "version": "1.0.55",
+  "fecha": "2026-12-20",
+  "notas_es": "Versión 1.0.55. Mejoras en cierre mensual, vigencia de DIOT, coeficiente de utilidad sin valor por defecto silencioso (suspende solo ISR provisional manteniendo IVA y DIOT), acreditamiento de IVA retenido por entero pagado (LIVA Art. 5-IV), deducción mensual de activos fijos en RESICO PM (Art. 209), tipo de cambio manual por pago en REP en moneda extranjera, control de pedimentos pendientes, acreditamiento independiente de plataformas 625 y verificación reforzada de periodo, calendario de obligaciones y gastos sin CFDI en escritorio y red local (Host). En despliegues multi-puesto, actualiza primero el Host y después los puestos. Revisa tus datos antes de declarar.",
+  "notas_en": "Version 1.0.55. Improvements to monthly close, DIOT currency checks, profit coefficient without silent defaults (suspends only provisional ISR while VAT and DIOT proceed), creditable withheld VAT tied to paid remittance (LIVA Art. 5-IV), monthly fixed-asset deduction for RESICO PM (Art. 209), per-payment manual exchange rates on foreign-currency REPs, pending pedimento safeguards, independent 625 platform credit tracking, and stricter period, obligations calendar, and expenses-without-CFDI verification across desktop and local network (Host). For multi-workstation setups, update the Host first and workstations afterward. Review your data before filing.",
   "url_descarga": "https://taxcerteza.mx/#descargar",
-  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.54",
-  "sha256": "726fc25a9a357eba1814de0f2805305b6876ce410fb2d652d0adb1b2eee28c42",
-  "tamano_bytes": 185293217,
-  "firma_actualizacion": "pwZMmxmyT3jpuRVriQckZWsZEqBk4wIcVxrjlSI4RF1QyIBHdwFRFK5OEyCxAEDyzGJuZ8VZZtcZnGXGFqquBQ==",
-  "firma": "PXRRu91NfrsSP949VTNJKMzuBRCwWgpg4GXGMZoyzoyBwd3Kav9vs8Pz7d5XQ2zRK2hifshCYmzhBtyTGqNTDQ=="
+  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.55",
+  "sha256": "f9b37354dc8df15c5c1146fd67e97a9f6c85c896397b26f092777751bce34fc8",
+  "tamano_bytes": 186701145,
+  "firma_actualizacion": "AiRbUgcFQqdhKeeOwdsNn28D5I7teL88/rR9hbUFe1XZbXg+Cf66K9ZipAqNLaef5sR5MzqdRXlQgRPXgcczBQ==",
+  "firma": "59WS/KQVfRiIDdq9zF4bn/8olCCiZmro3sVTTdX88JaH5hjZfXKOwZoxMV6Orv8PY/XRjUjmstoWM2LYO+LBAA=="
 }

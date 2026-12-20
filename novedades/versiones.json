@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.55",
+      "fecha": "2026-12-20",
+      "titulo": "Cierre mensual, DIOT y retenciones de plataformas digitales",
+      "puntos": [
+        "Antes de cerrar el mes, el programa comprueba que los gastos sin CFDI correspondan al cliente y al periodo seleccionados.",
+        "Si cambian los pagos de un mes anterior, puedes identificar qué cierre debes revisar antes de continuar con el siguiente.",
+        "En el régimen 625, el acreditamiento de las retenciones de plataformas se controla por separado y se concilia hasta el centavo.",
+        "Para el IVA retenido, puedes consultar el entero pagado y su efecto en el acreditamiento. La DIOT indica cuándo debes actualizar la información.",
+        "En los complementos de pago en moneda extranjera, puedes capturar un tipo de cambio distinto para cada pago."
+      ]
+    },
+    {
       "version": "1.0.54",
       "fecha": "2026-12-13",
       "titulo": "Trabajo multi-puesto completo, REP vía terceros y rutas en español",
