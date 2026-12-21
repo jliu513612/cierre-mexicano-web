@@ -57,7 +57,7 @@ def version_producto(producto: Path) -> str:
     p = producto / "scripts" / "app_version.py"
     if not p.is_file():
         raise SystemExit(f"falta {p}: no se puede sellar /ayuda/ sin saber la version del producto")
-    m = re.search(r'^APP_VERSION\s*=\s*"(\d+\.\d+\.\d+)"', p.read_text(encoding="utf-8"), re.M)
+    m = re.search(r'^APP_VERSION\s*=\s*"(\d+\.\d+\.\d+(?:\.[1-9][0-9]*)?)"', p.read_text(encoding="utf-8"), re.M)
     if not m:
         raise SystemExit(f"no se encontro APP_VERSION en {p}")
     return m.group(1)

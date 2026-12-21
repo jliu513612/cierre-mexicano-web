@@ -23,6 +23,13 @@ estaba.
 
 **Causas frecuentes y dónde se corrigen:**
 
+- **Revisión pendiente del 69-B.** Si hay varios oficios para el mismo RFC y
+  no está claro cuál corresponde al comprobante, actualiza la lista 69-B y
+  coteja con tu contador el número, la fecha y el estado de cada oficio.
+  El orden de las filas no decide si el gasto es deducible ni si el IVA es
+  acreditable. Mientras persista la duda, el programa detiene el cierre y no
+  genera importes para el prellenado. Revisa el mes de pago si hay un
+  complemento de pago.
 - **Un CFDI con impuestos que no se pueden leer.** La ventana da el UUID, el campo y
   el archivo. Pide el XML corregido al emisor o descárgalo de nuevo del portal del
   SAT y vuelve a cargarlo.

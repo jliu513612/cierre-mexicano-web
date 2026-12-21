@@ -19,7 +19,7 @@ test('actualizacion: la tabla es cerrada, por version, y solo apunta al zip prop
   const vs = Object.keys(tabla.actualizaciones || {});
   assert.ok(vs.length > 0, 'calibracion: la tabla de actualizaciones existe y no esta vacia');
   for (const v of vs) {
-    assert.match(v, /^\d+\.\d+\.\d+$/, v);
+    assert.match(v, /^\d+\.\d+\.\d+(?:\.[1-9][0-9]*)?$/, v);
     assert.equal(tabla.actualizaciones[v],
       `https://github.com/jliu513612/taxcerteza-releases/releases/download/v${v}/TaxCerteza_${v}.zip`, v);
   }

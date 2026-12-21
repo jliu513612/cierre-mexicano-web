@@ -2,6 +2,17 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.55.1",
+      "fecha": "2026-12-20",
+      "titulo": "Revisión de oficios del artículo 69-B antes del cierre",
+      "puntos": [
+        "Con varios oficios para el mismo RFC, el resultado de IVA e ISR se mantiene al cambiar el orden de las filas de la lista del SAT.",
+        "Si no está claro qué oficio corresponde, el programa te pide revisarlo antes de cerrar el mes o generar el prellenado. Las declaraciones ya presentadas se conservan.",
+        "Los botones deshabilitados se muestran en gris. Se activan cuando se cumplen los requisitos de cada tarea.",
+        "Si trabajas en red, actualiza primero el Host y después los puestos."
+      ]
+    },
+    {
       "version": "1.0.55",
       "fecha": "2026-12-20",
       "titulo": "Cierre mensual, DIOT y retenciones de plataformas digitales",
