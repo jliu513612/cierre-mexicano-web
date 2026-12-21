@@ -19,7 +19,7 @@ async function montar(resp = {}, env = ENV) {
   const { atender } = await imp('netlify/lib/cuenta.mjs');
   const m = { llamadas: [], avisos: [], tarro: {}, puestas: [], resp: {
     '/otp': [200, {}], '/verify': [200, sesion(usuario())], '/token?grant_type=pkce': [200, sesion(usuario())], '/user': [200, usuario()], '/logout': [204, null],
-    '/v1/cuentas/vincular': [200, { cuenta: 'c-1' }], '/v1/cuentas/reclamar': [200, { ya_estaba: false }], '/resumen': [200, { ordenes: [{ plan: 'anual' }] }], ...resp } };
+    '/v1/cuentas/vincular': [200, { cuenta: 'c-1' }], '/v1/cuentas/reclamar': [200, { ya_estaba: false }], '/v1/cuentas/portal': [200, { url: 'https://billing.stripe.com/p/x' }], '/resumen': [200, { ordenes: [{ plan: 'anual' }] }], ...resp } };
   const traer = async (u, o) => {
     m.llamadas.push({ u: String(u), h: new Headers(o.headers), body: o.body && JSON.parse(o.body) });
     const k = Object.keys(m.resp).find(x => String(u).includes(x));
@@ -121,7 +121,7 @@ test('un codigo malo o Supabase caido no abre sesion, y se distingue', async () 
 
 test('la identidad la confirma Supabase: sin sesion o con una falsa no se llama a licencias', async () => {
   const m = await montar();
-  for (const [met, ruta] of [['GET', '/datos'], ['POST', '/reclamar']]) assert.equal((await m.pedir(met, ruta)).estado, 401);
+  for (const [met, ruta] of [['GET', '/datos'], ['POST', '/reclamar'], ['POST', '/portal']]) assert.equal((await m.pedir(met, ruta)).estado, 401);
   m.tarro['__Host-tc-cuenta'] = 'base64-' + b64(sesion(usuario({ id: 'otra' })));
   m.resp['/user'] = [403, { error_code: 'bad_jwt', msg: 'x' }];
   assert.equal((await m.pedir('GET', '/datos')).estado, 401);
@@ -134,7 +134,7 @@ test('la identidad la confirma Supabase: sin sesion o con una falsa no se llama 
 
 test('un POST desde otro sitio, o sin origen, se rechaza', async () => {
   const m = await montar();
-  for (const origen of ['https://malo.test', '', 'null']) for (const ruta of ['/correo', '/codigo', '/reclamar', '/salir'])
+  for (const origen of ['https://malo.test', '', 'null']) for (const ruta of ['/correo', '/codigo', '/reclamar', '/portal', '/salir'])
     assert.equal((await m.pedir('POST', ruta, { origen, cuerpo: { correo: 'ana@e.test', codigo: '1' } })).estado, 403);
   assert.equal(m.llamadas.length, 0);
 });
@@ -145,6 +145,20 @@ test('anadir una compra usa la cuenta de la SESION, nunca una que mande el naveg
   assert.deepEqual((await m.pedir('POST', '/reclamar', { cuerpo: { codigo: 'TC-1', cuenta: 'c-AJENA', sujeto: 'u-9' } })).d, { ok: true, ya_estaba: false });
   assert.deepEqual(m.a('/v1/cuentas/reclamar').body, { cuenta: 'c-1', codigo: 'TC-1' });
   for (const s of [400, 404]) { m.resp['/v1/cuentas/reclamar'] = [s, {}]; assert.equal((await m.pedir('POST', '/reclamar', { cuerpo: { codigo: 'x' } })).d.error, 'codigo_no_valido'); }
+});
+
+test('el portal de pago se abre con la cuenta de la SESION, y si no se puede se dice', async () => {
+  const m = await montar();
+  await m.entrar();
+  const abrir = () => m.pedir('POST', '/portal', { cuerpo: { orden: 'o-1', cuenta: 'c-AJENA', cliente: 'cus_ajeno' } });
+  assert.deepEqual((await abrir()).d, { url: 'https://billing.stripe.com/p/x' });
+  assert.deepEqual(m.a('/v1/cuentas/portal').body, { cuenta: 'c-1', orden: 'o-1' });
+  for (const [resp, estado, error] of [[[404, {}], 400, 'sin_suscripcion'], [[503, {}], 502, 'sin_servicio'], [[0], 502, 'sin_servicio'],
+    [[200, {}], 502, 'sin_servicio'], [[200, { url: 'javascript:alert(1)' }], 502, 'sin_servicio']]) {
+    m.resp['/v1/cuentas/portal'] = resp;
+    const r = await abrir();
+    assert.deepEqual([r.estado, r.d], [estado, { error }]);
+  }
 });
 
 test('si licencias falla se dice; nunca se ensena una lista vacia', async () => {

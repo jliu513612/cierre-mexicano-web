@@ -50,6 +50,25 @@
     if (l.estado !== 'vigente') return ['', l.estado === 'reemplazada' ? 'Reemplazado' : 'Dado de baja'];
     return l.expira < hoy() ? ['mal', 'Venció el ' + fecha(l.expira)] : ['bien', 'Vence el ' + fecha(l.expira)];
   }
+  function renovacion(s) {
+    if (s.renueva && ['past_due', 'unpaid', 'incomplete'].includes(s.estado)) return 'No pudimos cobrar la renovación. Actualiza tu tarjeta.';
+    if (!s.hasta) return s.renueva ? 'Automática' : 'Desactivada';
+    return s.renueva ? 'Automática: el ' + fecha(s.hasta) : 'Desactivada: puedes usarlo hasta el ' + fecha(s.hasta);
+  }
+  function administrar(o) {
+    if (!o.suscripcion.administrar) return nodo('p', 'chico bajo', 'Para cambiar la renovación, entra con el correo de la compra.');
+    const boton = nodo('button', 'btn', 'Administrar renovación y pago'), error = nodo('p', 'error');
+    error.hidden = true; error.setAttribute('role', 'alert');
+    boton.onclick = async () => {
+      boton.disabled = true; error.hidden = true;
+      const r = await pedir('portal', { orden: o.orden });
+      if (r.url) return location.assign(r.url);
+      boton.disabled = false;
+      if (r.error === 'sin_sesion') return ver('acceso');
+      error.textContent = texto(r.error); error.hidden = false;
+    };
+    return nodo('div', 'bajo', [boton, error]);
+  }
   function tarjeta(o) {
     const [clase, nombre, detalle] = estadoDe(o);
     const caja = nodo('article', 'orden', [nodo('div', 'cabeza', [nodo('h2', '', o.concepto || o.plan), nodo('span', 'estado ' + clase, nombre)])]);
@@ -57,9 +76,14 @@
     const dl = nodo('dl');
     const dato = (k, v) => dl.append(nodo('dt', '', k), nodo('dd', '', v));
     dato(o.evaluacion ? 'Enviada' : 'Compra', fecha(o.creada));
+    if (o.suscripcion) dato('Renovación', renovacion(o.suscripcion));
     if (o.equipos) dato('Equipos activados', `${o.usados} de ${o.equipos}`);
     if (o.factura) dato('Factura', [FACTURA[o.factura.estado] || 'En proceso', ...(o.factura.uuid ? [nodo('div', 'mono', o.factura.uuid)] : [])]);
+    for (const p of o.suscripcion ? o.suscripcion.renovaciones : []) {
+      dato('Pago del ' + fecha(p.creada), [(ESTADO[p.estado] || ['', 'En proceso'])[1], ...(p.factura && p.factura.uuid ? [nodo('div', 'mono', p.factura.uuid)] : [])]);
+    }
     caja.append(dl);
+    if (o.suscripcion) caja.append(administrar(o));
     if (o.licencias.length) {
       caja.append(nodo('ul', 'equipos', o.licencias.map(l => {
         const [c, t] = equipo(l);

@@ -65,7 +65,7 @@ export async function atender(req, { env, ip = '', traer = fetch, avisar = conso
       method: metodo, redirect: 'error', body: cuerpo && JSON.stringify(cuerpo),
       headers: { Authorization: 'Bearer ' + cfg.LICENCIAS_LLAVE, 'Content-Type': 'application/json' },
     });
-    if (r.status !== 200 && !(camino === '/reclamar' && [400, 404].includes(r.status))) throw new Error(`licencias${camino.slice(0, 9)} HTTP ${r.status}`);
+    if (r.status !== 200 && !(['/reclamar', '/portal'].includes(camino) && [400, 404].includes(r.status))) throw new Error(`licencias${camino.slice(0, 9)} HTTP ${r.status}`);
     return r.status === 200 ? r.json() : null;
   }
   const deSupabase = (e, codigo) => e.status === 429 ? error(429, 'demasiados_intentos')
@@ -102,7 +102,7 @@ export async function atender(req, { env, ip = '', traer = fetch, avisar = conso
       return e ? error(502, 'sin_servicio') : responder(200, { ok: true });
     }
 
-    if (ruta === 'GET /datos' || ruta === 'POST /reclamar') {
+    if (['GET /datos', 'POST /reclamar', 'POST /portal'].includes(ruta)) {
       const { data: { user }, error: e } = await auth.getUser();
       if (!user) return e && (!e.status || e.status >= 500 || e.status === 429) ? error(502, 'sin_servicio') : error(401, 'sin_sesion');
       const verificado = correoVerificado(user);
@@ -111,6 +111,13 @@ export async function atender(req, { env, ip = '', traer = fetch, avisar = conso
       if (ruta === 'POST /reclamar') {
         const r = await licencias('POST', '/reclamar', { cuenta, codigo: String(cuerpo.codigo || '').trim().slice(0, 64) });
         return r ? responder(200, { ok: true, ya_estaba: r.ya_estaba === true }) : error(400, 'codigo_no_valido');
+      }
+      if (ruta === 'POST /portal') {
+        // La pagina donde se apaga la renovacion o se cambia la tarjeta es de Stripe; el servicio comprueba que la compra es suya.
+        const r = await licencias('POST', '/portal', { cuenta, orden: String(cuerpo.orden || '').slice(0, 64) });
+        if (!r) return error(400, 'sin_suscripcion');
+        if (!/^https:\/\//.test(r.url)) throw new Error('portal sin enlace');
+        return responder(200, { url: r.url });
       }
       const { ordenes } = await licencias('GET', `/${encodeURIComponent(cuenta)}/resumen`);
       if (!Array.isArray(ordenes)) throw new Error('resumen sin ordenes');
