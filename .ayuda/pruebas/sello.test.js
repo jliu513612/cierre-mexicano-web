@@ -60,8 +60,8 @@ test('cada fichero generado coincide con su sello; ninguno sobra ni falta', () =
 test('el manual /ayuda/ (sellado y publicado) corresponde a la misma version que version.json', () => {
   const raiz = path.join(AQUI, '..');
   const manifiesto = JSON.parse(fs.readFileSync(path.join(raiz, 'version.json'), 'utf8'));
-  assert.match(String(manifiesto.version || ''), /^\d+\.\d+\.\d+$/, 'version.json no declara una version valida');
-  assert.match(String((sello.producto && sello.producto.version) || ''), /^\d+\.\d+\.\d+$/,
+  assert.match(String(manifiesto.version || ''), /^\d+\.\d+\.\d+(?:\.[1-9][0-9]*)?$/, 'version.json no declara una version valida');
+  assert.match(String((sello.producto && sello.producto.version) || ''), /^\d+\.\d+\.\d+(?:\.[1-9][0-9]*)?$/,
     'falta producto.version en .ayuda/SELLO.json: vuelve a sellar con .ayuda/sellar.py --producto <checkout>');
   assert.equal(sello.producto.sin_commitear, false,
     'el sello de /ayuda/ no puede salir de un checkout del producto con cambios sin commitear');

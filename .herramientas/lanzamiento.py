@@ -59,8 +59,8 @@ def main():
     a.add_argument("--fecha", required=True)
     a.add_argument("--sin-medir", action="store_true")
     o = a.parse_args()
-    if not re.fullmatch(r"\d+\.\d+\.\d+", o.version):
-        sys.exit("version con forma X.Y.Z")
+    if not re.fullmatch(r"\d+\.\d+\.\d+(?:\.[1-9][0-9]*)?", o.version):
+        sys.exit("version con forma X.Y.Z o X.Y.Z.P (P positivo)")
     if not re.fullmatch(r"[\w.-]+\.zip", o.zip):
         sys.exit("el zip es un nombre de archivo .zip")
     sha = o.sha256.strip().lower()

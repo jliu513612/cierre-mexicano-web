@@ -25,7 +25,7 @@ const config = {
   // Búsqueda LOCAL: el índice se genera al construir y viaja con el sitio. Nada
   // de servicios de terceros: el sitio publicado tiene CSP de mismo origen.
   themes: [
-    [require.resolve('@easyops-cn/docusaurus-search-local'), {
+    ['@easyops-cn/docusaurus-search-local', {
       hashed: true,
       language: ['es'],
       indexBlog: false,
