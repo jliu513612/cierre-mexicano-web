@@ -12,3 +12,7 @@
 # Consultas al CPA (Q-34500000000): paginas privadas por liga, fuera de buscadores.
 /consulta/*
   X-Robots-Tag: noindex, nofollow
+
+# Mi cuenta: acceso y licencias de cada cliente, fuera de buscadores.
+/cuenta/*
+  X-Robots-Tag: noindex, nofollow
