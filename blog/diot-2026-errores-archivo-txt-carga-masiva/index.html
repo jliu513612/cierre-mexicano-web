@@ -6,6 +6,10 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>DIOT 2026: 5 errores en TXT de carga masiva | Tax Certeza</title>
+<meta property="og:image" content="https://taxcerteza.mx/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tax Certeza: cierre fiscal mensual para contadores en México">
 <meta name="description" content="Los 5 errores más comunes en el archivo TXT de 54 campos de la DIOT 2026 (claves 04/05/15, campos vacíos vs ceros, redondeo, extranjeros y campo 54) con ejemplos visuales.">
 <link rel="canonical" href="https://taxcerteza.mx/blog/diot-2026-errores-archivo-txt-carga-masiva/">
 <meta property="og:type" content="article">
@@ -71,6 +75,7 @@ details.faq p{margin:12px 0 2px;color:#475569;font-size:16px}
 .btn-sec{display:inline-block;background:#fff;color:#1E40AF;border:1px solid #BFDBFE;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14.5px}
 .btn-sec:hover{background:#EFF6FF;text-decoration:none}
 .nav-dl{background:#2563EB;color:#fff!important;padding:7px 14px;border-radius:8px;font-weight:700;font-size:13.5px;white-space:nowrap}.nav-dl:hover{background:#1D4ED8;text-decoration:none}.cta-botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.cta-sec{display:inline-block;background:#fff;color:#1E40AF;border:1px solid #BFDBFE;padding:11px 18px;border-radius:9px;font-weight:600;font-size:15px}.cta-sec:hover{background:#EFF6FF;text-decoration:none}.cta-confianza{margin:14px 0 0!important;font-size:13.5px!important;color:#64748B!important}
+article code{overflow-wrap:anywhere}.tabla{overflow-x:auto;margin:18px 0}.tabla table{margin:0}article p a,article li a,article td a{text-decoration:underline}
 </style>
 <link rel="stylesheet" href="/blog/opinion-blog.css">
 <link rel="stylesheet" href="/blog/video-blog.css">
@@ -90,14 +95,14 @@ details.faq p{margin:12px 0 2px;color:#475569;font-size:16px}
 
 <p>El primer campo (tipo de tercero) limita las claves válidas del segundo (tipo de operación) conforme al instructivo oficial del SAT. Revisar cada columna aislada no alcanza porque una clave válida para un proveedor nacional puede estar prohibida para un extranjero o para el renglón global.</p>
 
-<table>
+<div class="tabla" tabindex="0" role="region" aria-label="Tabla"><table>
 <thead><tr><th>Tipo de tercero (primer campo)</th><th>Claves permitidas en el segundo campo</th></tr></thead>
 <tbody>
 <tr><td>04 Nacional</td><td>02, 03, 06, 08, 85</td></tr>
 <tr><td>05 Extranjero</td><td>02, 03, 07</td></tr>
 <tr><td>15 Global</td><td>87, con el RFC genérico nacional del catálogo del SAT</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <figure>
   <img src="/blog/diot-2026-errores-archivo-txt-carga-masiva/01-tipo-operacion.png" width="2000" height="738" alt="Comparación de combinación inválida 04 con 07 frente a combinación válida 04 con 85 en el archivo TXT de la DIOT de 54 campos" loading="lazy">
