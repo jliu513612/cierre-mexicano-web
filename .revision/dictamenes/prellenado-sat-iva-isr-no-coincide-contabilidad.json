@@ -1,0 +1,39 @@
+{
+  "slug": "prellenado-sat-iva-isr-no-coincide-contabilidad",
+  "huella": "9da1019ff3cab4392cbb7066fcffb4f4d3a3fd9fe3c79ae8befaeb6be1b66704",
+  "fecha": "2026-12-22",
+  "puntajes": [
+    56,
+    78
+  ],
+  "puntaje": 67.0,
+  "a_ciegas_con_anclas": true,
+  "anclas": {
+    "humanos": [
+      95,
+      92,
+      94,
+      95,
+      94,
+      84,
+      96,
+      96,
+      97,
+      95,
+      96,
+      88
+    ],
+    "maquina": [
+      8,
+      8,
+      16,
+      8,
+      10,
+      22
+    ]
+  },
+  "graves": 0,
+  "medios": 0,
+  "leves": 0,
+  "leves_pendientes": []
+}
