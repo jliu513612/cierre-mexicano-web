@@ -41,7 +41,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.TAXCERTEZA_BOT_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.TAXCERTEZA_BOT_TOKEN || secrets.GITHUB_TOKEN }}
       - name: caducidad del token del bot
@@ -80,7 +80,7 @@ jobs:
             aviso "Lista 69-B: el token del bot caduca pronto" "El token TAXCERTEZA_BOT_TOKEN caduca el $caduca (faltan $dias dias). Hay que generar uno nuevo y guardarlo en el secreto antes de esa fecha."
             echo "::warning::el token del bot caduca en $dias dias ($caduca)"
           fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: descargar y comparar
