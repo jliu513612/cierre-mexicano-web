@@ -211,6 +211,7 @@ details p{padding:0 16px 14px;margin:0;font-size:15.5px}
 .programa{background:var(--light);border:1px solid #BFDBFE;border-radius:14px;padding:20px 22px;margin:30px 0 8px}
 .programa h2{margin:0 0 6px;font-size:19px}
 .programa p{margin-bottom:12px;font-size:15.5px}
+.programa .nota-legal{color:#475569}
 .programa .btn{padding:11px 20px;font-size:15px;text-decoration:none;color:#fff}
 .nota-legal{font-size:14px;color:var(--muted);margin:18px 0 0}
 

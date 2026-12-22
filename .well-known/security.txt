@@ -1,0 +1,4 @@
+Contact: mailto:support@taxcerteza.mx
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://taxcerteza.mx/.well-known/security.txt

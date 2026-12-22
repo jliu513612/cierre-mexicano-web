@@ -33,7 +33,10 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 // Cabeceras de `_headers` (bloque `/*`), las mismas que Netlify aplicara a todas las rutas.
 const CABECERAS = {};
 if (fs.existsSync(path.join(RAIZ, '_headers'))) {
+  let bloque = '';
   for (const l of fs.readFileSync(path.join(RAIZ, '_headers'), 'utf8').split(/\r?\n/)) {
+    if (/^\//.test(l)) bloque = l.trim();
+    if (bloque !== '/*') continue;
     const m = /^\s+([A-Za-z-]+):\s*(.+)$/.exec(l);
     if (m) CABECERAS[m[1]] = m[2].replace(/;\s*upgrade-insecure-requests/, '');
   }

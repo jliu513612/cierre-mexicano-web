@@ -20,7 +20,8 @@
     try {
       const r = await fetch('/cuenta/' + ruta, cuerpo === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
       if (r.status === 429) return { error: 'demasiados_intentos' };
-      return await r.json();
+      const d = await r.json();
+      return r.ok || d.error ? d : { error: 'sin_servicio' };
     } catch { return { error: 'sin_servicio' }; }
   }
 
@@ -99,6 +100,7 @@
     const d = await pedir('datos');
     if (d.error === 'sin_sesion') return ver('acceso');
     if (d.error) return ver(d.error === 'no_disponible' ? 'cerrada' : 'fallo');
+    if (!Array.isArray(d.ordenes)) return ver('fallo');
     $('quien').textContent = d.correo;
     const lista = d.ordenes.map(tarjeta);
     if (!lista.length) {

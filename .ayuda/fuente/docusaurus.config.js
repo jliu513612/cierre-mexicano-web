@@ -47,6 +47,8 @@ const config = {
     }],
   ],
   themeConfig: {
+    // La imagen que ensenan WhatsApp y las redes al compartir un enlace: la misma que en el resto del sitio.
+    image: 'https://taxcerteza.mx/assets/compartir.png',
     metadata: [
       { name: 'taxcerteza:ayuda-version', content: versionAyuda },
     ],

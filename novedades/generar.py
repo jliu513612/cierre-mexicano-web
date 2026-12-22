@@ -106,6 +106,7 @@ def generar(datos):
 .resumen{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 28px}
 .resumen div{flex:1 1 180px;background:#EFF6FF;border-radius:12px;padding:14px 18px}
 .resumen b{display:block;font-size:24px;color:#1E40AF}.resumen span{color:#475569;font-size:14px}
+.sub a{text-decoration:underline}
 """
     estilo = estilo.replace("</style>", extra + "</style>")
     cuerpo = f"""<div class="list">
@@ -124,11 +125,24 @@ def generar(datos):
 <title>Novedades y versiones | Tax Certeza</title>
 <meta name="description" content="Historial de versiones de Tax Certeza: número, fecha y novedades de cada versión. Versión actual {e(ult['version'])}, del {e(fecha_larga(ult['fecha']))}.">
 <link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tax Certeza">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Novedades y versiones | Tax Certeza">
+<meta property="og:description" content="Cada versión publicada de Tax Certeza, con su fecha y lo que trae para tu cierre fiscal.">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://taxcerteza.mx/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tax Certeza: cierre fiscal mensual para contadores en México">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {estilo}
 </head><body>
 {nav}
+<main>
 {cuerpo}
+</main>
 {pie}
 </body></html>
 """
