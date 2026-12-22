@@ -3,7 +3,7 @@
   "private": true,
   "description": "Sitio estatico de taxcerteza.mx. Las dependencias son solo de netlify/functions: blobs (/descargar y el tipo de cambio) y Supabase (/cuenta).",
   "dependencies": {
-    "@netlify/blobs": "10.0.2",
+    "@netlify/blobs": "11.1.15",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.121.0"
   }
