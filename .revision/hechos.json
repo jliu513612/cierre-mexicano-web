@@ -1019,6 +1019,46 @@
    "vigencia": "Publicada en el DOF el 09-12-2025; vigente a partir del 01-01-2026",
    "url": "https://dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09/12/2025",
    "fecha_verificacion": "2026-12-03"
+  },
+  "sat-prellenado-iva-pm-2024": {
+   "cita": "SAT, IVA personas morales 2024, Preguntas frecuentes (marzo 2024)",
+   "etiqueta": "SAT, IVA personas morales 2024, Preguntas frecuentes (marzo 2024): prellenado de IVA a cargo y acreditable, cancelaciones y actualización en 48 horas",
+   "cifras": [
+    "2024",
+    "48",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "12"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Documento oficial publicado por el SAT en marzo de 2024 (6 páginas, preguntas 3, 4, 5, 6, 7, 8 y 12; confirmar el comportamiento actual en el portal del SAT para el periodo declarado)",
+   "url": "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176256198&ssbinary=true",
+   "fecha_verificacion": "2026-12-22"
+  },
+  "sat-prellenado-isr-pm-2022": {
+   "cita": "SAT, Pagos provisionales ISR de personas morales régimen general, Preguntas frecuentes (agosto 2022)",
+   "etiqueta": "SAT, Pagos provisionales ISR de personas morales régimen general, Preguntas frecuentes (agosto 2022): ingresos nominales prellenados (PUE y PPD), ajustes y actualización en 24/48 horas",
+   "cifras": [
+    "2022",
+    "24",
+    "48",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "38"
+   ],
+   "estado": "aprobado",
+   "estatus_norma": "vigente",
+   "vigencia": "Documento oficial publicado por el SAT en agosto de 2022 (34 páginas, preguntas 7, 8, 9, 10, 11 y 38; confirmar el comportamiento actual en el portal del SAT para el periodo declarado)",
+   "url": "https://www.sat.gob.mx/cs/Satellite?blobcol=urldata&blobkey=id&blobtable=MungoBlobs&blobwhere=1461176250606&ssbinary=true",
+   "fecha_verificacion": "2026-12-22"
   }
  }
 }
