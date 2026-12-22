@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta | Tax Certeza</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/cuenta/cuenta.js" defer></script>
+<style>
+  :root{--brand:#2563EB;--brand-d:#1E40AF;--ink:#0F172A;--body:#334155;--muted:#64748B;--line:#E2E8F0;--line-2:#CBD5E1;--bg:#F8FAFC;--light:#EFF6FF;--bad:#B91C1C}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--body);line-height:1.6;background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;width:100%}
+  nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo img{display:block;height:36px;width:auto}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links>a{color:var(--muted);font-weight:600;font-size:15px}
+  .nav-links>a:hover{color:var(--ink)}
+  @media(max-width:720px){.nav-links>a{display:none}.logo img{height:30px}}
+  /* menu movil (fragmento unico) */
+  .menu-movil{display:none;position:relative;border:0;border-radius:0;margin:0;padding:0;background:none}.menu-movil>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:#0F172A;padding:0;margin:0;font-size:16px}.menu-movil>summary::-webkit-details-marker{display:none}.menu-movil>summary:hover{background:#F1F5F9}.menu-movil>summary:focus-visible{outline:3px solid #1E40AF;outline-offset:2px}.menu-movil svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.menu-movil .cerrar,.menu-movil[open] .abrir{display:none}.menu-movil[open] .cerrar{display:block}.menu-movil-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:6px;display:flex;flex-direction:column}.menu-movil-panel a{display:block;padding:12px 14px;border-radius:8px;color:#0F172A;font-weight:600;font-size:16px}.menu-movil-panel a:hover,.menu-movil-panel a[aria-current]{background:#EFF6FF;color:#1E40AF}@media(max-width:720px){.menu-movil{display:block}.nav-links{gap:8px}.nav-links .menu-movil-panel a{display:block}}
+
+  main{flex:1;padding:56px 24px 72px;width:100%;max-width:808px;margin:0 auto}
+  h1{color:var(--ink);font-size:28px;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+  h2{color:var(--ink);font-size:18px;line-height:1.35}
+  .bajo{margin-top:8px}
+  .muted{color:var(--muted)} .chico{font-size:14px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+  .acceso{max-width:400px;margin:0 auto}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .btn:hover{border-color:#94A3B8;background:var(--bg)}
+  .btn.principal{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.principal:hover{background:var(--brand-d)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .ancho{width:100%}
+  .liga{border:0;background:none;font:inherit;color:var(--brand);font-weight:600;cursor:pointer;padding:0;text-align:left}
+  .liga:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--brand-d);outline-offset:2px;border-radius:4px}
+  .o{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin:22px 0}
+  .o::before,.o::after{content:"";flex:1;border-top:1px solid var(--line)}
+  form{display:grid;gap:12px}
+  label{font-weight:600;color:var(--ink);font-size:15px}
+  input{width:100%;min-height:46px;border:1px solid var(--line-2);border-radius:10px;padding:10px 14px;font:inherit;color:var(--ink);background:#fff;margin-top:6px}
+  #f-codigo input{font-size:22px;letter-spacing:.25em;font-variant-numeric:tabular-nums}
+  .error{color:var(--bad);font-size:15px}
+  .aviso{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px 20px;margin-top:24px}
+  .cabeza{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .orden{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:20px}
+  .estado{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+  .estado::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#64748B}
+  .estado.bien::before{background:#059669} .estado.ojo::before{background:#D97706} .estado.mal::before{background:var(--bad)}
+  dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px;margin-top:16px;font-size:15px}
+  dt{color:var(--muted)} dd{color:var(--ink)}
+  .equipos{list-style:none;margin-top:16px;font-size:15px}
+  .equipos li{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:11px 0}
+  .equipos li:last-child{padding-bottom:0}
+  .otra{margin-top:36px;max-width:400px} .otra form{margin-top:12px}
+  footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap} footer a{color:var(--brand);font-weight:600}
+  @media(max-width:560px){main{padding:36px 20px 56px}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:10px}.orden{padding:18px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/logo-tax-certeza.svg" alt="Tax Certeza" width="194" height="36"></a>
+    <div class="nav-links">
+      <a href="/#precios">Precios</a>
+      <a href="/herramientas/">Herramientas</a>
+      <a href="/blog/">Recursos</a>
+      <a href="/ayuda/">Ayuda</a>
+      <!--menu-movil: fragmento unico, E:/tmp/kb_ayuda/menu/hacer_menu.py--><details class="menu-movil"><summary aria-label="Menú" title="Menú"><svg class="abrir" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="cerrar" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></summary><div class="menu-movil-panel"><a href="/#ejemplo">Ejemplo</a><a href="/#precios">Precios</a><a href="/herramientas/">Herramientas</a><a href="/blog/">Blog</a><a href="/ayuda/">Ayuda</a></div></details><!--/menu-movil-->
+    </div>
+  </div>
+</nav>
+
+<main>
+  <p id="cargando" class="muted" role="status">Cargando tu cuenta…</p>
+  <noscript><p>Para entrar a tu cuenta necesitas activar JavaScript en este navegador.</p></noscript>
+
+  <section id="cerrada" class="acceso" hidden>
+    <h1>Mi cuenta aún no está disponible</h1>
+    <p class="bajo">Para consultar o activar tu licencia, escríbenos por WhatsApp.</p>
+    <p class="bajo"><a class="btn principal" href="https://wa.me/528125834137" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+  </section>
+
+  <section id="fallo" class="acceso" hidden>
+    <h1>No pudimos consultar tu cuenta</h1>
+    <p class="bajo">Tus licencias siguen funcionando en tu equipo. Inténtalo de nuevo en unos minutos.</p>
+    <p class="bajo"><button class="btn principal" id="reintentar">Reintentar</button></p>
+  </section>
+
+  <section id="acceso" class="acceso" hidden>
+    <div id="paso-correo">
+      <h1>Entra a tu cuenta</h1>
+      <p class="bajo">Consulta tus licencias, equipos y facturas. Para probar el programa no necesitas cuenta.</p>
+      <p class="error bajo" id="e-acceso" role="alert" hidden>No se completó el acceso con Google. Inténtalo de nuevo o usa tu correo.</p>
+      <p style="margin-top:24px"><a class="btn ancho" id="google" href="/cuenta/entrar/google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar con Google</a></p>
+      <p class="o">o</p>
+      <form id="f-correo">
+        <label>Correo electrónico<input type="email" name="correo" autocomplete="email" required maxlength="254"></label>
+        <p class="error" role="alert" hidden></p>
+        <button class="btn principal">Enviarme un código</button>
+      </form>
+      <p class="muted chico bajo">Usa el correo con el que compraste.</p>
+    </div>
+    <div id="paso-codigo" hidden>
+      <h1>Revisa tu correo</h1>
+      <p class="bajo">Enviamos un código a <b id="a-correo"></b>. Si no llega, revisa el correo no deseado.</p>
+      <form id="f-codigo" style="margin-top:24px">
+        <label>Código<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,12}" title="Solo los números del código" maxlength="12" required></label>
+        <p class="error" role="alert" hidden></p>
+        <button class="btn principal">Entrar</button>
+      </form>
+      <p class="bajo"><button class="liga" id="otro-correo">Usar otro correo o pedir otro código</button></p>
+    </div>
+  </section>
+
+  <section id="cuenta" hidden>
+    <div class="cabeza">
+      <div><h1>Mis licencias</h1><p class="muted" id="quien"></p></div>
+      <button class="btn" id="salir">Cerrar sesión</button>
+    </div>
+    <div id="ordenes"></div>
+    <div class="otra">
+      <h2>¿Compraste con otro correo?</h2>
+      <p class="chico muted">Agrega esa compra con su código de activación. No usa ningún equipo.</p>
+      <form id="f-reclamar">
+        <label>Código de activación<input class="mono" name="codigo" placeholder="TC-XXXX-XXXX-XXXX-XXXX" autocomplete="off" required maxlength="40"></label>
+        <p class="error" role="alert" hidden></p>
+        <button class="btn">Agregar compra</button>
+      </form>
+      <p class="chico bajo" id="listo" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <a href="https://wa.me/528125834137" target="_blank" rel="noopener">WhatsApp: +52 81 2583 4137</a>
+  <a href="mailto:support@taxcerteza.mx">support@taxcerteza.mx</a>
+</div></footer>
+
+</body>
+</html>

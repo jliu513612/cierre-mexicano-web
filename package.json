@@ -1,8 +1,10 @@
 {
   "name": "taxcerteza-sitio",
   "private": true,
-  "description": "Sitio estatico de taxcerteza.mx. La unica dependencia es la de la funcion /descargar (netlify/functions).",
+  "description": "Sitio estatico de taxcerteza.mx. Las dependencias son solo de netlify/functions: blobs (/descargar y el tipo de cambio) y Supabase (/cuenta).",
   "dependencies": {
-    "@netlify/blobs": "10.0.2"
+    "@netlify/blobs": "10.0.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0"
   }
 }
