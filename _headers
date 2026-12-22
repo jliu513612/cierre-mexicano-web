@@ -3,7 +3,9 @@
 # necesita cargar algo de fuera (un video incrustado, un formulario externo), se
 # amplia AQUI la directiva que toque, en el mismo PR que anade la pagina.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
+  Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
@@ -16,3 +18,7 @@
 # Mi cuenta: acceso y licencias de cada cliente, fuera de buscadores.
 /cuenta/*
   X-Robots-Tag: noindex, nofollow
+
+# Scripts y estilos de la ayuda: el nombre lleva la huella del contenido, asi que un cambio trae otro nombre.
+/ayuda/assets/*
+  Cache-Control: public, max-age=31536000, immutable

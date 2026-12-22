@@ -1,0 +1,52 @@
+# Vigilancia del sitio publicado, cada hora: paginas, descarga, version, «Mi cuenta», cabeceras y certificado.
+# Con ALERTA la corrida sale roja y abre un aviso (issue), o comenta en el que ya este abierto; al recuperarse, lo cierra.
+name: salud
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/salud/**', '.github/workflows/salud.yml']
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: salud-${{ github.event_name }}-${{ github.ref }}
+jobs:
+  salud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: pruebas de la vigilancia
+        run: node --test .github/salud/salud.test.mjs
+      - name: vigilar
+        id: vigilar
+        if: github.event_name != 'pull_request'
+        run: |
+          set -o pipefail
+          node .github/salud/salud.mjs | tee salida.txt
+      - name: abrir, comentar o cerrar el aviso
+        if: always() && github.event_name != 'pull_request' && steps.vigilar.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULTADO: ${{ steps.vigilar.outcome }}
+          CORRIDA: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo='Sitio: ALERTA de la vigilancia'
+          abierto=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
+          printf '%s\n\nCorrida: %s\n' "$(cat salida.txt)" "$CORRIDA" > cuerpo.txt
+          if [ "$RESULTADO" = success ]; then
+            if [ -n "$abierto" ]; then gh issue close "$abierto" --comment "$(cat cuerpo.txt)"; fi
+          elif [ -n "$abierto" ]; then
+            gh issue comment "$abierto" --body-file cuerpo.txt
+          else
+            gh issue create --title "$titulo" --body-file cuerpo.txt
+          fi

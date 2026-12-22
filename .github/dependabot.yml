@@ -1,0 +1,15 @@
+# Propone por PR las versiones nuevas de las dependencias. Cada PR pasa las mismas pruebas que cualquier otro.
+# .ayuda/fuente queda fuera: cambiar sus dependencias obliga a reconstruir y publicar /ayuda/ en el mismo PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/", "/.calidad"]
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 3
+    groups:
+      npm: {patterns: ["*"], update-types: [minor, patch]}
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: {interval: monthly}
+    groups:
+      actions: {patterns: ["*"]}

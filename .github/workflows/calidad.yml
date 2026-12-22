@@ -1,0 +1,21 @@
+# Cada pagina del sitio en un telefono: accesibilidad, que nada se salga de lado, scripts sin errores e imagen al compartir.
+# Usa `pull_request` (no `pull_request_target`): ejecuta codigo del PR, asi que va SIN secretos y solo con lectura.
+name: calidad
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix .calidad --ignore-scripts --no-audit --no-fund
+      - run: node .calidad/revisar.mjs
