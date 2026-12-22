@@ -2,6 +2,17 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.55.2",
+      "fecha": "2026-12-22",
+      "titulo": "Conciliación bancaria y registro de pagos de impuestos",
+      "puntos": [
+        "Al conciliar, el orden de las filas del estado de cuenta no determina qué movimiento se vincula al CFDI. Si dos movimientos compiten por el mismo saldo, puedes revisar el vínculo.",
+        "Puedes distribuir un solo pago entre varias contribuciones y comprobar cuánto queda por aplicar.",
+        "Al desplazarte con la rueda del ratón, se conservan el cliente y el periodo seleccionados.",
+        "Si trabajas en red, actualiza primero el Host y después los puestos."
+      ]
+    },
+    {
       "version": "1.0.55.1",
       "fecha": "2026-12-20",
       "titulo": "Revisión de oficios del artículo 69-B antes del cierre",
