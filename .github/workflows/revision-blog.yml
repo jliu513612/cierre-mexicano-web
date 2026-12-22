@@ -9,18 +9,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: main (de aqui salen el script y la base de hechos)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: base
           fetch-depth: 0
       - name: contenido del PR (solo datos, no se ejecuta)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: lista de cambios
