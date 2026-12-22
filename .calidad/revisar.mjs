@@ -13,9 +13,7 @@ const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const CHROME = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium', '/opt/pw-browsers/chromium'].find(c => c && fs.existsSync(c));
 const NO_SON_PAGINAS = /^\/google[0-9a-f]+\.html$/;                    // verificacion de Google
-const SIN_COMPARTIR = /^\/(404\.html|cuenta\/|consulta\/|blog\/|ayuda\/(404\.html|search\/))/;
-// Deuda del blog al nacer esta revision (2026-12-22). Va en su propio PR: uno que toca blog/ no puede tocar nada mas.
-const DEUDA = p => p.startsWith('/blog/') ? new Set(['link-in-text-block', 'color-contrast', 'desborde']) : new Set();
+const SIN_COMPARTIR = /^\/(404\.html|cuenta\/|consulta\/|ayuda\/(404\.html|search\/))/;
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp' };
 
 function paginas(dir = RAIZ, out = []) {
@@ -57,7 +55,7 @@ await new Promise(r => servidor.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 const navegador = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const fallos = [];
-let deuda = 0, reglas = 0;
+let reglas = 0;
 const cola = lista.map(p => ({ p }));
 if (lista.includes('/cuenta/')) for (const [estado, datos] of Object.entries(CUENTA)) cola.push({ p: '/cuenta/', estado, datos });
 await Promise.all(Array.from({ length: 4 }, async () => {
@@ -89,7 +87,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (!r.titulo.trim()) r.malas.push(['titulo', 'sin titulo']);
       if (!SIN_COMPARTIR.test(p) && !fs.existsSync(path.join(RAIZ, r.imagen.replace('https://taxcerteza.mx', '') || '-'))) r.malas.push(['imagen', `og:image falta o no existe: «${r.imagen}»`]);
       for (const e of errores) r.malas.push(['script', e]);
-      for (const [regla, que] of r.malas) if (DEUDA(p).has(regla)) deuda++; else fallos.push(`${nombre}  [${regla}] ${que}`);
+      for (const [regla, que] of r.malas) fallos.push(`${nombre}  [${regla}] ${que}`);
     } catch (e) { fallos.push(`${nombre}  [no se pudo revisar] ${e.message.split('\n')[0]}`); }
   }
 }));
@@ -97,5 +95,5 @@ await navegador.close();
 servidor.close();
 for (const f of fallos.sort()) console.log('ROJO ' + f);
 if (reglas < lista.length * 5) { console.log('ROJO la revision no midio nada: axe apenas aplico reglas'); fallos.push('ciega'); }
-console.log(`${lista.length} paginas revisadas · ${fallos.length} fallos · ${deuda} pendientes conocidos del blog`);
+console.log(`${lista.length} paginas revisadas · ${fallos.length} fallos`);
 process.exitCode = fallos.length ? 1 : 0;
