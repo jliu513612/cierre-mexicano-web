@@ -1,12 +1,12 @@
 {
-  "version": "1.0.55.1",
-  "fecha": "2026-12-20",
-  "notas_es": "Cuando hay varios oficios del artículo 69-B para un mismo RFC y no se puede determinar cuál corresponde, se solicita revisión antes del cierre y del prellenado. El orden de las filas ya no cambia el resultado. Los botones deshabilitados se muestran en gris. En red, actualice primero el Host y después los puestos.",
-  "notas_en": "If multiple Article 69-B notices refer to the same RFC and the applicable notice is unclear, review is required before closing the month or prefilling a return. Row order no longer changes the result. Disabled buttons appear in gray. For network installations, update the Host first, then the workstations.",
+  "version": "1.0.55.2",
+  "fecha": "2026-12-22",
+  "notas_es": "Mejora la conciliación bancaria y evita cambios de cliente o periodo al usar la rueda del ratón. Permite distribuir un pago entre varias contribuciones. En red, actualice primero el Host y después los puestos. Al buscar actualizaciones, espere a que termine la consulta antes de cerrar la ventana.",
+  "notas_en": "Improves bank reconciliation and prevents the mouse wheel from switching clients or periods. A single payment can be split across several taxes. For network installations, update the Host first, then the workstations. When checking for updates, wait for the check to finish before closing the window.",
   "url_descarga": "https://taxcerteza.mx/#descargar",
-  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.55.1",
-  "sha256": "abe6724865306aa0e2226a483be506740f2f7cd8cad15a8b45298102d5b42c5c",
-  "tamano_bytes": 186709866,
-  "firma_actualizacion": "8ohACynR6YPL/HQ5sSwQC52nys9Hbqbopn0e3lOFiARyO9JsariIIG5k7nr8hLw5lFwLiNuDMV1K1RlE4MCKCA==",
-  "firma": "XtZck7Xqxh7P/xciP8KweYYetfSH2e84BtyV/dECleN2iNHNf5PK3kNvT3nc/K1yovF6VZVZfIkhu1ont1BFAQ=="
+  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.55.2",
+  "sha256": "e0966a1f67b0a0639d2b756f8e28191f8509305356dc11b0aa3d8cb2e334eecc",
+  "tamano_bytes": 186737223,
+  "firma_actualizacion": "fwT6D0Jpy156jfOzOFbPOC9bWjOwH9IIOT6b1Jh2pQYTuHupNBF8ZK0fwC9oZvI7r017O5o7T7SHbHi5qU9bAw==",
+  "firma": "L+H3X+yT6ba/MBS39v0QbSK1Fp/DWrvOcGXe9O3ldya6BZidq+vv67sekY76rEgOxAnhIP4ZFpBYGBgoP+TTBg=="
 }

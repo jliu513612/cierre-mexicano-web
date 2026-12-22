@@ -4,20 +4,20 @@ export default {
   predeterminado: 'windows',
   archivos: {
     windows: {
-      version: '1.0.55.1',
-      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.1/TaxCerteza_Setup_1.0.55.1.exe',
+      version: '1.0.55.2',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.2/TaxCerteza_Setup_1.0.55.2.exe',
     },
     setup: {
-      version: '1.0.55.1',
-      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.1/TaxCerteza_Setup_1.0.55.1.exe',
+      version: '1.0.55.2',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.2/TaxCerteza_Setup_1.0.55.2.exe',
     },
     zip: {
-      version: '1.0.55.1',
-      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.1/TaxCerteza_1.0.55.1.zip',
+      version: '1.0.55.2',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.2/TaxCerteza_1.0.55.2.zip',
     },
     host: {
-      version: '1.0.55.1',
-      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.1/TaxCerteza_Host_Setup_1.0.55.1.exe',
+      version: '1.0.55.2',
+      url: 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.2/TaxCerteza_Host_Setup_1.0.55.2.exe',
     },
   },
   // La ACTUALIZACION EN UN CLIC del programa: /descargar/actualizacion/<version> (el url_zip del version.json firmado,
@@ -32,5 +32,6 @@ export default {
     '1.0.54': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.54/TaxCerteza_1.0.54.zip',
     '1.0.55': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55/TaxCerteza_1.0.55.zip',
     '1.0.55.1': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.1/TaxCerteza_1.0.55.1.zip',
+    '1.0.55.2': 'https://github.com/jliu513612/taxcerteza-releases/releases/download/v1.0.55.2/TaxCerteza_1.0.55.2.zip',
   },
 };
