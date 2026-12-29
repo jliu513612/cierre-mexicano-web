@@ -38,7 +38,18 @@ function lema(t) {
 }
 const contiene = (titulo, expr) => ` ${lema(titulo)} `.includes(` ${lema(expr)} `);
 
-const publicadas = () => [...fs.readFileSync(path.join(RAIZ, 'ayuda', 'sitemap.xml'), 'utf8')
+function publicadasEnDisco(dir = path.join(RAIZ, 'ayuda'), out = []) {
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, d.name);
+    if (d.isDirectory()) publicadasEnDisco(p, out);
+    else if (d.name === 'index.html') {
+      const rel = path.relative(RAIZ, path.dirname(p)).replace(/\\/g, '/') + '/';
+      if (rel !== 'ayuda/search/') out.push(rel);
+    }
+  }
+  return out.sort();
+}
+const enSitemap = () => [...fs.readFileSync(path.join(RAIZ, 'ayuda', 'sitemap.xml'), 'utf8')
   .matchAll(/<loc>https:\/\/taxcerteza\.mx\/(ayuda\/[^<]*)<\/loc>/g)].map((m) => m[1]).sort();
 function tituloPublicado(u) {
   const h = fs.readFileSync(path.join(RAIZ, u, 'index.html'), 'utf8');
@@ -55,11 +66,43 @@ test('busqueda ayuda: calibracion del comparador', () => {
 });
 
 test('busqueda ayuda: cada pagina publicada tiene su registro, y no hay de mas', () => {
-  const pubs = publicadas();
-  assert.ok(pubs.length >= 300, `calibracion: el sitemap de la ayuda trae ${pubs.length} paginas`);
+  const pubs = publicadasEnDisco();
+  assert.ok(pubs.length >= 300, `calibracion: en disco hay ${pubs.length} paginas de /ayuda/`);
   const regs = Object.keys(paginas).sort();
   assert.deepEqual(pubs.filter((u) => !regs.includes(u)), [], 'paginas publicadas SIN registro de busqueda');
   assert.deepEqual(regs.filter((u) => !pubs.includes(u)), [], 'registros de una pagina que no esta publicada');
+});
+
+test('indexacion selectiva: sitemap y meta robots coinciden con calculos-indexados.json', () => {
+  const cfg = leer(path.join(RAIZ, '.ayuda', 'fuente', 'calculos-indexados.json'));
+  const keep = new Set(Object.keys(cfg.indexados || {}));
+  assert.ok(keep.size >= 20 && keep.size <= 60, `calculos indexados fuera de rango esperado (${keep.size})`);
+
+  const pubs = publicadasEnDisco();
+  const sm = new Set(enSitemap());
+  const calcIds = new Set(pubs.map((u) => /^ayuda\/calculos\/([a-z]{3}-\d{3})\/$/.exec(u)).filter(Boolean).map((m) => m[1]));
+  assert.deepEqual([...keep].filter((id) => !calcIds.has(id)), [], 'calculos-indexados.json nombra IDs que no existen');
+
+  // Ninguna pagina con ejemplo web en ejemplos.js puede quedar fuera del indice
+  const ejSrc = fs.readFileSync(path.join(RAIZ, '.ayuda', 'fuente', 'ejemplos.js'), 'utf8');
+  const ejIds = [...new Set([...ejSrc.matchAll(/['"]([a-z]{3}-\d{3})['"]\s*:/g)].map((m) => m[1]))];
+  assert.deepEqual(ejIds.filter((id) => !keep.has(id)), [], 'paginas con ejemplo en ejemplos.js deben permanecer indexadas');
+
+  // Coherencia entre <meta name="robots"> y ayuda/sitemap.xml en las 370 paginas
+  const malasRobots = [];
+  const malasSitemap = [];
+  for (const u of pubs) {
+    const h = fs.readFileSync(path.join(RAIZ, u, 'index.html'), 'utf8');
+    const tieneNoindex = /<meta\s+name="robots"\s+content="noindex,\s*follow"\s*\/?>/i.test(h);
+    const m = /^ayuda\/calculos\/([a-z]{3}-\d{3})\/$/.exec(u);
+    const debeIndexar = !m || keep.has(m[1]);
+    if (debeIndexar && tieneNoindex) malasRobots.push(`${u}: marcada indexable pero lleva noindex`);
+    if (!debeIndexar && !tieneNoindex) malasRobots.push(`${u}: excluida de indice pero le falta noindex, follow`);
+    if (debeIndexar && !sm.has(u)) malasSitemap.push(`${u}: indexable pero falta en ayuda/sitemap.xml`);
+    if (!debeIndexar && sm.has(u)) malasSitemap.push(`${u}: lleva noindex pero sigue en ayuda/sitemap.xml`);
+  }
+  assert.deepEqual(malasRobots, [], malasRobots.slice(0, 10).join('\n'));
+  assert.deepEqual(malasSitemap, [], malasSitemap.slice(0, 10).join('\n'));
 });
 
 test('busqueda ayuda: la medicion de cada tema esta completa', () => {
