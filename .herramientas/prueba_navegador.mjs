@@ -603,7 +603,7 @@ async function main() {
     exige(x.includes('$16.9560') && /no es hábil bancario/.test(x), 'domingo 6 de septiembre: $16.9560 y dice que no es habil');
     x = await consulta('2026-09-16');
     exige(x.includes('$17.1277'), '16 de septiembre (inhabil bancario): $17.1277');
-    x = await consulta('2026-12-31', null);
+    x = await consulta('2027-12-31', null);
     exige(/Todavía no hay FIX/.test(x) && !/pesos por dólar/.test(x), 'una fecha sin dato todavia: lo dice y no da un valor');
     exige(await p.js("['#tc-a', '#rd-a', '#rh-a'].every(s => document.querySelector(s)?.querySelector('option[value=\"2027\"]'))"),
       'consulta y descarga ofrecen el año 2027');
@@ -666,9 +666,9 @@ async function main() {
     exige(u.length === 1 && JSON.stringify(JSON.parse(u[0])) === JSON.stringify({ herramienta: 'tipo-de-cambio', n: 6, accion: 'descarga_rango' }),
       `cuenta la descarga con cuantos dias y sin las fechas (${u.join(' | ')})`);
     let n0 = await p.js('window.__blobs.length');
-    x = await rango('2026-12-27', '2026-12-31');
+    x = await rango('2027-12-27', '2027-12-31');
     const csv2 = (await p.js('window.__blobs.length')) > n0 ? await p.js("window.__blobs[window.__blobs.length - 1].text()") : '';
-    exige(/\r\n2026-12-31,2026-12-30,2026-12-29,,Banxico todavía no lo publica,/.test(csv2), 'una fecha futura va con su motivo y sin numero');
+    exige(/\r\n2027-12-31,2027-12-30,2027-12-29,,Banxico todavía no lo publica,/.test(csv2), 'una fecha futura va con su motivo y sin numero');
     exige(/sin dato, con su motivo/.test(x), `y la pagina lo dice (${x.slice(0, 80)})`);
     n0 = await p.js('window.__blobs.length');
     await rango('2024-01-01', '2024-01-05');
@@ -758,7 +758,7 @@ async function main() {
     const t1 = await p.js("(document.querySelector('#res-tc .cta') || {innerText: ''}).innerText");
     exige(/^Aquí consultaste el tipo de cambio de una fecha\. El programa coteja en el cierre el tipo de cambio de las facturas en dólares/.test(t1.replace(/\s+/g, ' ')),
       `tipo de cambio: con un valor, el bloque habla de las facturas en dolares (${t1.replace(/\s+/g, ' ').slice(0, 80)})`);
-    await tc('2026-12-31');
+    await tc('2027-12-31');
     exige((await p.js("document.querySelectorAll('#res-tc .cta').length")) === 0, 'tipo de cambio: sin valor (todavia no hay FIX) no hay bloque');
     await p.cerrar();
   }
