@@ -14,8 +14,10 @@ npm run build
 ```
 
 El resultado está en `build/`. El paso `postbuild.mjs` mueve el script del tema a
-un archivo local para la política de contenido y mantiene fuera del índice la
-búsqueda y la página 404. Publica el conjunto de páginas y recursos de la misma
+un archivo local para la política de contenido, mantiene fuera del índice la
+búsqueda y la página 404, y aplica `noindex, follow` (excluyéndolas de
+`ayuda/sitemap.xml`) a las páginas de `calculos/` que no figuran en
+`calculos-indexados.json`. Publica el conjunto de páginas y recursos de la misma
 compilación en `ayuda/`, también el índice de búsqueda y los nombres nuevos de
 los scripts. Desde la raíz, comprueba `node --test .ayuda/pruebas/*.test.js`.
 
