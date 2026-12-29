@@ -7,6 +7,12 @@ slug: /cierre-detenido
 
 # Si el cierre se detiene o sale «Rechazado»
 
+Si la aplicación te ofrece guardar un **cierre de trabajo con pendientes**, puedes
+conservar la revisión del mes y retomarla más adelante. Ese registro no genera
+importes para declarar. En **Evidencia de pago y pendientes**, elige
+**Ver último cierre de trabajo…** para consultar lo que falta. Una vez aclaradas
+las diferencias, vuelve a calcular el cierre fiscal del mismo cliente y mes.
+
 El cierre formal del mes puede terminar de dos formas, y conviene distinguirlas:
 
 | Lo que ves | Qué significa | ¿Se guardó el mes? |

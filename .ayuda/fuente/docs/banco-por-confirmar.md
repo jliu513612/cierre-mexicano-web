@@ -7,6 +7,10 @@ slug: /banco-por-confirmar
 
 # Movimientos «Por confirmar» en Banco
 
+En el **Centro de conciliación** puedes revisar los movimientos de Banco junto
+con el cálculo de impuestos, los libros y los pendientes. Comprueba el cliente y
+el periodo antes de confirmar un vínculo.
+
 Cuando concilias el banco, la aplicación busca la factura o el complemento de pago
 que corresponde a cada depósito o cargo. Si la coincidencia es exacta y no hay
 ninguna duda, el movimiento queda **Conciliado**. Si hay algo que debes revisar, la

@@ -1,12 +1,12 @@
 {
-  "version": "1.0.55.2",
-  "fecha": "2026-12-22",
-  "notas_es": "Mejora la conciliación bancaria y evita cambios de cliente o periodo al usar la rueda del ratón. Permite distribuir un pago entre varias contribuciones. En red, actualice primero el Host y después los puestos. Al buscar actualizaciones, espere a que termine la consulta antes de cerrar la ventana.",
-  "notas_en": "Improves bank reconciliation and prevents the mouse wheel from switching clients or periods. A single payment can be split across several taxes. For network installations, update the Host first, then the workstations. When checking for updates, wait for the check to finish before closing the window.",
+  "version": "1.0.56",
+  "fecha": "2026-12-28",
+  "notas_es": "Verifica la vigencia del cierre, sus cifras, nómina y flujos al reabrir, consultar o exportar. El Centro de conciliación reúne bancos, cálculo de impuestos, libros y pendientes, permite guardar un cierre de trabajo con diferencias pendientes sin declarar y corrige la exportación a Excel de «Ver cálculo». En red, actualice primero el Host y después los puestos.",
+  "notas_en": "Verifies closing validity, tax figures, payroll, and cashflows when reopening, reviewing, or exporting. The reconciliation center brings together banking, tax calculations, ledgers, and pending items, lets you save a working close with unresolved differences without filing, and fixes exporting calculation details to Excel. For network installations, update the Host first, then the workstations.",
   "url_descarga": "https://taxcerteza.mx/#descargar",
-  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.55.2",
-  "sha256": "e0966a1f67b0a0639d2b756f8e28191f8509305356dc11b0aa3d8cb2e334eecc",
-  "tamano_bytes": 186737223,
-  "firma_actualizacion": "fwT6D0Jpy156jfOzOFbPOC9bWjOwH9IIOT6b1Jh2pQYTuHupNBF8ZK0fwC9oZvI7r017O5o7T7SHbHi5qU9bAw==",
-  "firma": "L+H3X+yT6ba/MBS39v0QbSK1Fp/DWrvOcGXe9O3ldya6BZidq+vv67sekY76rEgOxAnhIP4ZFpBYGBgoP+TTBg=="
+  "url_zip": "https://taxcerteza.mx/descargar/actualizacion/1.0.56",
+  "sha256": "99e7381fc01b8ccbd07b889122f1dffde45389203ffcb214ef2535de7cf41fb2",
+  "tamano_bytes": 187271306,
+  "firma_actualizacion": "+pma5DKhkaPKDiA1tnLh4yaee2A+nXhV4Qrya5C6gMkB6snD5lkUj0T3KArxOlxEEb09uLHw5Y9epJ8gncN9Cw==",
+  "firma": "Z897ow3u0q760ImcIkH3zMUBNWJLkiMwIwnJi6qJT5dauxLBMdItBOM4fUlIxcuyuM6r5nctE5xcaxT7L3LHDA=="
 }

@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.56",
+      "fecha": "2026-12-28",
+      "titulo": "Centro de conciliación y cierre de trabajo",
+      "puntos": [
+        "En el Centro de conciliación puedes revisar bancos, impuestos, libros y pendientes del mismo cliente y periodo.",
+        "Si quedan diferencias, puedes guardar un cierre de trabajo para revisarlas después. Ese registro no genera importes para declarar.",
+        "Al reabrir el mes, consultar cifras o exportarlas, el programa comprueba si el cierre sigue vigente.",
+        "Desde «Ver cálculo» puedes exportar a Excel el detalle de los importes.",
+        "Si trabajas en red, actualiza primero el Host y después los puestos."
+      ]
+    },
+    {
       "version": "1.0.55.2",
       "fecha": "2026-12-22",
       "titulo": "Conciliación bancaria y registro de pagos de impuestos",
