@@ -75,9 +75,19 @@
   .hero-video-wrap{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#091020;box-shadow:0 16px 42px rgba(15,23,42,.18)}
   .hero-video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .hero-video figcaption{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .hero-movil-wa{display:none;margin-top:10px;font-size:14px;color:var(--muted)}
+  .hero-movil-wa a{color:var(--brand-d);font-weight:700;text-decoration:underline}
+  .cta-band .btn-movil-wa{display:none}
   .cta-band .movil-tip{display:none;font-size:13.5px;margin:10px auto 0;max-width:560px;opacity:.92}
   .cta-band .movil-tip a{color:#fff;text-decoration:underline;font-weight:700}
-  @media(max-width:720px){.hero h1{font-size:32px}.hero p.sub{font-size:16.5px}.cta-band .movil-tip{display:block}}
+  @media(max-width:720px){
+    .hero h1{font-size:32px}.hero p.sub{font-size:16.5px}
+    .hero-movil-wa{display:block}
+    .cta-band .btn-movil-wa{display:inline-block;width:100%}
+    .cta-band .btn-win-pc{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.65);box-shadow:none}
+    .cta-band .btn-win-pc:hover{background:rgba(255,255,255,.12)}
+    .cta-band .movil-tip{display:block}
+  }
 
   /* Sections */
   section{padding:48px 0}
@@ -326,6 +336,7 @@
       <a class="btn btn-primary" href="#descargar">Descargar 30 días gratis</a>
       <a class="btn btn-ghost" href="/herramientas/diagnostico-del-mes/">Probar con tus XML en el navegador</a>
     </div>
+    <p class="hero-movil-wa">¿En tu celular? <a href="https://wa.me/?text=Tax%20Certeza%20para%20Windows%20(30%20d%C3%ADas%20gratis)%3A%20https%3A%2F%2Ftaxcerteza.mx%2F%23descargar" target="_blank" rel="noopener">Envíate el enlace por WhatsApp para instalarlo en tu PC</a>.</p>
     <small>Sin registro ni tarjeta · 10 regímenes del SAT (601, 626 RESICO, 612, 606, 625, 622, 624, 620, 603 y 605) · Después de la prueba, desde $350 MXN/mes</small>
     <figure class="hero-video" id="video">
       <div class="hero-video-wrap">
@@ -646,7 +657,8 @@
     <h2>Descarga Tax Certeza 1.0.56</h2>
     <p><b>Cierra el mes antes del día 17 sin dejar CONTPAQi.</b> 30 días gratis en Windows, sin registro y con tu e.firma siempre en tu equipo.</p>
     <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-primary" href="/descargar">Descargar para Windows</a>
+      <a class="btn btn-primary btn-movil-wa" href="https://wa.me/?text=Tax%20Certeza%20para%20Windows%20(30%20d%C3%ADas%20gratis)%3A%20https%3A%2F%2Ftaxcerteza.mx%2F%23descargar" target="_blank" rel="noopener">Enviarme el enlace por WhatsApp para mi PC</a>
+      <a class="btn btn-primary btn-win-pc" href="/descargar">Descargar para Windows</a>
       <a class="btn" style="background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.65)" href="https://wa.me/528125834137?text=Hola,%20quiero%20activar%20Tax%20Certeza.%20Mi%20c%C3%B3digo%20de%20m%C3%A1quina%20es:%20" target="_blank" rel="noopener">Pedir licencia por WhatsApp</a>
     </div>
     <div class="dl-grid" aria-label="Opciones de descarga para Windows">
