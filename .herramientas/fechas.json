@@ -4,48 +4,48 @@
   "huella": "e7e718370b6d98e2d00ee584a27408839f66ec6385a162886f84139ee6a78d09"
  },
  "/herramientas/actualizacion-y-recargos/": {
-  "fecha": "2026-12-22",
-  "huella": "cb2db2de10804f305ec8c814af9267602c15b46b4520781399aa9480d0fa4407"
+  "fecha": "2026-12-29",
+  "huella": "da36e8196133fc7fb5bab1588a58b8dcb736289339e82046ea83e8604d89941d"
  },
  "/herramientas/aguinaldo/": {
   "fecha": "2026-12-22",
   "huella": "59207988f161b371da7769c75f900607a05f25149f2c33883a6c838cc8899611"
  },
  "/herramientas/calculadora-resico/": {
-  "fecha": "2026-12-22",
-  "huella": "994897bf823d764f7e0fbd1a918a5ae40cc18b786ddcecafbcf614fc1933ae58"
+  "fecha": "2026-12-29",
+  "huella": "566e74cebe4f62aa3cb304a4889b7c4c50c74c03c530c3e2489809f9bfe682f7"
  },
  "/herramientas/calendario-dia-17/": {
-  "fecha": "2026-12-22",
-  "huella": "70caafb203057b06fb1418199296b24375c88aee9df3b873b7a12783da90276a"
+  "fecha": "2026-12-29",
+  "huella": "e660dd0fc4224193560dabe4dde2b364d3f566602cd07a10724ef9544dfc6283"
  },
  "/herramientas/carga-batch-diot/": {
-  "fecha": "2026-12-22",
-  "huella": "2aeecbc1ce3cc257195a50ea3c86772a864eaf41bdfe81ae4dec05d89e14c5ca"
+  "fecha": "2026-12-29",
+  "huella": "510e663494a131052a4bd4db228305e8089fe6a08b8a5a61b3200dd95ac5052e"
  },
  "/herramientas/complemento-de-pago/": {
-  "fecha": "2026-12-22",
-  "huella": "2aba04528a7b7d18cb2d5ac6f5e4860db1d3c89d16d16c4063895d3ca59df983"
+  "fecha": "2026-12-29",
+  "huella": "0e653377a91edf599eb0edeb7d34d54d33cd7c8e75a31f534402ee1921f29ca5"
  },
  "/herramientas/diagnostico-del-mes/": {
-  "fecha": "2026-12-22",
-  "huella": "7c6d62609159349d850301e2c1a480110260281492bbdaf1b9ec9bac53fd4983"
+  "fecha": "2026-12-29",
+  "huella": "c545bc428718a41446c50407c88f29d576045a958a061727e238e6f1670a84f7"
  },
  "/herramientas/factura-con-retenciones/": {
-  "fecha": "2026-12-22",
-  "huella": "ea1c12c6d35ab811e68c425a468e80da35d05e549e40508a306de6283b5bf5f7"
+  "fecha": "2026-12-29",
+  "huella": "efc55e23a589390900452a257e8d483ca39411ea20f0bf3c2a40a62cba029e09"
  },
  "/herramientas/iva-del-mes/": {
   "fecha": "2026-12-22",
   "huella": "adeb4023024fd91d4e591a10bf50ba5d06ac4e905e1b5d47627a07dbbfb12eca"
  },
  "/herramientas/lista-69b/": {
-  "fecha": "2026-12-22",
-  "huella": "735ae037e9970bb9d35a7d74a4e4a2dad1aafb151e7437afa3ee57c5eea52b00"
+  "fecha": "2026-12-29",
+  "huella": "10f571f90289caf570aaa21627363e3f582737603a29ee0de4e2cc5da643fae4"
  },
  "/herramientas/tipo-de-cambio/": {
-  "fecha": "2026-12-22",
-  "huella": "b3f22faa496e862339c754322830118cd0a4c3626095a937ff38abd0d487e0f7"
+  "fecha": "2026-12-29",
+  "huella": "6fd59ada535724d88b01d5f36c55555b3873cba7e4fa4dc48d8762c9a4ea7ea0"
  },
  "/herramientas/validar-rfc/": {
   "fecha": "2026-12-22",
@@ -60,7 +60,7 @@
   "huella": "7d8d19a34e1712333ba79139617d0db5d438d10dfbd866641e87b084785486b2"
  },
  "/herramientas/xml-a-excel/": {
-  "fecha": "2026-12-22",
-  "huella": "a88fdbd4ede44b6f35c2531bd52751c262c440b22c9db4061d7ab1828d112eb6"
+  "fecha": "2026-12-29",
+  "huella": "2421e25dfe353883a59e9021b33186c50ad4149986c9d3a3724cee95e576f98f"
  }
 }
