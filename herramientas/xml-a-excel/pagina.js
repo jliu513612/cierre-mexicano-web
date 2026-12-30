@@ -219,9 +219,25 @@
       res.appendChild(el('p', 'ayuda', 'Se muestran las primeras ' + MAX_VISTA + ' filas; el archivo descargado incluye las ' + filas.length + ' filas.'));
     }
 
+    var ppd = 0, conRet = 0;
+    filas.forEach(function (f) {
+      if (f.estado !== 'OK') return;
+      if (f.metodoPago === 'PPD') ppd++;
+      if (f.totalRetenidos && Number(f.totalRetenidos) > 0) conRet++;
+    });
+    var detalleCta = '';
+    if (ok > 0) {
+      var partes = [];
+      if (ppd > 0) partes.push(ppd + (ppd === 1 ? ' factura PPD' : ' facturas PPD'));
+      if (conRet > 0) partes.push(conRet + ' con retenciones');
+      detalleCta = 'Con estos ' + ok + ' CFDI ya tienes la tabla' +
+        (partes.length ? ', incluyendo ' + partes.join(' y ') : ' en Excel') +
+        '. Falta cruzar complementos de pago, conciliar tu banco en PDF y revisar la lista 69-B.';
+    }
+
     if (window.TCUso) window.TCUso.registrar('xml-a-excel', filas.length);
     if (window.TCOpinion) window.TCOpinion.mostrar(res, 'xml-a-excel', otros === 0 ? 'LOTE_COMPLETO' : (ok > 0 ? 'LOTE_CON_AVISOS' : 'SIN_CFDI'));
-    if (window.TCCta) window.TCCta.mostrar(res, 'xml-a-excel');
+    if (window.TCCta) window.TCCta.mostrar(res, 'xml-a-excel', detalleCta);
   }
 
   entrada.addEventListener('change', function () { procesar(entrada.files); });

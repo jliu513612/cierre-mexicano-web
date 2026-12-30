@@ -29,7 +29,7 @@ test('cta: las que tienen frase la muestran tras el resultado y cargan cta.js; l
   for (const h of enDisco()) {
     const pag = fs.readFileSync(path.join(RAIZ, 'herramientas', h, 'pagina.js'), 'utf8');
     const html = fs.readFileSync(path.join(RAIZ, 'herramientas', h, 'index.html'), 'utf8');
-    const llama = new RegExp(`window\\.TCCta\\.mostrar\\([a-zA-Z]+, '${h}'\\)`).test(pag);
+    const llama = new RegExp(`window\\.TCCta\\.mostrar\\([a-zA-Z]+, '${h}'(?:, [^)]+)?\\)`).test(pag);
     const carga = html.includes('<script src="/herramientas/cta.js" defer></script>');
     if (h in CTA.TEXTOS) {
       assert.ok(llama && carga, `${h}: llama a TCCta.mostrar y carga cta.js`);
@@ -60,9 +60,11 @@ test('cta: las frases cumplen la vara', () => {
   }
 });
 
-test('cta: puente movil WhatsApp reemplaza la nota de Windows en pantalla chica sin sumar bloques', () => {
+test('cta: puente movil WhatsApp promueve el auto-envio en pantalla chica y queda oculto en escritorio', () => {
   assert.match(CTA.ENLACE_MOVIL_WA, /^https:\/\/wa\.me\/\?text=.*taxcerteza\.mx/, 'enlace de auto-envio por WhatsApp');
   const css = fs.readFileSync(path.join(RAIZ, 'herramientas', 'herramientas.css'), 'utf8');
+  assert.ok(css.includes('.cta-wa-movil{display:none}'), 'en escritorio el boton movil de WhatsApp queda oculto');
+  assert.ok(css.includes('.res .cta-wa-movil{display:block;width:100%;text-align:center}'), 'en celular el boton de WhatsApp es la accion principal');
   assert.ok(css.includes('.res .cta-nota-movil{display:none}'), 'en escritorio el aviso movil queda oculto (densidad 0)');
   assert.ok(css.includes('@media(max-width:720px){.res .cta-nota-pc{display:none}.res .cta-nota-movil{display:inline}}'),
     'en celular sustituye la nota pasiva en el mismo renglon');

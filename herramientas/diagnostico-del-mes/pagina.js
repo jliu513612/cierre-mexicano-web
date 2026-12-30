@@ -197,9 +197,20 @@
       // un archivo de mas de 2 MB entro vacio: estimar lo conto como ilegible; aqui se dice la razon real
       d.estimacion.ilegibles.forEach(function (x) { if (arch.some(function (a) { return a.grande && a.nombre === x.nombre; })) x.motivo = 'GRANDE'; });
       var clase = pintar(d);
+      var usados = d.estimacion ? d.estimacion.usados : 0;
+      var nPpd = d.rep ? d.rep.emitidas.length + d.rep.recibidas.length : 0;
+      var nEfos = d.efos ? d.efos.length : 0;
+      var hallazgos = [];
+      if (nPpd > 0) hallazgos.push(nPpd + (nPpd === 1 ? ' PPD pendiente' : ' PPD pendientes'));
+      if (nEfos > 0) hallazgos.push(nEfos + (nEfos === 1 ? ' proveedor en lista 69-B' : ' proveedores en lista 69-B'));
+      var detalleCta = usados > 0
+        ? ('Revisaste ' + usados + (usados === 1 ? ' comprobante' : ' comprobantes') +
+          (hallazgos.length ? ' y salieron ' + hallazgos.join(' y ') : '') +
+          '. Para cerrar el mes falta conciliar tu banco en PDF, calcular ISR y generar el TXT de la DIOT.')
+        : '';
       if (window.TCUso) window.TCUso.registrar('diagnostico-del-mes', arch.length, usandoEjemplo ? 'ejemplo_ejecutado' : 'diagnostico_ejecutado');
       if (window.TCOpinion) window.TCOpinion.mostrar(res, 'diagnostico-del-mes', usandoEjemplo ? 'EJEMPLO' : clase);
-      if (window.TCCta) window.TCCta.mostrar(res, 'diagnostico-del-mes');
+      if (window.TCCta) window.TCCta.mostrar(res, 'diagnostico-del-mes', detalleCta);
     }, function () { pintarError('LISTADO'); });
   }
 

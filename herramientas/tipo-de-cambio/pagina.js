@@ -236,6 +236,8 @@
       notas.forEach(function (n) { resRango.appendChild(el('p', '', n)); });
       pie(j, resRango);
       if (window.TCUso) window.TCUso.registrar('tipo-de-cambio', r.filas.length, 'descarga_rango');
+      if (con > 0 && window.TCOpinion) window.TCOpinion.mostrar(resRango, 'tipo-de-cambio', 'DESCARGA_RANGO');
+      if (con > 0 && window.TCCta) window.TCCta.mostrar(resRango, 'tipo-de-cambio');
     }, function () {
       rLimpiar('bad');
       resRango.appendChild(el('h3', '', 'No se pudieron cargar los datos de Banxico'));
