@@ -1,0 +1,31 @@
+{
+  "_doc": "Descripciones meta (140-158 caracteres) para páginas indexadas de /ayuda/ cuyo resumen automático quedaba corto (<120 caracteres) en reportes SEO de Bing/Google. Aplicado en postbuild.mjs sin tocar los .md sellados.",
+  "descripciones": {
+    "ayuda/": "Manual de Tax Certeza para contadores y despachos en México: guías paso a paso, explicaciones de cálculo de IVA, ISR, nómina y DIOT con fundamento legal.",
+    "ayuda/alcance/": "Qué cubre el Centro de ayuda de Tax Certeza: guías de operación en Windows, criterios fiscales del software con fundamento legal y límites frente a asesoría.",
+    "ayuda/banco-y-conciliacion/": "Conciliación bancaria en Tax Certeza: cómo cruzar estados de cuenta contra CFDI PUE y PPD, registrar gastos sin comprobante y controlar complementos de pago.",
+    "ayuda/calculos/": "Catálogo de explicaciones de cálculo fiscal en Tax Certeza: cómo determina el programa IVA, ISR provisional, nómina, DIOT y cierre anual con fundamento legal.",
+    "ayuda/cfdi-e-iva/": "Guías de CFDI e IVA en Tax Certeza: descarga y validación de XML, IVA causado y acreditable, retenciones, lista 69-B (EFOS) y armado de la DIOT de 54 campos.",
+    "ayuda/cierre-anual/": "Guías del cierre anual en Tax Certeza: conciliación contable y fiscal, pérdidas fiscales actualizadas, depreciación, CUFIN y papeles de trabajo del ejercicio.",
+    "ayuda/cierre-mensual-e-isr/": "Cierre mensual e ISR en Tax Certeza: determinación de pagos provisionales por régimen fiscal del SAT, papeles de trabajo y conciliación de SAT contra libros.",
+    "ayuda/comercio-exterior/": "Comercio exterior en Tax Certeza: cómo registrar pedimentos de importación para acreditar IVA, integrar el costo fiscal y reportar proveedores en la DIOT.",
+    "ayuda/contabilidad-y-declaraciones/": "Contabilidad y declaraciones en Tax Certeza: generación de pólizas contables, exportación para CONTPAQi, contabilidad electrónica y complementarias del SAT.",
+    "ayuda/flujo-y-salud/": "Flujo de efectivo y salud fiscal en Tax Certeza: proyección de 13 semanas, monitoreo de cobros y pagos esperados y alertas tempranas en el tablero del cliente.",
+    "ayuda/fuentes/": "Fuentes de información que combina Tax Certeza en el cierre mensual: CFDI del SAT, estados de cuenta bancarios, prioridades ante diferencias y datos faltantes.",
+    "ayuda/leyes/mapa/": "Mapa normativo de Tax Certeza: índice que vincula cada cálculo fiscal de IVA, ISR, CFF, nómina y RMF del programa con el artículo vigente en que se sustenta.",
+    "ayuda/nomina/": "Guías de nómina fiscal en Tax Certeza: revisión de CFDI timbrados, retención de ISR, subsidio al empleo, exenciones en UMA, cuotas IMSS, ISN y finiquitos.",
+    "ayuda/primeros-pasos/": "Primeros pasos en Tax Certeza para Windows: instalación, prueba gratuita de 30 días, alta de clientes y carga de CFDI XML y estados de cuenta sin nube.",
+    "ayuda/uso/01_instalacion/": "Cómo instalar Tax Certeza en Windows 10/11 (64 bits): descarga oficial desde taxcerteza.mx, instalación local sin nube y verificación inicial del programa.",
+    "ayuda/uso/02_activacion/": "Activación de Tax Certeza en Windows: cómo iniciar la prueba gratuita de 30 días sin registro, activar tu licencia y consultar la vigencia en tu equipo local.",
+    "ayuda/uso/03_alta_cliente/": "Alta de clientes en Tax Certeza: cómo configurar cada RFC, régimen fiscal del SAT, parámetros contables y carpeta de trabajo independiente para tu despacho.",
+    "ayuda/uso/14_diot/": "Cómo preparar y revisar la DIOT de 54 campos en Tax Certeza: vista previa por proveedor y tasa de IVA, ajustes antes de declarar y exportación del TXT oficial.",
+    "ayuda/uso/15_sat_vs_libros/": "Conciliación SAT vs Libros en Tax Certeza: compara mes a mes lo declarado ante el SAT contra lo calculado con tus CFDI y detecta diferencias en IVA e ISR.",
+    "ayuda/uso/17_cierre_anual/": "Cierre anual en Tax Certeza: consolida el ejercicio completo a partir de los cierres mensuales calculados para revisar ingresos, deducciones e impuestos del año.",
+    "ayuda/calculos/dec-007/": "Asiento contable del pago provisional de ISR del mes en Tax Certeza: cargo a pagos provisionales y abono a ISR por pagar con soporte por periodo fiscal.",
+    "ayuda/calculos/isr-020/": "ISR mensual en RESICO personas físicas: el pago es definitivo e independiente cada mes y los pagos provisionales de meses anteriores nunca se restan (art. 113-E).",
+    "ayuda/calculos/isr-043/": "ISR por arrendamiento en personas físicas: la retención del 10 % efectuada por inquilinos persona moral se acredita contra el impuesto del mes (art. 116 LISR).",
+    "ayuda/calculos/nom-013/": "Aguinaldo exento de ISR hasta 30 UMA (LISR art. 93 fr. XIV): cómo separa Tax Certeza la parte exenta y el excedente gravado al auditar recibos de nómina.",
+    "ayuda/calculos/nom-015/": "PTU exenta de ISR hasta 15 UMA (LISR art. 93 fr. XIV): cómo determina Tax Certeza la parte exenta y el excedente gravable del reparto de utilidades en nómina.",
+    "ayuda/calculos/nom-043/": "Aguinaldo proporcional en el finiquito: cálculo según días trabajados en el año (365 o 366 en bisiesto) y aplicación del tope exento de ISR de 30 UMA."
+  }
+}
