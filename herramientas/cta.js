@@ -52,6 +52,7 @@
   // 1.0.49, la primera version publicada con la prueba: antes seria falso, 1.0.47 no tiene prueba.
   var CONDICIONES_PRUEBA = 'Pruébalo 30 días gratis, sin registro. Tus datos se quedan en tu equipo.';
   var ENLACE_MOVIL_WA = 'https://wa.me/?text=Tax%20Certeza%20para%20Windows%20(30%20d%C3%ADas%20gratis)%3A%20https%3A%2F%2Ftaxcerteza.mx%2F%23descargar';
+  var EJEMPLO_MEMORIA = '/assets/ejemplos/memoria-calculo-ejemplo.xlsx';
 
   function el(etiqueta, clase, t) {
     var n = document.createElement(etiqueta);
@@ -96,13 +97,18 @@
     e1.href = '/blog/cierre-fiscal-mensual-sin-dejar-tu-sistema-contable/';
     var e2 = el('a', '', 'Cómo se guardan tus datos y tu e.firma');
     e2.href = '/blog/datos-fiscales-en-tu-computadora/';
+    var e3 = el('a', '', 'Ejemplo de memoria de cálculo en Excel');
+    e3.href = EJEMPLO_MEMORIA;
+    e3.setAttribute('download', 'memoria-calculo-ejemplo-taxcerteza.xlsx');
     enlaces.appendChild(e1);
     enlaces.appendChild(document.createTextNode(' · '));
     enlaces.appendChild(e2);
+    enlaces.appendChild(document.createTextNode(' · '));
+    enlaces.appendChild(e3);
     b.appendChild(enlaces);
     caja.appendChild(b);
     return b;
   }
 
-  return { TEXTOS: TEXTOS, CONDICIONES_PRUEBA: CONDICIONES_PRUEBA, ENLACE_MOVIL_WA: ENLACE_MOVIL_WA, mostrar: mostrar };
+  return { TEXTOS: TEXTOS, CONDICIONES_PRUEBA: CONDICIONES_PRUEBA, ENLACE_MOVIL_WA: ENLACE_MOVIL_WA, EJEMPLO_MEMORIA: EJEMPLO_MEMORIA, mostrar: mostrar };
 });
