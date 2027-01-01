@@ -17,6 +17,12 @@ ninguna duda, el movimiento queda **Conciliado**. Si hay algo que debes revisar,
 aplicación **propone** la factura y deja el movimiento **Por confirmar**. Una
 propuesta nunca se aplica sola.
 
+Para comparar un complemento de pago, selecciona el movimiento en la mesa de
+conciliación. Revisa la fecha, la moneda, los importes y las facturas del REP
+propuesto. Si corresponde a otro pago, elige **Buscar otro REP…** y revisa el
+comprobante del cliente. Pulsa **Confirmar REP** solo cuando coincida con el
+movimiento seleccionado.
+
 ## Cuándo queda «Por confirmar»
 
 - **El importe difiere de la factura en $25.00 o menos**, en la moneda del

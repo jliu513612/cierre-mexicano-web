@@ -8,8 +8,8 @@
   "sidebars.js"
  ],
  "producto": {
-  "version": "1.0.56",
-  "commit": "c27b29f5af79241bf7e3b654c01f9adca27d5d8e",
+  "version": "1.0.56.1",
+  "commit": "953d7bb7502c18f915e57144526a3a8cf3d34eb0",
   "rama": "",
   "sin_commitear": false,
   "generadores": {
