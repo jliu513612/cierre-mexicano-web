@@ -120,7 +120,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: checkout main (codigo de auditoria de confianza)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           path: base
@@ -133,7 +133,7 @@ jobs:
           mkdir -p pr_datos
           python3 base/.herramientas/leer_listado_git.py \
             "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: ejecutar Auditor 1 (re-descarga SAT oficial)
@@ -146,7 +146,7 @@ jobs:
             --head-sha "${{ needs.preparar.outputs.head_sha }}" \
             --out veredicto-auditor1.json
           echo "rc=$?"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: veredicto-auditor1-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
           path: veredicto-auditor1.json
@@ -159,7 +159,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: checkout main (codigo de auditoria de confianza)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           path: base
@@ -172,7 +172,7 @@ jobs:
           mkdir -p pr_datos
           python3 base/.herramientas/leer_listado_git.py \
             "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: ejecutar Auditor 2 (integridad de diff y estadisticas)
@@ -185,7 +185,7 @@ jobs:
             --head-sha "${{ needs.preparar.outputs.head_sha }}" \
             --out veredicto-auditor2.json
           echo "rc=$?"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: veredicto-auditor2-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
           path: veredicto-auditor2.json
@@ -198,7 +198,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: checkout main (codigo de auditoria de confianza)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           path: base
@@ -219,7 +219,7 @@ jobs:
             > pr_datos/checks.json
           python3 base/.herramientas/leer_listado_git.py \
             "$GITHUB_REPOSITORY" "$HEAD_SHA" pr_datos/listado.json
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: ejecutar Auditor 3 (frontera, CI y Netlify Deploy Preview)
@@ -234,7 +234,7 @@ jobs:
             --head-sha "${{ needs.preparar.outputs.head_sha }}" \
             --out veredicto-auditor3.json
           echo "rc=$?"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: veredicto-auditor3-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
           path: veredicto-auditor3.json
@@ -251,19 +251,19 @@ jobs:
       issues: write
     steps:
       - name: checkout main (codigo de auditoria de confianza)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           path: base
           persist-credentials: false
       - name: descargar recibos de los 3 auditores
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           path: recibos
           pattern: veredicto-auditor*-${{ needs.preparar.outputs.pr_number }}-${{ github.run_id }}
           merge-multiple: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: evaluar quorum 3/3 (fail-closed)

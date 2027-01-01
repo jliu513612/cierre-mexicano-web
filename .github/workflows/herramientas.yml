@@ -24,7 +24,7 @@ jobs:
     # herramienta nueva; con 60 el job se CANCELA a mitad (run 40156294089) aunque todo lo demas pase.
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -43,11 +43,11 @@ jobs:
           else
             echo "No toca /herramientas/: nada que probar."
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.toca.outputs.si == '1'
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.toca.outputs.si == '1'
         with:
           python-version: '3.12'
