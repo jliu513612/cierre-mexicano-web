@@ -7,6 +7,16 @@ slug: /cierre-detenido
 
 # Si el cierre se detiene o sale «Rechazado»
 
+Para revisar un **mes ya declarado** en Solo Local, selecciona el mes y abre
+**Cierre → Ver → Cierre de trabajo…**. Pulsa **Generar cierre de trabajo** para
+revisar el cálculo y comparar el IVA. No necesitas iniciar una complementaria.
+Esta consulta conserva la declaración presentada y el cierre formal.
+
+Si falta el XML de una factura PPD de un mes anterior, abre **Revisar PPD…**.
+Confirma solo los casos que puedas respaldar y registra el fundamento. Si aparecen
+**Uso IVA de REP…** o **Acumulado ISR…**, revisa los datos y su soporte antes de
+volver a calcular. El cierre formal se realiza por separado.
+
 Si la aplicación te ofrece guardar un **cierre de trabajo con pendientes**, puedes
 conservar la revisión del mes y retomarla más adelante. Ese registro no genera
 importes para declarar. En **Evidencia de pago y pendientes**, elige

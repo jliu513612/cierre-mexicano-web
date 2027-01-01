@@ -2,6 +2,18 @@
   "_doc": "Fuente unica de la pagina /novedades/. Cada version publicada en version.json tiene aqui su entrada. Reglas de redaccion en novedades/LEEME.md; generar.py las comprueba.",
   "versiones": [
     {
+      "version": "1.0.56.1",
+      "fecha": "2026-12-31",
+      "titulo": "Conciliación bancaria y revisión de meses declarados",
+      "puntos": [
+        "Cambiar de mes en el Centro de conciliación es más rápido.",
+        "En la conciliación bancaria puedes buscar otros complementos de pago (REP) del cliente, comparar importes y confirmar el que corresponda.",
+        "En Solo Local puedes revisar el cálculo y las diferencias de IVA de un mes declarado con un cierre de trabajo independiente. Se conservan la declaración y el cierre formal.",
+        "Si migraste saldos y falta una factura PPD anterior, en Solo Local puedes revisar el REP y documentar el sustento de tu confirmación antes del cierre formal.",
+        "Haz un respaldo antes de actualizar. Si trabajas en red, actualiza primero el Host y después los puestos."
+      ]
+    },
+    {
       "version": "1.0.56",
       "fecha": "2026-12-28",
       "titulo": "Centro de conciliación y cierre de trabajo",
